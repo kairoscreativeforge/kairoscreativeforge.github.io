@@ -142,9 +142,9 @@ em.arc{font-style:normal;background:var(--arcobaleno);-webkit-background-clip:te
 .scopri .sotto img{width:100%;border-radius:22%}
 .scopri .sopra{position:relative;z-index:1;padding:60px 24px;pointer-events:none;width:100%;display:flex;flex-direction:column;align-items:center}
 .scopri .sotto{transition:opacity .5s}.scopri .sotto.dietro{opacity:.45}
-.scopri .sopra .download{pointer-events:auto;justify-content:center;margin-top:64px}
+.scopri .sopra .download{pointer-events:auto;justify-content:center;margin-top:30px}
 .scopri .btn.win{background:rgba(10,8,7,.75);backdrop-filter:blur(8px)}
-.scopri h2{font-size:clamp(54px,9vw,140px);font-weight:800;letter-spacing:-.055em;line-height:.92;padding-right:.055em;filter:drop-shadow(var(--ox,0px) var(--oy,14px) 22px rgba(0,0,0,.8))}
+.scopri h2{font-size:clamp(44px,7.4vw,112px);white-space:nowrap;font-weight:800;letter-spacing:-.055em;line-height:.92;padding-right:.055em;filter:drop-shadow(var(--ox,0px) var(--oy,14px) 22px rgba(0,0,0,.8))}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:40px 0 50px}
 footer div{display:flex;gap:22px}
 
@@ -160,7 +160,7 @@ footer div{display:flex;gap:22px}
  .flusso,.pillole{justify-content:center}
  .scopri .sotto{grid-template-columns:repeat(5,1fr)}
 }
-@media (max-width:560px){.info h3{white-space:normal}.griglia{grid-template-columns:1fr}.teste div{grid-template-columns:12px 1fr;row-gap:4px}.teste span{grid-column:2}.app img{width:84px}}
+@media (max-width:560px){.info h3,.scopri h2{white-space:normal}.griglia{grid-template-columns:1fr}.teste div{grid-template-columns:12px 1fr;row-gap:4px}.teste span{grid-column:2}.app img{width:84px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -176,7 +176,7 @@ footer div{display:flex;gap:22px}
   <canvas id="particelle"></canvas>
   <div>
    <h1 style="margin-top:0">Una forgia.<br><em>Nove app.</em></h1>
-   <p>Kairos vive nella barra dei menu: installa, apre e aggiorna i tuoi strumenti creativi e li fa lavorare insieme. E i tuoi file restano sul Mac.</p>
+   <p>Kairos è il centro delle tue app creative per Mac. Dalla barra dei menu installa, avvia e aggiorna ogni strumento e li fa lavorare insieme, con i file sempre in locale.</p>
    <div class="download" id="scarica">
     <span class="parentesi"><i></i><i></i><i></i><i></i><a class="btn" href="https://github.com/kairoscreativeforge/kairoscreativeforge.github.io/releases/latest/download/Kairos-Creative-Forge.dmg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9c-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1-2.8-4.1zM13.9 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg><span class="rotola" data-t="Scarica per Mac"></span></a></span>
     <span class="parentesi" style="pointer-events:none"><span class="btn win"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.4 4.5v7H3zM11.4 4.4 21 3v8.5h-9.6zM3 12.5h7.4v7L3 18.5zM11.4 12.5H21V21l-9.6-1.4z"/></svg>Windows <span class="mono">· presto</span></span></span>
@@ -213,24 +213,24 @@ footer div{display:flex;gap:22px}
  <div class="testa"><span class="mono">I servizi di Kairos</span><h2 class="grande">Già dentro Kairos.<br>Niente da installare.</h2></div>
  <div class="servizi">
   <div class="card calda">
-   <div class="servizio-testa"><img src="img/synapse-icona-1024.png" alt="Synapse"><div><span class="mono">Il postino delle tue app</span><h3>Synapse</h3></div></div>
-   <p>Passa i file da un'app all'altra con un gesto, senza cartelle da cercare. Niente copie doppie: anche un video da 4 GB occupa spazio una volta sola.</p>
+   <div class="servizio-testa"><img src="img/synapse-icona-1024.png" alt="Synapse"><div><span class="mono">Trasferimento file tra le app</span><h3>Synapse</h3></div></div>
+   <p>Synapse trasferisce i file da un'app all'altra con un solo gesto, senza passare dal Finder. I file non vengono duplicati: anche un video da 4 GB occupa spazio una sola volta.</p>
    <div class="passi">
-    <div><span><b>Scegli il file</b><span>Da Siphon, da Halo o dal Finder con il tasto destro.</span></span></div>
-    <div><span><b>Scegli dove mandarlo</b><span>«Invia a…» e tocchi l'app che deve riceverlo.</span></span></div>
-    <div><span><b>Lo ritrovi già pronto</b><span>L'app lo apre da sola, dentro un progetto nuovo.</span></span></div>
+    <div><span><b>Seleziona il file</b><span>Da Siphon, da Halo o dal Finder, con il tasto destro.</span></span></div>
+    <div><span><b>Scegli la destinazione</b><span>Dal menu «Invia a…» indichi l'app che lo riceve.</span></span></div>
+    <div><span><b>Pronto per il lavoro</b><span>L'app di destinazione lo apre già in un nuovo progetto.</span></span></div>
    </div>
    <div class="flusso"><img src="img/siphon-1024.png" alt=""><span></span><img src="img/synapse-icona-1024.png" alt=""><span></span><img src="img/pandora-1024.png" alt=""></div>
   </div>
   <div class="card fredda">
-   <div class="servizio-testa"><img src="img/cerberus-icona-1024.png" alt="Cerberus"><div><span class="mono">Il guardiano a tre teste</span><h3>Cerberus</h3></div></div>
-   <p>Fa la guardia al tuo Mac con tre teste. Tutto offline, senza mai avviare l'app sospetta: legge solo i suoi file.</p>
+   <div class="servizio-testa"><img src="img/cerberus-icona-1024.png" alt="Cerberus"><div><span class="mono">Sicurezza su tre livelli</span><h3>Cerberus</h3></div></div>
+   <p>Cerberus protegge il Mac su tre livelli. L'analisi avviene interamente offline e senza mai eseguire l'app sospetta: ne esamina soltanto i file.</p>
    <div class="teste">
-    <div><i></i><b>App</b><span>Controlla ogni app prima che la installi: chi l'ha fatta, cosa chiede, cosa nasconde.</span></div>
-    <div><i></i><b>Mac</b><span>Esamina tutto il Mac quando non lo usi, senza rallentarti.</span></div>
-    <div><i></i><b>Guardia</b><span>Sorveglia i punti delicati giorno e notte e ti avvisa subito.</span></div>
+    <div><i></i><b>App</b><span>Verifica ogni app prima dell'installazione: sviluppatore, autorizzazioni richieste, contenuti nascosti.</span></div>
+    <div><i></i><b>Mac</b><span>Analizza l'intero sistema nei momenti di inattività, senza impatto sulle prestazioni.</span></div>
+    <div><i></i><b>Guardia</b><span>Monitora in tempo reale le aree sensibili del sistema e segnala subito ogni anomalia.</span></div>
    </div>
-   <div class="pillole"><span>Tutto offline</span><span>Senza IA</span><span>Non rallenta il Mac</span><span>Quarantena reversibile</span></div>
+   <div class="pillole"><span>Analisi offline</span><span>Senza IA</span><span>Nessun rallentamento</span><span>Quarantena reversibile</span></div>
   </div>
  </div>
 </div></section>
@@ -251,7 +251,7 @@ footer div{display:flex;gap:22px}
  <div class="scopri" id="scopri">
   <div class="sotto" id="sotto"></div>
   <div class="sopra">
-   <h2 id="forgia">Accendi<br><em class="arc">la forgia.</em></h2>
+   <h2 id="forgia">Accendi <em class="arc">la forgia.</em></h2>
    <div class="download">
     <span class="parentesi"><i></i><i></i><i></i><i></i><a class="btn" href="https://github.com/kairoscreativeforge/kairoscreativeforge.github.io/releases/latest/download/Kairos-Creative-Forge.dmg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9c-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1-2.8-4.1zM13.9 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg><span class="rotola" data-t="Scarica per Mac"></span></a></span>
     <span class="parentesi" style="pointer-events:none"><span class="btn win"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.4 4.5v7H3zM11.4 4.4 21 3v8.5h-9.6zM3 12.5h7.4v7L3 18.5zM11.4 12.5H21V21l-9.6-1.4z"/></svg>Windows <span class="mono">· presto</span></span></span>
