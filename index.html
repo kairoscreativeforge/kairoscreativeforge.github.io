@@ -108,6 +108,11 @@ h2.grande{font-size:clamp(40px,6vw,84px);font-weight:700;letter-spacing:-.05em;l
 @keyframes flusso{from{background-position:100% 0}to{background-position:-100% 0}}
 .pillole{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
 .pillole span{padding:6px 12px;border-radius:999px;font-size:13px;background:rgba(255,255,255,.07)}
+.card{position:relative}
+.sperimentale{position:absolute;top:22px;right:22px;display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;font:500 11px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#F2C46B;background:rgba(242,196,107,.1);border:1px solid rgba(242,196,107,.4);backdrop-filter:blur(6px)}
+.sperimentale::before{content:"";width:7px;height:7px;border-radius:50%;background:#F2C46B;box-shadow:0 0 10px #F2C46B;animation:pulsa 2s ease-in-out infinite}
+@keyframes pulsa{50%{opacity:.35}}
+.nota-opzionale{margin-top:14px;font-size:13px;color:var(--tenue)}
 .card.fredda{background:radial-gradient(80% 90% at 0 0,rgba(159,208,255,.18),transparent 60%),#120E0B}
 .servizio-testa{display:flex;align-items:center;gap:18px}
 .servizio-testa img{width:84px;filter:drop-shadow(0 14px 24px rgba(0,0,0,.5))}
@@ -231,14 +236,16 @@ footer div{display:flex;gap:22px}
    <div class="flusso"><img src="img/siphon-1024.png" alt=""><span></span><img src="img/synapse-icona-1024.png" alt=""><span></span><img src="img/pandora-1024.png" alt=""></div>
   </div>
   <div class="card fredda">
+   <span class="sperimentale" data-i18n="cer.badge">Sperimentale</span>
    <div class="servizio-testa"><img src="img/cerberus-icona-1024.png" alt="Cerberus"><div><span class="mono" data-i18n="cer.etichetta">Il guardiano a tre teste</span><h3>Cerberus</h3></div></div>
-   <p data-i18n="cer.testo">Fa la guardia al tuo Mac con tre teste. Tutto offline, senza mai avviare l'app sospetta: legge solo i suoi file.</p>
+   <p data-i18n="cer.testo">Ti protegge da chi prova a spacciarsi per Kairos: app false, aggiornamenti manomessi, file cambiati dopo l'installazione. Controlla tutto offline, senza mai avviare ciò che esamina.</p>
    <div class="teste">
-    <div data-i18n="cer.t1"><i></i><b>App</b><span>Controlla ogni app prima che la installi: chi l'ha fatta, cosa chiede, cosa nasconde.</span></div>
-    <div data-i18n="cer.t2"><i></i><b>Mac</b><span>Esamina tutto il Mac quando non lo usi, senza rallentarti.</span></div>
-    <div data-i18n="cer.t3"><i></i><b>Guardia</b><span>Sorveglia i punti delicati giorno e notte e ti avvisa subito.</span></div>
+    <div data-i18n="cer.t1"><i></i><b>App</b><span>Prima di installare un'app ne verifica firma e provenienza: se dice di essere di Kairos ma non lo è, lo scopri subito.</span></div>
+    <div data-i18n="cer.t2"><i></i><b>Mac</b><span>Quando non usi il Mac controlla che le app di Kairos siano integre e che nessun file estraneo ci sia entrato.</span></div>
+    <div data-i18n="cer.t3"><i></i><b>Guardia</b><span>Sorveglia giorno e notte le chiavi di Kairos e i punti delicati del Mac, e ti avvisa appena qualcosa non torna.</span></div>
    </div>
-   <div class="pillole" data-i18n="cer.pillole"><span>Tutto offline</span><span>Senza IA</span><span>Non rallenta il Mac</span><span>Quarantena reversibile</span></div>
+   <div class="pillole" data-i18n="cer.pillole"><span>Tutto offline</span><span>Firme verificate</span><span>Non rallenta il Mac</span><span>Quarantena reversibile</span></div>
+   <p class="nota-opzionale" data-i18n="cer.nota">Per ora è facoltativo: non viene installato in automatico con Kairos.</p>
   </div>
  </div>
 </div></section>
