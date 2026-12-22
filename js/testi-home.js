@@ -25,6 +25,7 @@ window.TESTI = {
   'prom.1': '<b>No server in between</b><p>Kairos works entirely on your Mac. Files never pass through external servers: they stay local, or in your Google Drive when you choose to share them. No ads, no tracking.</p>',
   'prom.2': '<b>Essential permissions</b><p>Each app asks macOS only for the permissions its work truly requires. On Google Drive, Synapse uses limited access to the files it uploads: the rest of your storage stays out of reach.</p>',
   'prom.3': '<b>Protected credentials</b><p>Sign-in credentials are kept in the macOS Keychain, encrypted by the system. They are never stored in plain text or shared with third parties.</p>',
+  'prom.leggi': 'How, why, pros and cons →',
   'forgia': 'Light <em class="arc">the forge.</em>',
   'piede.privacy': 'Privacy', 'piede.termini': 'Terms'
  },
@@ -53,6 +54,7 @@ window.TESTI = {
   'prom.1': '<b>Ningún servidor de por medio</b><p>Kairos trabaja por completo en tu Mac. Los archivos no pasan por servidores externos: se quedan en local, o en tu Google Drive cuando decides compartirlos. Sin publicidad, sin rastreo.</p>',
   'prom.2': '<b>Permisos esenciales</b><p>Cada app pide a macOS solo las autorizaciones imprescindibles para su trabajo. En Google Drive, Synapse usa un acceso limitado a los archivos que sube: el resto de tu espacio queda fuera de su alcance.</p>',
   'prom.3': '<b>Credenciales protegidas</b><p>Las credenciales de acceso se guardan en el Llavero de macOS, cifradas por el sistema. Nunca se guardan en texto plano ni se transmiten a terceros.</p>',
+  'prom.leggi': 'Cómo, por qué, pros y contras →',
   'forgia': 'Enciende <em class="arc">la forja.</em>',
   'piede.privacy': 'Privacidad', 'piede.termini': 'Términos'
  }

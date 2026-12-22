@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credenziali protette · Kairos Creative Forge</title>
+<link rel="icon" href="img/icona-1024.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#0A0807;--testo:#F3EEE9;--tenue:rgba(243,238,233,.62);--linea:rgba(255,255,255,.1);--accento:#F4955F;
+ --arcobaleno:linear-gradient(90deg,#E8808A,#E6964F,#EFD070,#8CE05A,#8FDCD2,#9FD0FF,#B698F2)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--fondo);color:var(--testo);font:17px/1.7 "Inter Tight",-apple-system,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;left:50%;top:-320px;width:900px;height:600px;margin-left:-450px;border-radius:50%;background:radial-gradient(closest-side,rgba(244,149,95,.16),transparent);z-index:-1;pointer-events:none}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tenue)}
+.anello{position:fixed;left:0;top:0;width:34px;height:34px;margin:0;border:1.5px solid #fff;border-radius:50%;pointer-events:none;z-index:100;mix-blend-mode:difference;transition:width .3s,height .3s,margin .3s,background .3s}
+.anello.su{width:76px;height:76px;background:#fff}
+@media (hover:hover) and (pointer:fine){html,html *{cursor:none!important}}
+@media (hover:none){.anello{display:none}}
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 28px;background:linear-gradient(rgba(10,8,7,.92),rgba(10,8,7,0))}
+.marchio{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px}
+.marchio img{width:32px}
+.voci{display:flex;gap:28px;font-size:14px;color:var(--tenue)}
+.voci a:hover,.voci a.qui{color:#fff}
+main{max-width:760px;margin:0 auto;padding:70px 28px 40px}
+h1{font-size:clamp(48px,8vw,92px);font-weight:800;letter-spacing:-.055em;line-height:.95;margin:16px 0 18px}
+h1 em{font-style:normal;background:var(--arcobaleno);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro{font-size:19px;color:var(--tenue);margin-bottom:46px}
+.blocco{border:1px solid var(--linea);border-radius:24px;padding:30px 32px;margin-bottom:16px;background:linear-gradient(180deg,#15100D,#0F0B09)}
+.blocco h2{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
+.blocco h2::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--arcobaleno);flex:none}
+.blocco p,.blocco li{color:var(--tenue)}
+.blocco ul{list-style:none;display:grid;gap:12px}
+.blocco li{padding-left:20px;position:relative}
+.blocco li::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:1.5px;background:var(--accento)}
+.blocco b{color:var(--testo);font-weight:600}
+.blocco a{color:var(--accento);text-decoration:underline;text-underline-offset:3px}
+.blocco.en{background:none;border-style:dashed}
+footer{max-width:760px;margin:40px auto 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:30px 28px 50px;border-top:1px solid var(--linea)}
+footer div{display:flex;gap:22px}
+@media (max-width:700px){.voci{display:none}.blocco{padding:24px 22px}main{padding-top:40px}}
+.indietro{display:inline-block;margin-bottom:8px}.indietro:hover{color:#fff}
+.altre{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:36px}.altre .mono{width:100%}
+.altre a{border:1px solid var(--linea);border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px;transition:background .2s}.altre a:hover{background:rgba(255,255,255,.06)}
+</style>
+</head>
+<body>
+<div class="anello" id="anello"></div>
+<nav>
+ <a class="marchio" href="index.html"><img src="img/icona-1024.png" alt="">Kairos</a>
+ <div class="voci"><a href="index.html" data-i18n="nav.home">Home</a><a href="privacy.html" data-i18n="nav.privacy">Privacy</a><a href="termini.html" data-i18n="nav.termini">Termini</a></div>
+</nav>
+<main data-i18n="main">
+<a class="mono indietro" href="index.html#privacy">← Torna alle promesse</a>
+<h1>Credenziali<br><em>protette.</em></h1>
+<p class="intro">Alcune app hanno bisogno di chiavi d'accesso: il collegamento a Google Drive, le chiavi della VPN, la password della casella email, il collegamento a Claude. Tutte queste informazioni vengono custodite nel Portachiavi di macOS.</p>
+<section class="blocco"><h2>Come funziona</h2><ul><li>Il Portachiavi è l'archivio sicuro integrato in macOS, lo stesso che usano Safari e Mail. Il suo contenuto è cifrato dal sistema e protetto dalla password del tuo Mac.</li><li><b>Synapse</b> vi conserva i codici d'accesso a Google Drive; <b>Talos</b> la chiave segreta di ogni server VPN, e ti propone di spostare nel Cestino i file originali; <b>Atlas</b> la password della casella email da cui scrivi ai clienti.</li><li>Nessuna di queste informazioni viene scritta in un file leggibile sul disco, né inviata a server diversi da quello del servizio a cui appartiene.</li><li>Anche la firma digitale con cui vengono pubblicati gli aggiornamenti di Kairos è custodita in un Portachiavi.</li></ul></section>
+<section class="blocco"><h2>Perché</h2><p>Una password salvata in un normale file può essere letta da qualunque programma che accede a quella cartella, o finire in un backup non protetto. Il Portachiavi invece concede ogni voce solo all'app che l'ha creata e cifra tutto il contenuto. È la soluzione che Apple stessa raccomanda agli sviluppatori.</p></section>
+<section class="blocco"><h2>Vantaggi</h2><ul><li><b>Cifratura del sistema:</b> nessuna chiave in chiaro sul disco.</li><li><b>Isolamento:</b> ogni app accede solo alle proprie voci.</li><li><b>Controllo:</b> puoi vedere ed eliminare le voci dall'app Accesso Portachiavi, e scollegare un servizio quando vuoi.</li></ul></section>
+<section class="blocco"><h2>Svantaggi</h2><ul><li><b>Le chiavi sono legate al Mac:</b> su un Mac nuovo, senza il backup del Portachiavi, i servizi vanno ricollegati.</li><li><b>macOS può chiedere conferma</b> con la password del Mac prima di concedere l'accesso a una voce.</li><li><b>Chi conosce la password del tuo Mac</b> può aprire il Portachiavi: proteggila con cura.</li></ul></section>
+<div class="altre"><span class="mono">Le altre promesse</span><a href="promessa-server.html">Nessun server di mezzo →</a><a href="promessa-permessi.html">Permessi essenziali →</a></div>
+</main>
+<footer><span class="mono">© 2026 LastKeyMedias · Kairos Creative Forge</span><div class="mono"><a href="index.html" data-i18n="piede.home">Home</a><a href="privacy.html" data-i18n="piede.privacy">Privacy</a><a href="termini.html" data-i18n="piede.termini">Termini</a></div></footer>
+<script>
+(()=>{const a=document.getElementById('anello');let lx=-100,ly=-100;
+ const sopra=()=>{const el=document.elementFromPoint(lx,ly);a.classList.toggle('su',!!(el&&el.closest('a,button')))};
+ addEventListener('mousemove',e=>{lx=e.clientX;ly=e.clientY;a.style.transform=`translate(${lx}px,${ly}px) translate(-50%,-50%)`;sopra()});
+ addEventListener('scroll',sopra,{passive:true});})();
+</script>
+<script src="js/testi-promessa-credenziali.js"></script>
+<script src="js/lingua.js"></script>
+</body>
+</html>
