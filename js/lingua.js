@@ -47,7 +47,8 @@
   st.textContent = '.lingue{display:flex;gap:2px;padding:3px;border:1px solid rgba(255,255,255,.12);border-radius:999px;margin-left:24px}' +
     '.lingue button{font:500 11px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;color:rgba(243,238,233,.55);background:none;border:0;padding:6px 9px;border-radius:999px;cursor:pointer;transition:color .2s,background .2s}' +
     '.lingue button:hover{color:#fff}.lingue button.attiva{background:#F3EEE9;color:#0A0807}' +
-    'nav .destra{display:flex;align-items:center}';
+    'nav .destra{display:flex;align-items:center}' +
+    '@media (max-width:480px){.lingue{margin-left:10px}.lingue button{padding:6px 7px}}';
   document.head.appendChild(st);
   const nav = document.querySelector('nav');
   if (nav) {
