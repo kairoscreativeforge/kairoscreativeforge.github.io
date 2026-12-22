@@ -4,139 +4,383 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kairos Creative Forge · LastKeyMedias</title>
-<meta name="description" content="Kairos Creative Forge: tutte le app creative di LastKeyMedias per Mac in un solo posto. Zero abbonamenti, i tuoi file restano sul Mac.">
+<meta name="description" content="Kairos Creative Forge: le app creative di LastKeyMedias per Mac in un solo posto. Video, foto, file e social, e i tuoi file restano sul Mac.">
+<link rel="icon" href="img/icona-1024.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-:root{--fondo:#0D0A08;--accento:#F4955F;--testo:rgba(255,255,255,.94);--tenue:rgba(255,255,255,.55);--scheda:rgba(255,255,255,.045);--linea:rgba(255,255,255,.09)}
+:root{--fondo:#0A0807;--testo:#F3EEE9;--tenue:rgba(243,238,233,.55);--linea:rgba(255,255,255,.1);--accento:#F4955F;
+ --arcobaleno:linear-gradient(90deg,#E8808A,#E6964F,#EFD070,#8CE05A,#8FDCD2,#9FD0FF,#B698F2)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--fondo);color:var(--testo);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:
- radial-gradient(40% 35% at 18% 12%,rgba(244,149,95,.22),transparent 70%),
- radial-gradient(35% 30% at 85% 20%,rgba(182,152,242,.16),transparent 70%),
- radial-gradient(40% 35% at 60% 90%,rgba(143,220,210,.10),transparent 70%);animation:sfondo 24s ease-in-out infinite alternate}
-@keyframes sfondo{to{transform:translate(4%,-3%) scale(1.06)}}
-@media (prefers-reduced-motion:reduce){body::before{animation:none}}
+html{scroll-behavior:smooth}
+body{background:var(--fondo);color:var(--testo);font:16px/1.55 "Inter Tight",-apple-system,sans-serif;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-.box{max-width:1120px;margin:0 auto;padding:0 24px}
-nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+button{font:inherit;color:inherit}
+.box{max-width:1240px;margin:0 auto;padding:0 28px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tenue)}
+
+/* cerchio che segue il cursore e inverte i colori (bianco ↔ nero) */
+.anello{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid #fff;border-radius:50%;pointer-events:none;z-index:100;mix-blend-mode:difference;transition:width .3s,height .3s,margin .3s,background .3s}
+.anello.su{width:76px;height:76px;margin:-38px 0 0 -38px;background:#fff}
+@media (hover:none){.anello{display:none}}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 28px;background:linear-gradient(rgba(10,8,7,.85),transparent)}
 .marchio{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px}
-.marchio img{width:36px;height:36px}
-.voci{display:flex;gap:26px;font-size:14px;color:var(--tenue)}
-.voci a:hover{color:var(--testo)}
-.eroe{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:72px 0 88px}
-.eroe small{font-size:12px;letter-spacing:.2em;color:var(--accento);font-weight:600}
-.eroe h1{font-size:60px;line-height:1.04;letter-spacing:-.02em;margin:14px 0 20px}
-.eroe h1 span{background:linear-gradient(90deg,#E8808A,#E6964F,#EFD070,#8CE05A,#8FDCD2,#9FD0FF,#B698F2);-webkit-background-clip:text;background-clip:text;color:transparent}
-.eroe p{font-size:19px;color:var(--tenue);max-width:520px}
-.pulsanti{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
-.pill{padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px}
-.pill.accento{background:var(--accento);color:#1C120B}
-.pill.scura{background:rgba(255,255,255,.08);border:1px solid var(--linea)}
-.vetrina{position:relative;aspect-ratio:1;display:grid;place-items:center}
-.vetrina>img{width:58%;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
-.vetrina>.orbita{position:absolute;width:24%;filter:drop-shadow(0 10px 20px rgba(0,0,0,.5))}
-section{padding:72px 0;border-top:1px solid var(--linea)}
-.titolo{font-size:12px;letter-spacing:.2em;color:var(--tenue);font-weight:600;margin-bottom:10px}
-h2{font-size:38px;letter-spacing:-.01em;margin-bottom:34px}
-.griglia{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.app{background:var(--scheda);border:1px solid var(--linea);border-radius:20px;padding:22px}
-.app img{width:78px;height:78px;margin:-7px 0 9px -7px}
-.app h3{font-size:17px}
-.app p{font-size:13.5px;color:var(--tenue);margin-top:6px}
+.marchio img{width:32px}
+.voci{display:flex;gap:28px;font-size:14px;color:var(--tenue)}
+.voci a:hover{color:#fff}
+
+/* ===== bottone download di B (bianco e nero) ===== */
+.download{display:flex;gap:14px;flex-wrap:wrap}
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;padding:17px 28px;font-weight:600;font-size:16px;background:#fff;color:#000;border-radius:999px}
+.btn svg{width:19px;height:19px}
+.rotola{display:inline-flex;overflow:hidden;height:1.25em;line-height:1.25em}
+.rotola b{display:inline-block;font-weight:inherit;white-space:pre;transition:transform .45s cubic-bezier(.7,0,.2,1);text-shadow:0 1.25em currentColor}
+.btn:hover .rotola b{transform:translateY(-1.25em)}
+.btn.win{background:transparent;color:rgba(255,255,255,.3);border:1px dashed rgba(255,255,255,.18);cursor:not-allowed}
+.btn.win .mono{color:inherit;font-size:10px;margin-left:4px}
+.parentesi{position:relative;padding:12px}
+.parentesi i{position:absolute;width:12px;height:12px;border:1.5px solid rgba(255,255,255,.6);transition:all .4s cubic-bezier(.7,0,.2,1)}
+.parentesi i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}.parentesi i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+.parentesi i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}.parentesi i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+.parentesi:hover i:nth-child(1){top:6px;left:6px}.parentesi:hover i:nth-child(2){top:6px;right:6px}.parentesi:hover i:nth-child(3){bottom:6px;left:6px}.parentesi:hover i:nth-child(4){bottom:6px;right:6px}
+.parentesi:hover i{border-color:#fff}
+
+/* ===== 1 · HERO: particelle in vortice che scappano dal cursore + icone che esplodono al clic ===== */
+.eroe{position:relative;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding:110px 0 60px}
+#particelle{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.eroe>*{position:relative;z-index:1}
+.eroe h1{font-size:clamp(52px,7.4vw,112px);font-weight:800;line-height:.92;letter-spacing:-.055em;margin:18px 0 22px}
+.eroe h1 em{font-style:normal;background:var(--arcobaleno);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eroe p{max-width:470px;color:var(--tenue);font-size:18px;margin-bottom:30px}
+.palco{position:relative;aspect-ratio:1;width:100%;max-width:560px;justify-self:center}
+.palco .centro{position:absolute;left:50%;top:50%;width:30%;translate:-50% -50%;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
+.palco .centro img{width:100%;display:block}
+.palco .pezzo{position:absolute;left:50%;top:50%;width:17%;will-change:transform;filter:drop-shadow(0 16px 30px rgba(0,0,0,.55));pointer-events:none}
+.palco .pezzo img{width:100%;display:block;border-radius:22%}
+
+/* ===== 3 · GIRA L'APP: scheda 3D che si capovolge al clic e cambia app a metà giro ===== */
+section{padding:130px 0}
+.testa{text-align:center;margin-bottom:56px}
+h2.grande{font-size:clamp(40px,6vw,84px);font-weight:700;letter-spacing:-.05em;line-height:.95;margin-top:14px}
+.vetrina{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.scena{perspective:1400px;display:grid;place-items:center}
+.carta{width:min(400px,80vw);aspect-ratio:4/5;border-radius:36px;background:radial-gradient(90% 70% at 50% 0,var(--tinta,rgba(244,149,95,.4)),transparent 65%),#16110E;border:1px solid var(--linea);display:grid;place-items:center;transform-style:preserve-3d;cursor:pointer;box-shadow:0 60px 120px -40px rgba(0,0,0,.8);transition:background .4s}
+.carta img{width:62%;filter:drop-shadow(0 30px 50px rgba(0,0,0,.6));transform:translateZ(60px)}
+.carta .mono{position:absolute;bottom:26px}
+.info h3{font-size:clamp(36px,4.5vw,60px);font-weight:700;letter-spacing:-.045em;line-height:1}
+.info p{color:var(--tenue);font-size:18px;margin:18px 0 30px;max-width:440px;min-height:4.8em}
+.scegli{display:flex;flex-wrap:wrap;gap:10px;position:relative}
+.scegli button{width:52px;height:52px;border-radius:14px;border:1px solid transparent;background:none;padding:3px;cursor:pointer;transition:transform .3s cubic-bezier(.3,1.6,.5,1),border-color .3s}
+.scegli button img{width:100%;border-radius:11px;display:block}
+.scegli button:hover{transform:translateY(-4px)}
+.scegli button.attivo{border-color:#fff;transform:translateY(-6px)}
+.gira{display:inline-flex;align-items:center;gap:10px;margin-top:28px;background:none;border:1px solid var(--linea);border-radius:999px;padding:12px 20px;cursor:pointer;font-weight:500}
+.gira:hover{border-color:#fff}
+
+/* ===== 4 · GRIGLIA: inclinazione 3D che segue il cursore ===== */
+.griglia{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1200px}
+.app{position:relative;border-radius:26px;padding:30px;background:#14100D;border:1px solid var(--linea);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.app::after{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.12),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.app:hover::after{opacity:1}
+.app img{width:96px;display:block;margin:-6px 0 18px -6px;transform:translateZ(40px);filter:drop-shadow(0 18px 26px rgba(0,0,0,.5))}
+.app h3{font-size:20px;font-weight:600;letter-spacing:-.02em;transform:translateZ(24px)}
+.app p{color:var(--tenue);font-size:14.5px;margin-top:8px;transform:translateZ(14px)}
+.app .mono{position:absolute;top:26px;right:28px}
+
+/* servizi */
 .servizi{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.servizio{background:var(--scheda);border:1px solid var(--linea);border-radius:22px;padding:30px;display:flex;gap:22px}
-.gettone{flex:none;width:72px;height:72px;border-radius:50%;padding:4px;background:conic-gradient(from 110deg,#E8808A,#E6964F,#EFD070,#8CE05A,#8FDCD2,#9FD0FF,#B698F2,#E8808A)}
-.gettone div{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 45% 40%,#241B16,#100B09);display:grid;place-items:center;font-weight:700;font-size:26px}
-.servizio h3{font-size:20px;margin-bottom:6px}
-.servizio p{color:var(--tenue);font-size:15px}
-.drive{flex:none;width:72px;height:72px;border-radius:18px;background:rgba(255,255,255,.07);display:grid;place-items:center;font-size:30px}
-.privato{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.privato div{padding:24px;border-radius:18px;border:1px solid var(--linea)}
-.privato b{display:block;margin-bottom:6px}
-.privato p{color:var(--tenue);font-size:14px}
-footer{padding:40px 0 60px;border-top:1px solid var(--linea);color:var(--tenue);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-footer .voci{gap:20px}
-@media (max-width:860px){
- .eroe{grid-template-columns:1fr;padding:40px 0 56px;text-align:center}
- .eroe h1{font-size:42px}
- .eroe small{display:block}
- .eroe p{font-size:17px;margin:0 auto}
- .pulsanti{justify-content:center}
- .voci.top{display:none}
- .vetrina{max-width:320px;margin:30px auto 0;width:100%}
- section{text-align:center}
+.card{border:1px solid var(--linea);border-radius:28px;padding:44px;background:#120E0B;display:flex;flex-direction:column}
+.card.calda{background:radial-gradient(80% 90% at 100% 0,rgba(244,149,95,.25),transparent 60%),#120E0B}
+.card h3{font-size:42px;font-weight:700;letter-spacing:-.04em;margin-top:8px}
+.card p{color:var(--tenue);margin-top:12px;max-width:460px}
+.flusso{display:flex;align-items:center;gap:12px;margin:30px 0 4px}
+.flusso img{width:60px}
+.flusso span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--accento),transparent);background-size:200% 100%;animation:flusso 2s linear infinite}
+@keyframes flusso{from{background-position:100% 0}to{background-position:-100% 0}}
+.pillole{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.pillole span{padding:6px 12px;border-radius:999px;font-size:13px;background:rgba(255,255,255,.07)}
+.card.fredda{background:radial-gradient(80% 90% at 0 0,rgba(159,208,255,.18),transparent 60%),#120E0B}
+.servizio-testa{display:flex;align-items:center;gap:18px}
+.servizio-testa img{width:84px;filter:drop-shadow(0 14px 24px rgba(0,0,0,.5))}
+.servizio-testa>div{position:relative}
+.servizio-testa .mono{position:absolute;left:0;bottom:100%;margin-bottom:10px;white-space:nowrap}
+.servizio-testa h3{margin:0;line-height:1}
+.servizio-testa{margin-top:22px}
+.teste{display:grid;gap:10px;margin-top:26px;flex:1;grid-auto-rows:1fr}
+.teste div{display:grid;grid-template-columns:12px 80px 1fr;gap:12px;align-items:center;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--linea)}
+.teste i{width:9px;height:9px;border-radius:50%;background:#7FD99A;box-shadow:0 0 10px #7FD99A}
+.passi{display:grid;gap:10px;margin-top:26px;counter-reset:p}
+.passi div{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--linea);counter-increment:p}
+.passi div::before{content:counter(p);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 13px "JetBrains Mono",monospace;color:#1C120B;background:var(--arcobaleno)}
+.passi b{font-weight:600}.passi span{color:var(--tenue);font-size:14px;display:block}
+.card .pillole{padding-top:22px}
+.teste b{font-weight:600}
+.teste span{color:var(--tenue);font-size:14px}
+em.arc{font-style:normal;background:var(--arcobaleno);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* promesse in evidenza */
+.promesse{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1200px}
+.promessa{position:relative;border-radius:30px;padding:34px 32px 36px;background:linear-gradient(180deg,#17110E,#0F0B09);border:1px solid var(--linea);overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.promessa::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--arcobaleno);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.25;transition:opacity .4s;pointer-events:none}
+.promessa::after{content:"";position:absolute;width:260px;height:260px;left:calc(50% - 130px);top:-110px;border-radius:50%;background:radial-gradient(circle,rgba(244,149,95,.2),transparent 70%);pointer-events:none}
+.promessa:hover{transform:translateY(-8px)}
+.promessa:hover::before{opacity:1}
+.riga-alta{position:relative;z-index:1;display:flex;justify-content:center;margin-bottom:30px}
+.promessa{text-align:center}
+.tessera{width:100px;height:100px;border-radius:28px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 40px -16px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08)}
+.tessera svg{width:58px;height:58px}
+.promessa b{position:relative;z-index:1;font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.promessa p{position:relative;z-index:1;color:var(--tenue);font-size:15px;margin-top:10px}
+
+/* ===== 5 · FINALE: il cursore scopre le icone nascoste sotto ===== */
+.scopri{position:relative;border-radius:40px;overflow:hidden;min-height:620px;display:grid;place-items:center;text-align:center;border:1px solid var(--linea);background:#0F0B09}
+.scopri .sotto{position:absolute;inset:-20px;display:grid;grid-template-columns:repeat(9,1fr);gap:16px;padding:20px;align-content:center;background:radial-gradient(60% 70% at 50% 50%,rgba(244,149,95,.35),transparent 70%),#1B130E;
+ -webkit-mask-image:radial-gradient(circle 190px at var(--mx,50%) var(--my,50%),#000 55%,transparent 100%);mask-image:radial-gradient(circle 190px at var(--mx,50%) var(--my,50%),#000 55%,transparent 100%)}
+.scopri .sotto img{width:100%;border-radius:22%}
+.scopri .sopra{position:relative;z-index:1;padding:60px 24px;pointer-events:none}
+.scopri .sopra .download{pointer-events:auto;justify-content:center;margin-top:34px}
+.scopri .btn.win{background:rgba(10,8,7,.75);backdrop-filter:blur(8px)}
+.scopri h2{font-size:clamp(54px,9vw,140px);font-weight:800;letter-spacing:-.055em;line-height:.92}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:40px 0 50px}
+footer div{display:flex;gap:22px}
+
+@media (max-width:900px){
+ .voci{display:none}
+ .eroe{grid-template-columns:1fr;text-align:center;padding-top:100px}
+ .eroe p{margin:0 auto 30px}.download{justify-content:center}
+ .palco{max-width:380px}
+ .vetrina{grid-template-columns:1fr;text-align:center;gap:40px}
+ .info p{margin-inline:auto}.scegli{justify-content:center}
  .griglia{grid-template-columns:1fr 1fr}
- .servizi,.privato{grid-template-columns:1fr}
- .app{text-align:center}
- .app img{margin:-7px auto 9px}
- .servizio{flex-direction:column;align-items:center;text-align:center}
- .privato div{text-align:center}
+ .servizi{grid-template-columns:1fr}.promesse{grid-template-columns:1fr}
+ .app,.card{text-align:center}.servizio-testa{justify-content:center;text-align:left;margin-top:26px}.teste div,.passi div{text-align:left}.app img{margin:-6px auto 18px}
+ .flusso,.pillole{justify-content:center}
+ .scopri .sotto{grid-template-columns:repeat(5,1fr)}
 }
-@media (max-width:480px){.griglia{grid-template-columns:1fr}}
+@media (max-width:560px){.griglia{grid-template-columns:1fr}.teste div{grid-template-columns:12px 1fr;row-gap:4px}.teste span{grid-column:2}.app img{width:84px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="box">
- <nav>
-  <a class="marchio" href="#"><img src="img/icona-1024.png" alt="">Kairos Creative Forge</a>
-  <div class="voci top"><a href="#app">Le app</a><a href="#servizi">Servizi</a><a href="#privacy">Privacy</a></div>
- </nav>
+<div class="anello" id="anello"></div>
+<nav>
+ <a class="marchio" href="#"><img src="img/icona-1024.png" alt="">Kairos</a>
+ <div class="voci"><a href="#app">Le app</a><a href="#privacy">Privacy</a><a href="#servizi">Servizi</a><a href="#scarica">Scarica</a></div>
+</nav>
 
- <div class="eroe">
+<div class="box">
+ <header class="eroe">
+  <canvas id="particelle"></canvas>
   <div>
-   <small>LASTKEYMEDIAS · PER MAC</small>
-   <h1>Tutte le app creative,<br><span>in un solo posto.</span></h1>
-   <p>Un'unica app nella barra dei menu installa, apre e aggiorna tutti i tuoi strumenti creativi — e li fa lavorare insieme. Zero abbonamenti, nessun server: i tuoi file restano sul Mac.</p>
-   <div class="pulsanti"><a class="pill accento" href="#app">Scopri le app</a><a class="pill scura" href="#servizi">Synapse e Drive</a></div>
+   <h1 style="margin-top:0">Una forgia.<br><em>Nove app.</em></h1>
+   <p>Kairos vive nella barra dei menu: installa, apre e aggiorna i tuoi strumenti creativi e li fa lavorare insieme. E i tuoi file restano sul Mac.</p>
+   <div class="download" id="scarica">
+    <span class="parentesi"><i></i><i></i><i></i><i></i><a class="btn" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9c-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1-2.8-4.1zM13.9 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg><span class="rotola" data-t="Scarica per Mac"></span></a></span>
+    <span class="parentesi" style="pointer-events:none"><span class="btn win"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.4 4.5v7H3zM11.4 4.4 21 3v8.5h-9.6zM3 12.5h7.4v7L3 18.5zM11.4 12.5H21V21l-9.6-1.4z"/></svg>Windows <span class="mono">· presto</span></span></span>
+   </div>
   </div>
-  <div class="vetrina">
-   <img src="img/icona-1024.png" alt="Kairos">
-   <img class="orbita" src="img/pandora-1024.png" style="top:4%;left:8%" alt="">
-   <img class="orbita" src="img/kroma-1024.png" style="top:2%;right:10%" alt="">
-   <img class="orbita" src="img/halo-1024.png" style="bottom:6%;left:2%" alt="">
-   <img class="orbita" src="img/theia-1024.png" style="bottom:2%;right:6%" alt="">
-   <img class="orbita" src="img/siphon-1024.png" style="top:42%;right:-4%;width:15%" alt="">
+  <div class="palco" id="palco">
+   <div class="centro"><img src="img/icona-1024.png" alt="Kairos"></div>
+  </div>
+ </header>
+</div>
+
+<!-- 3 · scheda 3D che si gira -->
+<section id="app"><div class="box">
+ <div class="testa"><span class="mono">Le app</span><h2 class="grande">Gira la scheda.</h2></div>
+ <div class="vetrina">
+  <div class="scena"><div class="carta" id="carta" title="Clicca per girare"><img id="cartaImg" src="img/pandora-1024.png" alt=""><span class="mono" id="cartaNum">01 / 09</span></div></div>
+  <div class="info">
+   <span class="mono" id="infoTipo">Video</span>
+   <h3 id="infoNome" style="margin-top:12px">Pandora VideoEditor</h3>
+   <p id="infoTesto">Il montaggio che si fa da solo. Dai il girato: taglia le pause, mette sottotitoli, musica e grafica.</p>
+   <div class="scegli" id="scegli"></div>
+   <button class="gira" id="gira">Gira la prossima ↻</button>
   </div>
  </div>
+</div></section>
 
- <section id="app">
-  <div class="titolo">LE APP</div>
-  <h2>Uno strumento per ogni lavoro.</h2>
-  <div class="griglia">
-   <div class="app"><img src="img/pandora-1024.png" alt=""><h3>Pandora VideoEditor</h3><p>Il montaggio che si fa da solo. Dai il girato: taglia le pause, mette sottotitoli, musica e grafica. Pronto da pubblicare, in orizzontale o in verticale.</p></div>
-   <div class="app"><img src="img/kroma-1024.png" alt=""><h3>Kroma PhotoEditor</h3><p>Ritocco da professionista, tutto sul tuo Mac. RAW, colore e maschere intelligenti — senza abbonamenti e senza caricare le tue foto da nessuna parte.</p></div>
-   <div class="app"><img src="img/theia-1024.png" alt=""><h3>Theia Storyboards</h3><p>Una lavagna infinita per pensare per immagini. Storyboard, moodboard, mappe e idee: trascini, colleghi e vedi l'intero progetto in un colpo d'occhio.</p></div>
-   <div class="app"><img src="img/halo-1024.png" alt=""><h3>Halo FileConverter</h3><p>Converti qualsiasi file senza aprire niente. Dal Finder scegli il formato: Halo converte, comprime e condivide. Niente siti, niente upload, niente attese.</p></div>
-   <div class="app"><img src="img/siphon-1024.png" alt=""><h3>Siphon WebDownloader</h3><p>Scarichi incollando un link, e basta. MP4 o MP3 alla massima qualità — con un controllo che non ti riempie il Mac di copie doppie dello stesso file.</p></div>
-   <div class="app"><img src="img/argus-1024.png" alt=""><h3>Argus ContentPlanner</h3><p>Instagram che lavora al posto tuo. Risposte automatiche, post programmati e i numeri che contano: cresci senza vivere incollato al telefono.</p></div>
-   <div class="app"><img src="img/talos-1024.png" alt=""><h3>Talos VPN</h3><p>Protezione su ogni Wi-Fi, di casa o del bar. Nasconde cosa fai online, ti avvisa delle reti pericolose e ferma pubblicità e tracker. Nessun registro, mai.</p></div>
-   <div class="app"><img src="img/pulse-1024.png" alt=""><h3>Pulse</h3><p>I click ripetitivi falli fare a lui. Automatizza clic e movimenti del mouse dalla barra dei menu: imposti una volta, Pulse ripete all'infinito.</p></div>
-   <div class="app"><img src="img/atlas-1024.png" alt=""><h3>Atlas Dashboard</h3><p>Progetti, clienti e incassi in un solo sguardo. E restano solo tuoi: Atlas non va mai su internet e non condivide niente, nemmeno con le altre app.</p></div>
+<!-- 4 · griglia con inclinazione 3D -->
+<section id="tutte" style="padding-top:0"><div class="box">
+ <div class="testa"><span class="mono">Tutte e nove</span><h2 class="grande">Uno strumento<br>per ogni lavoro.</h2></div>
+ <div class="griglia" id="griglia"></div>
+</div></section>
+
+<section id="servizi" style="padding-top:0"><div class="box">
+ <div class="testa"><span class="mono">I servizi di Kairos</span><h2 class="grande">Già dentro Kairos.<br>Niente da installare.</h2></div>
+ <div class="servizi">
+  <div class="card calda">
+   <div class="servizio-testa"><img src="img/synapse-icona-1024.png" alt="Synapse"><div><span class="mono">Il postino delle tue app</span><h3>Synapse</h3></div></div>
+   <p>Passa i file da un'app all'altra con un gesto, senza cartelle da cercare. Niente copie doppie: anche un video da 4 GB occupa spazio una volta sola.</p>
+   <div class="passi">
+    <div><span><b>Scegli il file</b><span>Da Siphon, da Halo o dal Finder con il tasto destro.</span></span></div>
+    <div><span><b>Scegli dove mandarlo</b><span>«Invia a…» e tocchi l'app che deve riceverlo.</span></span></div>
+    <div><span><b>Lo ritrovi già pronto</b><span>L'app lo apre da sola, dentro un progetto nuovo.</span></span></div>
+   </div>
+   <div class="flusso"><img src="img/siphon-1024.png" alt=""><span></span><img src="img/synapse-icona-1024.png" alt=""><span></span><img src="img/pandora-1024.png" alt=""></div>
   </div>
- </section>
-
- <section id="servizi">
-  <div class="titolo">I SERVIZI DI KAIROS</div>
-  <h2>I file passano da un'app all'altra.</h2>
-  <div class="servizi">
-   <div class="servizio"><div class="gettone"><div>Sy</div></div><div><h3>Synapse</h3><p>Da Halo, Siphon o dal Finder scegli «Invia a…» e il file arriva già pronto nell'app giusta. Niente copie doppie: anche un video da 4 GB occupa spazio una volta sola.</p></div></div>
-   <div class="servizio"><div class="drive">△</div><div><h3>Condividi con Drive</h3><p>Un clic e il file va nel tuo Google Drive, con il link già copiato da mandare al cliente. Scade dopo 24 ore, 48 ore, 7 o 30 giorni, e poi si cancella da solo.</p></div></div>
+  <div class="card fredda">
+   <div class="servizio-testa"><img src="img/cerberus-icona-1024.png" alt="Cerberus"><div><span class="mono">Il guardiano a tre teste</span><h3>Cerberus</h3></div></div>
+   <p>Fa la guardia al tuo Mac con tre teste. Tutto offline, senza mai avviare l'app sospetta: legge solo i suoi file.</p>
+   <div class="teste">
+    <div><i></i><b>App</b><span>Controlla ogni app prima che la installi: chi l'ha fatta, cosa chiede, cosa nasconde.</span></div>
+    <div><i></i><b>Mac</b><span>Esamina tutto il Mac quando non lo usi, senza rallentarti.</span></div>
+    <div><i></i><b>Guardia</b><span>Sorveglia i punti delicati giorno e notte e ti avvisa subito.</span></div>
+   </div>
+   <div class="pillole"><span>Tutto offline</span><span>Senza IA</span><span>Non rallenta il Mac</span><span>Quarantena reversibile</span></div>
   </div>
- </section>
+ </div>
+</div></section>
 
- <section id="privacy">
-  <div class="titolo">PRIVACY</div>
-  <h2>I tuoi file restano tuoi.</h2>
-  <div class="privato">
-   <div><b>Nessun server nostro</b><p>Tutto passa tra il tuo Mac e il tuo Google Drive. Niente pubblicità, niente statistiche.</p></div>
-   <div><b>Permesso minimo</b><p>Synapse vede solo i file che carica lui, non il resto del tuo Drive.</p></div>
-   <div><b>Chiavi nel Portachiavi</b><p>I codici di accesso restano nel Portachiavi del Mac, mai in chiaro.</p></div>
+<!-- vantaggi in evidenza -->
+<section id="privacy" style="padding-top:0"><div class="box">
+ <div class="testa"><span class="mono">Le nostre promesse</span><h2 class="grande">I tuoi file<br><em class="arc">restano tuoi.</em></h2></div>
+ <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="arc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8808A"/><stop offset=".35" stop-color="#EFD070"/><stop offset=".65" stop-color="#8FDCD2"/><stop offset="1" stop-color="#B698F2"/></linearGradient></defs></svg>
+ <div class="promesse">
+  <div class="promessa"><div class="riga-alta"><span class="tessera"><svg viewBox="0 0 24 24" fill="none" stroke="url(#arc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="6.5" rx="2"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="2"/><path d="M7 7.2h.01M7 16.7h.01"/><path d="M2.5 2.5l19 19"/></svg></span></div><b>Nessun server nostro</b><p>Kairos non ha un server dove far passare i tuoi file. Restano sul Mac, o nel tuo Google Drive quando scegli di condividerli. Niente pubblicità, niente statistiche su di te.</p></div>
+  <div class="promessa"><div class="riga-alta"><span class="tessera"><svg viewBox="0 0 24 24" fill="none" stroke="url(#arc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span></div><b>Solo i permessi che servono</b><p>Chiediamo l'accesso minimo, mai di più. Su Drive Synapse vede soltanto i file che ha caricato lui: foto, documenti e cartelle restano invisibili.</p></div>
+  <div class="promessa"><div class="riga-alta"><span class="tessera"><svg viewBox="0 0 24 24" fill="none" stroke="url(#arc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.6"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/><path d="M12 14.4v2.4"/></svg></span></div><b>Chiavi nel Portachiavi</b><p>Password e codici d'accesso finiscono nel Portachiavi del Mac, protetti e cifrati da Apple. Non li scriviamo mai in chiaro, da nessuna parte.</p></div>
+ </div>
+</div></section>
+
+<!-- 5 · il cursore scopre le icone -->
+<div class="box">
+ <div class="scopri" id="scopri">
+  <div class="sotto" id="sotto"></div>
+  <div class="sopra">
+   <h2>Accendi<br><em class="arc">la forgia.</em></h2>
+   <div class="download">
+    <span class="parentesi"><i></i><i></i><i></i><i></i><a class="btn" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9c-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1-2.8-4.1zM13.9 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg><span class="rotola" data-t="Scarica per Mac"></span></a></span>
+    <span class="parentesi" style="pointer-events:none"><span class="btn win"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.4 4.5v7H3zM11.4 4.4 21 3v8.5h-9.6zM3 12.5h7.4v7L3 18.5zM11.4 12.5H21V21l-9.6-1.4z"/></svg>Windows <span class="mono">· presto</span></span></span>
+   </div>
   </div>
- </section>
-
- <footer>
-  <span>© 2026 LastKeyMedias · Kairos Creative Forge</span>
-  <div class="voci"><a href="privacy.html">Privacy</a><a href="termini.html">Termini</a></div>
- </footer>
+ </div>
+ <footer><span class="mono">© 2026 LastKeyMedias · Kairos Creative Forge</span><div class="mono"><a href="privacy.html">Privacy</a><a href="termini.html">Termini</a></div></footer>
 </div>
+
+<script>
+const ferma = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const APP = [
+ {f:'pandora',n:'Pandora VideoEditor',t:'Video',c:'rgba(230,150,79,.45)',
+  d:"Butti dentro il girato e lui fa il resto: taglia pause e prese sbagliate, aggiunge sottotitoli, musica e scritte. Esporti pronto per Reel, TikTok o YouTube.",
+  b:"Montaggio automatico, in verticale o in orizzontale."},
+ {f:'kroma',n:'Kroma PhotoEditor',t:'Foto',c:'rgba(200,200,210,.3)',
+  d:"Apri il RAW, sistemi luce e colore, scontorni con le maschere intelligenti. Tutto succede sul tuo Mac: le foto non partono mai verso un server.",
+  b:"Ritocco RAW e colore, tutto sul tuo Mac."},
+ {f:'theia',n:'Theia Storyboards',t:'Idee',c:'rgba(140,224,90,.35)',
+  d:"Una lavagna senza bordi dove trascini immagini, note e frecce. Costruisci storyboard e moodboard e vedi l'intero progetto in un colpo d'occhio.",
+  b:"Storyboard e moodboard su una lavagna infinita."},
+ {f:'halo',n:'Halo FileConverter',t:'File',c:'rgba(182,152,242,.45)',
+  d:"Tasto destro su un file nel Finder, scegli il formato e hai finito. Video, foto, audio e documenti convertiti e compressi senza aprire nessun sito.",
+  b:"Converti e comprimi qualsiasi file dal Finder."},
+ {f:'siphon',n:'Siphon WebDownloader',t:'Download',c:'rgba(143,220,210,.4)',
+  d:"Copi un link e Siphon lo scarica in MP4 o MP3 alla massima qualità. Se quel file ce l'hai già, te lo dice prima di farti un doppione.",
+  b:"Video e audio da un link, senza doppioni."},
+ {f:'argus',n:'Argus ContentPlanner',t:'Social',c:'rgba(159,208,255,.4)',
+  d:"Risponde a commenti e messaggi, pubblica i post all'ora giusta e ti mostra i numeri che contano. Il tuo Instagram cresce anche quando sei offline.",
+  b:"Instagram in automatico: risposte, post, numeri."},
+ {f:'talos',n:'Talos VPN',t:'Sicurezza',c:'rgba(232,128,138,.45)',
+  d:"Accendi e sei protetto, sul Wi-Fi di casa come su quello del bar. Nasconde quello che fai online, blocca pubblicità e tracker e non tiene registri.",
+  b:"VPN e blocco tracker su ogni Wi-Fi."},
+ {f:'pulse',n:'Pulse',t:'Automazioni',c:'rgba(232,128,160,.4)',
+  d:"Imposti una volta clic e movimenti del mouse, Pulse li ripete quante volte vuoi. Parte dalla barra dei menu e si ferma con un tasto.",
+  b:"Clic e movimenti del mouse, ripetuti da soli."},
+ {f:'atlas',n:'Atlas Dashboard',t:'Gestione',c:'rgba(239,208,112,.4)',
+  d:"Progetti, clienti, scadenze e incassi in un'unica schermata. Non si collega mai a internet e non parla con le altre app: i tuoi conti restano tuoi.",
+  b:"Clienti e incassi in un colpo d'occhio, offline."}
+];
+const img = f => `img/${f}-1024.png`;
+
+// lettere che rotolano sul bottone
+document.querySelectorAll('.rotola').forEach(el=>{[...el.dataset.t].forEach((c,i)=>{const b=document.createElement('b');b.textContent=c;b.style.transitionDelay=i*18+'ms';el.appendChild(b)})});
+
+// ---------- 1a · particelle: vortice + scappano dal cursore e tornano ----------
+(()=>{
+ const cv=document.getElementById('particelle'),x=cv.getContext('2d'),eroe=cv.parentElement;
+ const COL=['#E8808A','#E6964F','#EFD070','#8CE05A','#8FDCD2','#9FD0FF','#B698F2','#ffffff'];
+ let W,H,dpr,P=[],mx=-9999,my=-9999,cx,cy;
+ function dim(){dpr=Math.min(devicePixelRatio,2);W=eroe.clientWidth;H=eroe.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
+  const palco=document.getElementById('palco').getBoundingClientRect(),r=eroe.getBoundingClientRect();
+  cx=palco.left-r.left+palco.width/2;cy=palco.top-r.top+palco.height/2;
+  const n=W<700?700:1600;P=[];for(let i=0;i<n;i++){const rad=60+Math.pow(Math.random(),.7)*Math.max(W,H)*.55,a=Math.random()*6.283;
+   P.push({a,rad,v:(.0009+Math.random()*.0016)*(260/rad+.3),x:cx+Math.cos(a)*rad,y:cy+Math.sin(a)*rad*.55,vx:0,vy:0,s:Math.random()*1.4+.3,c:COL[i%COL.length]})}}
+ dim();addEventListener('resize',dim);
+ eroe.addEventListener('mousemove',e=>{const r=eroe.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+ eroe.addEventListener('mouseleave',()=>{mx=my=-9999});
+ (function g(){
+  const sc=Math.min(scrollY/innerHeight,1); // scorrendo il vortice si stringe
+  x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
+  for(const p of P){
+   if(!ferma)p.a+=p.v*(1+sc*3);
+   const rr=p.rad*(1-sc*.6),tx=cx+Math.cos(p.a)*rr,ty=cy+Math.sin(p.a)*rr*.55;
+   const dx=p.x-mx,dy=p.y-my,d2=dx*dx+dy*dy;
+   if(d2<14000){const d=Math.sqrt(d2)||1,f=(1-d/118)*2.4;p.vx+=dx/d*f;p.vy+=dy/d*f}
+   p.vx+=(tx-p.x)*.02;p.vy+=(ty-p.y)*.02;p.vx*=.86;p.vy*=.86;p.x+=p.vx;p.y+=p.vy;
+   x.globalAlpha=.25+p.s*.4;x.fillStyle=p.c;x.fillRect(p.x,p.y,p.s,p.s);
+  }
+  requestAnimationFrame(g)})();
+})();
+
+// ---------- 1b · le 9 app girano piano attorno a Kairos ----------
+(()=>{
+ const palco=document.getElementById('palco'),pezzi=[];
+ APP.forEach((a,i)=>{const d=document.createElement('div');d.className='pezzo';d.innerHTML=`<img src="${img(a.f)}" alt="${a.n}">`;palco.appendChild(d);pezzi.push({el:d,ang:i/APP.length*6.283-1.5708})});
+ let t=0;
+ (function g(){if(!ferma)t+=1/60;const R=palco.clientWidth*.38;
+  for(const p of pezzi){const a=p.ang+t*.12;p.el.style.transform=`translate(calc(-50% + ${Math.cos(a)*R}px),calc(-50% + ${Math.sin(a)*R}px))`}
+  requestAnimationFrame(g)})();
+})();
+
+// ---------- 3 · scheda 3D: gira e cambia app a metà giro ----------
+(()=>{
+ const carta=document.getElementById('carta'),scegli=document.getElementById('scegli');let cur=0,occupata=false;
+ APP.forEach((a,i)=>{const b=document.createElement('button');b.innerHTML=`<img src="${img(a.f)}" alt="${a.n}">`;b.onclick=()=>vai(i);scegli.appendChild(b)});
+ function mostra(i){const a=APP[i];document.getElementById('cartaImg').src=img(a.f);document.getElementById('cartaNum').textContent=`0${i+1} / 09`;
+  document.getElementById('infoNome').textContent=a.n;document.getElementById('infoTesto').textContent=a.d;document.getElementById('infoTipo').textContent=a.t;
+  carta.style.setProperty('--tinta',a.c);[...scegli.children].forEach((b,k)=>b.classList.toggle('attivo',k===i))}
+ function vai(i){if(occupata||i===cur)return;occupata=true;const dir=i>cur?1:-1;
+  carta.animate([{transform:'rotateY(0)'},{transform:`rotateY(${90*dir}deg)`}],{duration:ferma?1:260,easing:'cubic-bezier(.7,0,1,.6)'}).onfinish=()=>{
+   cur=i;mostra(i);carta.animate([{transform:`rotateY(${-90*dir}deg)`},{transform:'rotateY(0)'}],{duration:ferma?1:520,easing:'cubic-bezier(.2,1.4,.4,1)'}).onfinish=()=>occupata=false}}
+ carta.onclick=()=>vai((cur+1)%9);document.getElementById('gira').onclick=()=>vai((cur+1)%9);
+ carta.addEventListener('mousemove',e=>{if(occupata)return;const r=carta.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;carta.style.transform=`rotateY(${px*18}deg) rotateX(${-py*18}deg)`});
+ carta.addEventListener('mouseleave',()=>carta.style.transform='');
+ mostra(0);
+})();
+
+// ---------- 4 · griglia: inclinazione 3D con il cursore ----------
+(()=>{
+ const g=document.getElementById('griglia');
+ APP.forEach((a,i)=>{const d=document.createElement('div');d.className='app';d.innerHTML=`<span class="mono">0${i+1}</span><img src="${img(a.f)}" alt=""><h3>${a.n}</h3><p>${a.b}</p>`;g.appendChild(d);
+  d.addEventListener('mousemove',e=>{const r=d.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+   d.style.transition='transform .1s';d.style.transform=`rotateY(${(px-.5)*14}deg) rotateX(${-(py-.5)*14}deg) translateZ(10px)`;
+   d.style.setProperty('--gx',px*100+'%');d.style.setProperty('--gy',py*100+'%')});
+  d.addEventListener('mouseleave',()=>{d.style.transition='';d.style.transform=''})});
+})();
+
+// ---------- 5 · il cursore scopre le icone nascoste ----------
+(()=>{
+ const s=document.getElementById('scopri'),sotto=document.getElementById('sotto');
+ function riempi(){sotto.innerHTML='';
+  const cols=getComputedStyle(sotto).gridTemplateColumns.split(' ').length,cella=sotto.clientWidth/cols,rows=Math.ceil(sotto.clientHeight/cella)+1,grid=[];
+  for(let k=0;k<cols*rows;k++){const vietati=[grid[k-1],grid[k-cols],grid[k-cols-1],grid[k-cols+1]];let n;do{n=Math.floor(Math.random()*9)}while(vietati.includes(n));grid.push(n);
+   const im=document.createElement('img');im.src=img(APP[n].f);im.alt='';sotto.appendChild(im)}}
+ riempi();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(riempi,200)});
+ let hover=false;
+ s.addEventListener('mousemove',e=>{hover=true;const r=s.getBoundingClientRect();sotto.style.setProperty('--mx',e.clientX-r.left+20+'px');sotto.style.setProperty('--my',e.clientY-r.top+20+'px')});
+ s.addEventListener('mouseleave',()=>hover=false);
+ // senza mouse (telefono) la luce gira da sola
+ let t=0;(function g(){if(!hover){t+=ferma?0:.008;const w=s.clientWidth,h=s.clientHeight;
+  sotto.style.setProperty('--mx',w/2+Math.cos(t)*w*.32+20+'px');sotto.style.setProperty('--my',h/2+Math.sin(t*1.3)*h*.3+20+'px')}requestAnimationFrame(g)})();
+})();
+
+// ---------- cerchio-cursore ----------
+(()=>{const a=document.getElementById('anello');
+ let lx=-100,ly=-100;const sopra=()=>{const el=document.elementFromPoint(lx,ly);a.classList.toggle('su',!!(el&&el.closest('a,button,.carta')))};
+ addEventListener('mousemove',e=>{lx=e.clientX;ly=e.clientY;a.style.transform=`translate(${lx}px,${ly}px)`;sopra()});
+ addEventListener('scroll',sopra,{passive:true});
+ document.addEventListener('mouseleave',()=>a.style.transform='translate(-100px,-100px)');})();
+</script>
 </body>
 </html>
