@@ -14,7 +14,7 @@ window.TESTI = {
 <section class="blocco"><h2>Use of Google data</h2><p>The use and transfer of information received from Google APIs comply with the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p></section>
 <section class="blocco"><h2>Atlas</h2><p>Atlas Dashboard does not connect to the internet and does not share data with the other apps: the data stays only on the Mac.</p></section>
 <section class="blocco en"><h2>Note</h2><p>This is a translation for convenience. In case of differences, the Italian version prevails.</p></section>`,
-  'piede.home': 'Home', 'piede.privacy': 'Privacy', 'piede.termini': 'Terms', 'piede.requisiti': 'Requirements', 'piede.servizi': 'Services'
+  'piede.home': 'Home', 'piede.privacy': 'Privacy', 'piede.termini': 'Terms', 'nav.requisiti': 'Minimum requirements', 'nav.esterni': 'External services', 'piede.requisiti': 'Minimum requirements', 'piede.servizi': 'External services'
  },
  es: {
   __titolo: 'Privacidad · Kairos Creative Forge',
@@ -30,6 +30,6 @@ window.TESTI = {
 <section class="blocco"><h2>Uso de los datos de Google</h2><p>El uso y la transferencia de la información recibida de las API de Google cumplen la <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, incluidos los requisitos de Limited Use.</p></section>
 <section class="blocco"><h2>Atlas</h2><p>Atlas Dashboard no se conecta a internet y no comparte datos con las otras apps: los datos se quedan solo en el Mac.</p></section>
 <section class="blocco en"><h2>Nota</h2><p>Esta es una traducción de cortesía. En caso de diferencias, prevalece la versión italiana.</p></section>`,
-  'piede.home': 'Inicio', 'piede.privacy': 'Privacidad', 'piede.termini': 'Términos', 'piede.requisiti': 'Requisitos', 'piede.servizi': 'Servicios'
+  'piede.home': 'Inicio', 'piede.privacy': 'Privacidad', 'piede.termini': 'Términos', 'nav.requisiti': 'Requisitos mínimos', 'nav.esterni': 'Servicios externos', 'piede.requisiti': 'Requisitos mínimos', 'piede.servizi': 'Servicios externos'
  }
 };

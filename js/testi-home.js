@@ -29,7 +29,7 @@ window.TESTI = {
   'prom.3': '<b>Protected credentials</b><p>Sign-in credentials are kept in the macOS Keychain, encrypted by the system. They are never stored in plain text or shared with third parties.</p>',
   'prom.leggi': 'How, why, pros and cons →',
   'forgia': 'Light <em class="arc">the forge.</em>',
-  'piede.privacy': 'Privacy', 'piede.termini': 'Terms', 'piede.requisiti': 'Requirements', 'piede.servizi': 'Services'
+  'piede.privacy': 'Privacy', 'piede.termini': 'Terms', 'nav.requisiti': 'Minimum requirements', 'nav.esterni': 'External services', 'piede.requisiti': 'Minimum requirements', 'piede.servizi': 'External services'
  },
  es: {
   __titolo: 'Kairos Creative Forge · LastKeyMedias',
@@ -60,7 +60,7 @@ window.TESTI = {
   'prom.3': '<b>Credenciales protegidas</b><p>Las credenciales de acceso se guardan en el Llavero de macOS, cifradas por el sistema. Nunca se guardan en texto plano ni se transmiten a terceros.</p>',
   'prom.leggi': 'Cómo, por qué, pros y contras →',
   'forgia': 'Enciende <em class="arc">la forja.</em>',
-  'piede.privacy': 'Privacidad', 'piede.termini': 'Términos', 'piede.requisiti': 'Requisitos', 'piede.servizi': 'Servicios'
+  'piede.privacy': 'Privacidad', 'piede.termini': 'Términos', 'nav.requisiti': 'Requisitos mínimos', 'nav.esterni': 'Servicios externos', 'piede.requisiti': 'Requisitos mínimos', 'piede.servizi': 'Servicios externos'
  }
 };
 

@@ -51,7 +51,7 @@ footer div{display:flex;flex-wrap:wrap;gap:10px 22px}
 <div class="anello" id="anello"></div>
 <nav>
  <a class="marchio" href="index.html"><img src="img/icona-1024.png" alt="">Kairos<span class="cf">Creative Forge</span></a>
- <div class="voci"><a href="index.html" data-i18n="nav.home">Home</a><a href="privacy.html" class="qui" data-i18n="nav.privacy">Privacy</a><a href="termini.html" data-i18n="nav.termini">Termini</a></div>
+ <div class="voci"><a href="requisiti.html" data-i18n="nav.requisiti">Requisiti minimi</a><a href="servizi.html" data-i18n="nav.esterni">Servizi esterni</a></div>
 </nav>
 <main data-i18n="main">
 <span class="mono">Ultimo aggiornamento: 20 novembre 2026</span>
@@ -66,11 +66,11 @@ footer div{display:flex;flex-wrap:wrap;gap:10px 22px}
 <section class="blocco"><h2>Atlas</h2><p>Atlas Dashboard non si collega a internet e non condivide dati con le altre app: i dati restano solo sul Mac.</p></section>
 <section class="blocco en"><h2>English summary</h2><p>Synapse only uses the Google Drive "drive.file" scope and can access only the files it creates. Files go from your Mac straight to your own Google Drive; no other server is involved and nothing is shared with third parties. Tokens are stored in the macOS Keychain. Expired links are closed and their files deleted. No ads, no analytics. Use of Google user data complies with the Google API Services User Data Policy, including the Limited Use requirements.</p></section>
 </main>
-<footer><span class="mono">© 2026 LastKeyMedias · Kairos Creative Forge</span><div class="mono"><a href="index.html" data-i18n="piede.home">Home</a><a href="requisiti.html" data-i18n="piede.requisiti">Requisiti</a><a href="servizi.html" data-i18n="piede.servizi">Servizi</a><a href="privacy.html" data-i18n="piede.privacy">Privacy</a><a href="termini.html" data-i18n="piede.termini">Termini</a></div></footer>
+<footer><span class="mono">© 2026 LastKeyMedias · Kairos Creative Forge</span><div class="mono"><a href="index.html" data-i18n="piede.home">Home</a><a href="requisiti.html" data-i18n="piede.requisiti">Requisiti minimi</a><a href="servizi.html" data-i18n="piede.servizi">Servizi esterni</a><a href="privacy.html" data-i18n="piede.privacy">Privacy</a><a href="termini.html" data-i18n="piede.termini">Termini</a></div></footer>
 <script>
 (()=>{const a=document.getElementById('anello');let lx=-100,ly=-100;
  const sopra=()=>{const el=document.elementFromPoint(lx,ly);a.classList.toggle('su',!!(el&&el.closest('a,button')))};
- addEventListener('mousemove',e=>{lx=e.clientX;ly=e.clientY;a.style.transform=`translate(${lx}px,${ly}px) translate(-50%,-50%)`;sopra()});
+ addEventListener('mousemove',e=>{lx=e.clientX;ly=e.clientY;a.style.transform=`translate(${lx}px,${ly}px) translate(-50%,-50%)`;if(!a.q){a.q=1;requestAnimationFrame(()=>{a.q=0;sopra()})}});
  addEventListener('scroll',sopra,{passive:true});})();
 </script>
 <script src="js/testi-privacy.js"></script>

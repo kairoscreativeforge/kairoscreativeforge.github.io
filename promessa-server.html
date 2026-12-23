@@ -54,7 +54,7 @@ footer div{display:flex;flex-wrap:wrap;gap:10px 22px}
 <div class="anello" id="anello"></div>
 <nav>
  <a class="marchio" href="index.html"><img src="img/icona-1024.png" alt="">Kairos<span class="cf">Creative Forge</span></a>
- <div class="voci"><a href="index.html" data-i18n="nav.home">Home</a><a href="privacy.html" data-i18n="nav.privacy">Privacy</a><a href="termini.html" data-i18n="nav.termini">Termini</a></div>
+ <div class="voci"><a href="requisiti.html" data-i18n="nav.requisiti">Requisiti minimi</a><a href="servizi.html" data-i18n="nav.esterni">Servizi esterni</a></div>
 </nav>
 <main data-i18n="main">
 <a class="mono indietro" href="index.html#privacy">← Torna alle promesse</a>
@@ -67,11 +67,11 @@ footer div{display:flex;flex-wrap:wrap;gap:10px 22px}
 <section class="blocco"><h2>Eccezioni</h2><ul><li><b>Siphon</b> scarica i contenuti dai siti da cui li prendi, come YouTube, Instagram, TikTok o Facebook.</li><li><b>Talos</b> instrada il traffico attraverso il server del fornitore VPN: è esattamente il suo compito.</li><li><b>Argus</b> comunica con Instagram tramite le API ufficiali di Meta e si appoggia a un server sempre acceso, così può rispondere ai messaggi e pubblicare i post anche quando il Mac è spento.</li><li>Le funzioni basate su <b>Claude</b>, dove presenti, inviano ad Anthropic il testo che scrivi, attraverso il tuo account Claude.</li></ul></section>
 <div class="altre"><span class="mono">Le altre promesse</span><a href="promessa-permessi.html">Permessi essenziali →</a><a href="promessa-credenziali.html">Credenziali protette →</a></div>
 </main>
-<footer><span class="mono">© 2026 LastKeyMedias · Kairos Creative Forge</span><div class="mono"><a href="index.html" data-i18n="piede.home">Home</a><a href="requisiti.html" data-i18n="piede.requisiti">Requisiti</a><a href="servizi.html" data-i18n="piede.servizi">Servizi</a><a href="privacy.html" data-i18n="piede.privacy">Privacy</a><a href="termini.html" data-i18n="piede.termini">Termini</a></div></footer>
+<footer><span class="mono">© 2026 LastKeyMedias · Kairos Creative Forge</span><div class="mono"><a href="index.html" data-i18n="piede.home">Home</a><a href="requisiti.html" data-i18n="piede.requisiti">Requisiti minimi</a><a href="servizi.html" data-i18n="piede.servizi">Servizi esterni</a><a href="privacy.html" data-i18n="piede.privacy">Privacy</a><a href="termini.html" data-i18n="piede.termini">Termini</a></div></footer>
 <script>
 (()=>{const a=document.getElementById('anello');let lx=-100,ly=-100;
  const sopra=()=>{const el=document.elementFromPoint(lx,ly);a.classList.toggle('su',!!(el&&el.closest('a,button')))};
- addEventListener('mousemove',e=>{lx=e.clientX;ly=e.clientY;a.style.transform=`translate(${lx}px,${ly}px) translate(-50%,-50%)`;sopra()});
+ addEventListener('mousemove',e=>{lx=e.clientX;ly=e.clientY;a.style.transform=`translate(${lx}px,${ly}px) translate(-50%,-50%)`;if(!a.q){a.q=1;requestAnimationFrame(()=>{a.q=0;sopra()})}});
  addEventListener('scroll',sopra,{passive:true});})();
 </script>
 <script src="js/testi-promessa-server.js"></script>
