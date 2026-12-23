@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Halo FileConverter · Kairos Creative Forge</title>
+<meta name="description" content="Halo FileConverter: selezioni un file nel Finder, premi Shift e dalla ruota converti, comprimi o mandi il file a un'altra app. Video, foto, audio e documenti sul tuo Mac.">
+<link rel="icon" href="img/icona-1024.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#0A0807;--testo:#F3EEE9;--tenue:rgba(243,238,233,.62);--linea:rgba(255,255,255,.1);--accento:#F4955F;--kroma:#B698F2;
+ --arcobaleno:linear-gradient(90deg,#E8808A,#E6964F,#EFD070,#8CE05A,#8FDCD2,#9FD0FF,#B698F2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--fondo);color:var(--testo);font:17px/1.65 "Inter Tight",-apple-system,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;left:50%;top:-320px;width:1000px;height:640px;margin-left:-500px;border-radius:50%;background:radial-gradient(closest-side,rgba(182,152,242,.13),transparent);z-index:-1;pointer-events:none}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tenue)}
+.anello{position:fixed;left:0;top:0;width:34px;height:34px;border:1.5px solid #fff;border-radius:50%;pointer-events:none;z-index:100;mix-blend-mode:difference;transition:width .3s,height .3s,background .3s}
+.anello.su{width:76px;height:76px;background:#fff}
+@media (hover:hover) and (pointer:fine){html,html *{cursor:none!important}}
+@media (hover:none){.anello{display:none}}
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 28px;background:linear-gradient(rgba(10,8,7,.92),rgba(10,8,7,0))}
+.marchio{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px;white-space:nowrap}
+.marchio img{width:32px}
+.marchio .cf{margin-left:-6px}
+@media (max-width:480px){.marchio{font-size:15px;gap:9px}.marchio img{width:28px}.marchio .cf{margin-left:-3px}}
+@media (max-width:340px){.marchio .cf{display:none}}
+.destra{display:flex;align-items:center}
+.voci{display:flex;gap:28px;font-size:14px;color:var(--tenue)}
+.voci a:hover{color:#fff}
+.largo{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* ---------- apertura ---------- */
+.apertura{text-align:center;padding:60px 0 40px}
+.indietro{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border:1px solid rgba(255,255,255,.32);border-radius:999px;background:rgba(255,255,255,.05);color:var(--testo);margin-bottom:34px;transition:background .2s,color .2s,border-color .2s}.indietro:hover{background:#fff;color:#0A0807;border-color:#fff}
+.apertura .icona{width:150px;filter:drop-shadow(0 30px 50px rgba(182,152,242,.28));margin-bottom:22px;animation:galleggia 6s ease-in-out infinite}
+@keyframes galleggia{50%{transform:translateY(-8px)}}
+h1{font-size:clamp(50px,8.4vw,118px);font-weight:800;letter-spacing:-.055em;line-height:.92;margin:14px 0 24px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#EBDDFF,#B698F2,#8E6BE0);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.apertura p{font-size:20px;color:var(--tenue);max-width:680px;margin:0 auto 34px}
+.bottoni{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:16px;border:1px solid var(--linea);transition:transform .2s,background .2s}
+.btn.pieno{background:#fff;color:#0A0807;border-color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.btn:not(.pieno):hover{background:rgba(255,255,255,.06)}
+.btn svg{width:18px;height:18px}
+
+/* ---------- video in arrivo ---------- */
+.video{margin:40px auto 0;aspect-ratio:16/9;border-radius:28px;border:1px dashed rgba(255,255,255,.22);background:radial-gradient(60% 80% at 50% 0,rgba(182,152,242,.12),transparent 70%),#0D0D0F;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}
+.video .play{width:92px;height:92px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);display:grid;place-items:center;margin:0 auto 18px;background:rgba(255,255,255,.04)}
+.video .play::after{content:"";border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:7px}
+.video b{display:block;font-size:20px;font-weight:600}
+
+/* ---------- blocchi ---------- */
+section.parte{padding:110px 0 0}
+.testa{max-width:760px;margin:0 auto 46px;text-align:center}
+h2{font-size:clamp(38px,5.4vw,72px);font-weight:800;letter-spacing:-.05em;line-height:.98;margin:14px 0 18px}
+h2 em{font-style:normal;color:var(--kroma)}
+.testa p{color:var(--tenue);font-size:18px}
+.modi{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.modo{border:1px solid var(--linea);border-radius:24px;padding:30px;background:linear-gradient(180deg,#141416,#0D0D0F)}
+.modo .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(182,152,242,.1);border:1px solid rgba(182,152,242,.38);color:var(--kroma);font-size:20px;margin-bottom:18px}
+.modo h3{font-size:24px;letter-spacing:-.03em;margin-bottom:8px}
+.modo p{color:var(--tenue);font-size:15.5px}
+.punti{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+.punti span{padding:7px 14px;border-radius:999px;font-size:14px;background:rgba(255,255,255,.06);border:1px solid var(--linea)}
+
+/* contenitore della schermata: la finestra è disegnata a 1280×800 e scalata */
+.schermo{position:relative;width:100%;aspect-ratio:16/10;border-radius:18px;overflow:hidden;box-shadow:0 60px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
+.schermo>.app{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0}
+.didascalia{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.didascalia span{font-size:14px;color:var(--tenue)}
+.didascalia span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--kroma);margin-right:8px;vertical-align:middle}
+
+/* ---------- generi ---------- */
+.generi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.genere{border:1px solid var(--linea);border-radius:22px;overflow:hidden;background:#0D0D0F}
+.genere .vista{aspect-ratio:4/3;position:relative}
+.genere div.t{padding:20px 22px 24px}
+.genere h3{font-size:20px;letter-spacing:-.02em;margin-bottom:6px}
+.genere p{color:var(--tenue);font-size:14.5px}
+.genere .tag{position:absolute;left:12px;top:12px;font:500 10px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;backdrop-filter:blur(6px)}
+
+/* ---------- telefono ---------- */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.duo .testo h2{text-align:left}
+.duo .testo p{color:var(--tenue);font-size:18px}
+.lista{list-style:none;display:grid;gap:12px;margin-top:24px}
+.lista li{padding-left:22px;position:relative;color:var(--tenue)}
+.lista li::before{content:"";position:absolute;left:0;top:.72em;width:9px;height:1.5px;background:var(--kroma)}
+.lista b{color:var(--testo);font-weight:600}
+.telefono-scena{display:flex;gap:30px;align-items:center;justify-content:center}
+.telefono{width:250px;aspect-ratio:9/19.5;border-radius:40px;padding:10px;background:#1b1714;box-shadow:0 0 0 2px #2c2622,0 50px 100px -30px rgba(0,0,0,.9)}
+.telefono .dentro{position:relative;width:100%;height:100%;border-radius:31px;overflow:hidden}
+.telefono .isola{position:absolute;top:9px;left:50%;width:76px;height:22px;margin-left:-38px;border-radius:20px;background:#000;z-index:3}
+.ig{position:absolute;inset:0;z-index:2;font:600 11px -apple-system,sans-serif;color:#fff}
+.ig .alto{position:absolute;top:42px;left:14px;font-size:16px;font-weight:700}
+.ig .lato{position:absolute;right:10px;bottom:80px;display:grid;gap:16px;text-align:center;font-size:10px}
+.ig .lato i{display:block;width:24px;height:24px;margin:0 auto 3px;border:2px solid #fff;border-radius:50%}
+.ig .basso{position:absolute;left:12px;right:56px;bottom:22px;font-weight:500;font-size:11px;line-height:1.4}
+.ig .basso b{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.ig .basso b::before{content:"";width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#F6B46E,#EE8A3C)}
+.qr{width:150px;padding:14px;border-radius:20px;background:#fff;color:#111;text-align:center;font:600 11px -apple-system,sans-serif}
+.qr .codice{aspect-ratio:1;margin-bottom:8px;background:
+ conic-gradient(from 90deg at 3px 3px,#0000 90deg,#111 0) 0 0/9px 9px}
+.qr .codice{position:relative;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 21' shape-rendering='crispEdges'%3E%3Cpath fill='%23111' d='M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z'/%3E%3Cpath fill='%23fff' d='M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z'/%3E%3Cpath fill='%23111' d='M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 0h1v2H9zM11 1h2v1h-2zM8 3h2v2H8zM11 4h1v3h-1zM9 7h3v1H9zM0 9h2v1H0zM3 8h2v2H3zM6 9h3v1H6zM10 9h2v2h-2zM13 8h2v1h-2zM16 9h3v1h-3zM19 8h2v3h-2zM1 11h3v1H1zM5 11h2v2H5zM8 12h2v1H8zM12 12h3v1h-3zM16 11h2v2h-2zM9 14h2v2H9zM12 14h1v3h-1zM14 15h3v1h-3zM18 14h3v1h-3zM8 17h3v1H8zM14 17h1v2h-1zM16 18h3v1h-3zM10 19h2v2h-2zM19 19h2v2h-2zM13 20h3v1h-3z'/%3E%3C/svg%3E");background-size:100% 100%}
+
+/* ---------- tutto il resto ---------- */
+.extra{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.extra div{border:1px solid var(--linea);border-radius:20px;padding:24px;background:rgba(255,255,255,.02)}
+.extra b{display:block;font-size:17px;margin-bottom:6px;letter-spacing:-.01em}
+.extra span{color:var(--tenue);font-size:15px}
+.fine{text-align:center;padding:130px 0 40px}
+.fine h2{font-size:clamp(30px,9.4vw,96px);white-space:nowrap}
+.altre{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:40px}
+.altre a{display:flex;align-items:center;gap:8px;border:1px solid var(--linea);border-radius:999px;padding:7px 16px 7px 8px;font-size:14px;font-weight:500;transition:background .2s}
+.altre a:hover{background:rgba(255,255,255,.06)}
+.altre img{width:26px}
+footer{max-width:1180px;margin:60px auto 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:30px 28px 50px;border-top:1px solid var(--linea)}
+footer div{display:flex;flex-wrap:wrap;gap:10px 22px}
+
+@media (max-width:900px){
+ .voci{display:none}.modi,.generi{grid-template-columns:1fr 1fr}.duo{grid-template-columns:1fr;gap:40px}.duo .testo h2{text-align:center}.duo .testo{text-align:center}.lista{text-align:left}
+ .extra{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){.modi,.generi,.extra{grid-template-columns:1fr}.apertura p{font-size:17px}.schermo{border-radius:10px}.telefono{width:200px}.qr{display:none}section.parte{padding-top:80px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.modi.quattro{grid-template-columns:repeat(4,1fr)}
+.modi.quattro .modo{padding:26px 22px}.modi.quattro .modo p{font-size:15px}
+@media (max-width:900px){.modi.quattro{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.modi.quattro{grid-template-columns:1fr}}
+/* =====================================================================
+   SCHERMATE DI HALO (ridisegnate dalle schermate vere, nomi inventati)
+   ===================================================================== */
+.schermo.quadro{aspect-ratio:4/3}
+.schermo.quadro>.app{width:640px;height:480px}
+.app.ha{font:500 13px/1.35 -apple-system,"SF Pro Text","Inter Tight",sans-serif;color:#F2ECE6;overflow:hidden;letter-spacing:0;
+ background:radial-gradient(70% 90% at 78% 10%,#F59A3A 0,#C9601A 28%,transparent 62%),radial-gradient(90% 80% at 0 100%,#E07A22 0,#9A420E 30%,transparent 65%),
+ conic-gradient(from 200deg at 55% 60%,#3A1606,#7A3410,#2A0F05,#5E260A,#3A1606)}
+.app.ha *{box-sizing:border-box}
+.ha-menu{position:absolute;left:0;right:0;top:0;height:28px;display:flex;align-items:center;gap:18px;padding:0 16px;font-size:13px;color:#fff;background:rgba(40,16,4,.35);backdrop-filter:blur(10px);z-index:30}
+.ha-menu b{font-weight:700}
+.ha-menu em{margin-left:auto;font-style:normal;display:flex;align-items:center;gap:14px}
+.ha-mini{width:22px;height:18px;border-radius:5px;display:grid;place-items:center;font:700 9.5px -apple-system,sans-serif;font-style:normal;background:#221A33;color:#C9B2F7}
+.ha-mini.ka{background:#2A1D16;color:#F4955F}
+.ha-dock{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;gap:7px;padding:7px 9px;border-radius:20px;background:rgba(40,22,12,.45);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);z-index:30}
+.ha-dock img{width:46px;height:46px}
+.ha-file{position:absolute;width:96px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.ha-file>span{font-size:11.5px;font-weight:600;line-height:1.25;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);padding:1px 4px;border-radius:4px}
+.ha-file.sel>span{background:#2A61D6}
+.ha-file>*:first-child{flex:none}
+.ha-thumb{background:center/cover;border-radius:3px;box-shadow:0 0 0 2px #fff,0 4px 10px rgba(0,0,0,.4)}
+.ha-thumb.film{box-shadow:0 0 0 2px #fff,0 4px 10px rgba(0,0,0,.4);border-left:6px dashed #111;border-right:6px dashed #111}
+.ha-cartella{width:64px;height:50px;border-radius:5px;background:linear-gradient(#5AB7F5,#3A93E6);position:relative;margin-top:8px}
+.ha-cartella::before{content:"";position:absolute;left:0;top:-7px;width:26px;height:10px;border-radius:4px 4px 0 0;background:#3A93E6}
+.ha-foglio{position:relative;background:#fff;border-radius:3px;clip-path:polygon(0 0,72% 0,100% 22%,100% 100%,0 100%);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.ha-foglio::after{content:"";position:absolute;right:0;top:0;width:28%;height:22%;background:#D8D2CC;border-bottom-left-radius:3px}
+.ha-foglio i{position:absolute;left:22%;right:22%;top:36%;height:26%;border:1.5px solid #8E9AA6;border-radius:2px;background:linear-gradient(135deg,transparent 55%,#B9C4CE 56%)}
+.ha-foglio b{position:absolute;left:0;right:0;bottom:8%;text-align:center;font:700 6.5px -apple-system,sans-serif;color:#9AA4AE;letter-spacing:.05em}
+/* ruota */
+.ha-ruota{position:absolute;z-index:10;filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))}
+.ha-ruota>svg{position:absolute;inset:0}
+.ha-voce{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:#F2ECE6;text-align:center}
+.ha-voce b{font:700 12px/1.25 -apple-system,sans-serif;letter-spacing:.08em}
+.ha-voce.su{color:#fff}
+.ha-centro{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px}
+.ha-centro .pill{margin-top:2px;padding:3px 9px;border-radius:6px;background:#2A61D6;color:#fff;font:600 12px -apple-system,sans-serif;white-space:nowrap}
+.ha-float{position:absolute;z-index:12;width:280px;padding:16px;border-radius:16px;background:#2A221E;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 60px rgba(0,0,0,.5);text-align:center;display:flex;flex-direction:column;gap:3px}
+.ha-float .img{height:170px;border-radius:8px;background:center/cover;margin-bottom:12px}
+.ha-float b{font-size:14px}.ha-float span{font-size:12.5px;color:#A8988C}.ha-float span.acc{color:#ED6B21;font-weight:600}
+/* finestra */
+.ha-velo{position:absolute;inset:0;background:rgba(20,8,2,.28)}
+.ha-fin{position:absolute;left:50%;top:46px;width:720px;height:680px;margin-left:-360px;z-index:20;background:#2A221E;border:1px solid rgba(255,255,255,.12);border-radius:16px;box-shadow:0 40px 90px rgba(0,0,0,.6);padding:16px 26px 0;display:flex;flex-direction:column}
+.ha-fin.largo{width:1010px;margin-left:-505px;height:660px}
+.ha-semafori{display:flex;gap:8px;margin-bottom:10px}.ha-semafori i{width:12px;height:12px;border-radius:50%;background:#FF5F57}.ha-semafori i:nth-child(2){background:#FEBC2E}.ha-semafori i:nth-child(3){background:#4A403A}
+.ha-testa{display:flex;align-items:center;gap:14px;padding:6px 6px 14px}
+.ha-testa .nm b{display:block;font-size:19px;font-weight:600}.ha-testa .nm span{font-size:11px;letter-spacing:.1em;color:#A8988C;font-weight:700}
+.ha-corpo{flex:1;overflow:hidden}
+.ha-schede{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:#342B26;margin-bottom:14px}
+.ha-schede div{padding:8px;border-radius:9px;text-align:center;font-weight:600;font-size:14.5px;color:#C9BCB1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px}
+.ha-schede div span{flex-basis:100%;font-size:11px;font-weight:500;color:#9A8B80}
+.ha-schede div.on{background:#ED6B21;color:#fff}.ha-schede div.on span{color:#FFE3D2}
+.ha-corpo h6{font:700 11.5px -apple-system,sans-serif;letter-spacing:.12em;color:#A8988C;margin:14px 0 9px}
+.ha-formati{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.ha-formati span{padding:12px 0;border-radius:10px;background:#40352E;text-align:center;font-weight:700;font-size:14px}
+.ha-formati span.on{background:#ED6B21}
+.ha-box{border:1.5px solid #6B3B26;border-radius:14px;padding:12px 14px;margin-top:4px}
+.ha-box small{display:block;font-size:13px;color:#A8988C;font-weight:600;margin-bottom:8px}
+.ha-box p{font-size:11.5px;color:#A8988C;margin-top:10px}
+.ha-opz{display:grid;gap:7px;margin-bottom:10px}
+.ha-opz.c3{grid-template-columns:repeat(3,1fr)}.ha-opz.c5{grid-template-columns:repeat(5,1fr)}
+.ha-opz div{padding:8px 4px;border-radius:10px;background:#40352E;text-align:center;border:1.5px solid transparent}
+.ha-opz div b{display:block;font-size:13.5px}.ha-opz div span{font-size:11px;color:#A8988C}
+.ha-opz div.on{background:#5A3220;border-color:#ED6B21}.ha-opz div.on span{color:#F2D6C6}
+.ha-tab{border-radius:10px;background:#342B26;overflow:hidden}
+.ha-tab div{display:grid;grid-template-columns:170px 1fr;padding:8px 14px;border-top:1px solid rgba(255,255,255,.06);font-size:13px}
+.ha-tab div:first-child{border-top:0}
+.ha-tab span{color:#A8988C}.ha-tab b{font-weight:600}.ha-tab b.acc{color:#ED6B21}
+.ha-pie{display:flex;justify-content:flex-end;gap:10px;padding:14px 0 16px}
+.ha-pie span{padding:9px 18px;border-radius:9px;background:#40352E;font-weight:600;font-size:14px}.ha-pie span.acc{background:#ED6B21}
+/* notifiche */
+.ha-sfondo{position:absolute;inset:0;background:radial-gradient(80% 90% at 90% 0,#F59A3A,#B5520F 40%,#3A1606 85%)}
+.ha-notifica{border-radius:18px;padding:16px 18px;background:rgba(48,34,26,.82);border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 50px rgba(0,0,0,.45);backdrop-filter:blur(16px)}
+.ha-notifica .r{display:flex;align-items:center;gap:12px}
+.ha-notifica .r .ha-mini{width:32px;height:30px;font-size:12px;border-radius:8px}
+.ha-notifica .r div{flex:1;min-width:0}.ha-notifica .r b{display:block;font-size:16px}.ha-notifica .r span{font-size:12.5px;color:#BDAEA2;white-space:nowrap}
+.ha-notifica em{font-style:normal;font-weight:700;font-size:24px;color:#ED6B21}
+.ha-notifica em.ok{width:28px;height:28px;border-radius:50%;background:#34C759;color:#fff;font-size:16px;display:grid;place-items:center}
+.ha-notifica .barra{height:6px;border-radius:4px;background:rgba(255,255,255,.12);margin:14px 0 12px}
+.ha-notifica .barra i{display:block;height:100%;border-radius:4px;background:#ED6B21}
+.ha-notifica .sotto{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#BDAEA2}
+.ha-notifica .sotto u{text-decoration:none;padding:7px 16px;border-radius:9px;background:rgba(255,255,255,.1);color:#fff;font-weight:600}
+.ha-notifica .bt{display:grid;grid-template-columns:repeat(4,auto);gap:7px}
+.ha-notifica .bt span{padding:8px 6px;border-radius:9px;background:rgba(255,255,255,.1);font-weight:600;font-size:12.5px;text-align:center;white-space:nowrap}
+.ha-notifica .bt span.acc{background:#ED6B21}.ha-notifica .bt span.su{background:rgba(255,255,255,.22)}
+.ha-notifica.alto{position:absolute;right:16px;top:40px;width:500px;z-index:20}
+/* invia a */
+.ha-invia{position:absolute;right:150px;top:240px;width:440px;z-index:22;padding:16px 14px;border-radius:16px;background:#17110E;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.ha-invia small{display:block;font-size:11px;font-weight:700;letter-spacing:.2em;color:#A8988C;padding:0 6px}
+.ha-invia small em{font-style:normal;letter-spacing:0;font-weight:600}
+.ha-invia .nome{display:block;font-size:14.5px;padding:3px 6px 10px}
+.ha-app{display:flex;align-items:center;gap:12px;padding:8px 6px;border-radius:10px}
+.ha-app:nth-of-type(1){background:rgba(255,255,255,.07)}
+.ha-app i{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;font:700 14px -apple-system,sans-serif;font-style:normal;background:#2A211C}
+.ha-app i.drive{color:#ED6B21;font-size:18px}
+.ha-app b{display:block;font-size:15px}.ha-app span{font-size:12.5px;color:#A8988C}
+.ha-invia hr{border:0;border-top:1px solid rgba(255,255,255,.1);margin:6px 4px}
+/* impostazioni · formati */
+.ha-seg{align-self:center;display:flex;padding:4px;border-radius:12px;background:#342B26;margin:-4px 0 18px}
+.ha-seg span{padding:7px 22px;border-radius:9px;font-weight:600;font-size:14px;color:#A8988C}.ha-seg span.on{background:#ED6B21;color:#fff}
+.ha-imp{flex:1;display:grid;grid-template-columns:190px 1fr;gap:20px;overflow:hidden;padding-bottom:16px}
+.ha-lista{border-radius:12px;background:#342B26;padding:10px;display:flex;flex-direction:column;gap:1px;overflow:hidden}
+.ha-lista .cerca{padding:7px 10px;border-radius:8px;background:#40352E;color:#A8988C;margin-bottom:8px}
+.ha-lista span{padding:6px 10px;font-size:14px;font-weight:600}
+.ha-tabelle{overflow:hidden}
+.ha-fam>b{display:flex;align-items:center;gap:8px;font-size:18px;margin:2px 0 10px}
+.ha-fam table{width:100%;border-collapse:collapse;border-radius:10px;overflow:hidden;background:#342B26;margin-bottom:22px;font-size:12px}
+.ha-fam th,.ha-fam td{padding:7px 4px;text-align:center;border-top:1px solid rgba(255,255,255,.06);border-left:1px solid rgba(255,255,255,.06)}
+.ha-fam th{color:#A8988C;font-weight:700;font-size:11.5px}
+.ha-fam td{color:#F2ECE6}
+.ha-fam tr.on{background:#4A2E21}
+</style>
+</head>
+<body>
+<div class="anello" id="anello"></div>
+<nav>
+ <a class="marchio" href="index.html"><img src="img/icona-1024.png" alt="">Kairos<span class="cf">Creative Forge</span></a>
+ <div class="destra"><div class="voci"><a href="index.html#tutte" data-i18n="nav.app">Le app</a><a href="index.html#privacy" data-i18n="nav.privacy">Privacy</a><a href="index.html#scopri" data-i18n="nav.scarica">Scarica</a></div></div>
+</nav>
+
+
+<!-- ================= APERTURA ================= -->
+<header class="apertura largo">
+ <a class="mono indietro" href="index.html#tutte">← I nove</a><br>
+ <img class="icona" src="img/halo-1024.png" alt="">
+ <div class="mono">File · 04 / 09</div>
+ <h1>Halo<br><em>FileConverter.</em></h1>
+ <p>Selezioni un file nel Finder, premi Shift e sotto il mouse si apre la ruota: converti, comprimi o mandi il file a un'altra app. Video, foto, audio e documenti, sul tuo Mac.</p>
+ <div class="bottoni">
+  <a class="btn pieno" href="https://github.com/kairoscreativeforge/kairoscreativeforge.github.io/releases/latest/download/Kairos-Creative-Forge.dmg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1-2.8-4.1zM14 5.2c.7-.8 1.2-2 1-3.2-1 0-2.3.7-3 1.5-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.4z"/></svg>Scarica Kairos per Mac</a>
+  <a class="btn" href="#modi">Guarda come funziona ↓</a>
+ </div>
+ <div class="video">
+  <div><div class="play"></div><b>Video di presentazione</b><span class="mono">In arrivo</span></div>
+ </div>
+</header>
+
+<!-- ================= LA RUOTA ================= -->
+<section class="parte largo" id="modi">
+ <div class="testa"><span class="mono">La ruota</span><h2>Premi Shift,<br><em>arriva la ruota.</em></h2>
+  <p>Selezioni uno o più file nel Finder e tocchi Shift: sotto il mouse si apre una ruota con otto voci. Converti, Comprimi e Invia a, più AirDrop, Float, Copy, Move e Copy Path. Esc o un clic fuori la chiudono.</p></div>
+ <div class="schermo"><div class="app ha" id="h-ruota"></div></div>
+ <div class="didascalia"><span>Un tocco di Shift, da solo</span><span>Uno o più file insieme</span><span>Anche dal menu in alto</span></div>
+ <div class="modi quattro" style="margin-top:40px">
+  <div class="modo"><h3>AirDrop</h3><p>Mandi i file a un iPhone o a un Mac qui vicino, senza aprire niente.</p></div>
+  <div class="modo"><h3>Float</h3><p>L'anteprima del file resta sopra tutte le finestre e la sposti dove vuoi.</p></div>
+  <div class="modo"><h3>Copy e Move</h3><p>Copy copia i file da incollare altrove, Move li sposta nella cartella che scegli.</p></div>
+  <div class="modo"><h3>Copy Path</h3><p>Copia il percorso del file, pronto da incollare nel Terminale o in una mail.</p></div>
+ </div>
+</section>
+
+<!-- ================= CONVERTI ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">Converti</span><h2>Scegli il formato,<br><em>vedi il risultato.</em></h2>
+  <p>La finestra ti dice tutto del file: peso, risoluzione, DPI, colore e quanto viene grande in stampa. Scegli il formato e le dimensioni, e prima di convertire vedi come sarà e quanto peserà.</p></div>
+ <div class="schermo"><div class="app ha" id="h-converti"></div></div>
+ <div class="didascalia"><span>Foto, RAW, video, audio e documenti</span><span>Dimensioni al 75, 50 o 25%</span><span>Peso stimato prima di partire</span></div>
+</section>
+
+<!-- ================= COMPRIMI ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">Comprimi</span><h2>Stesso formato,<br><em>file più leggero.</em></h2>
+  <p>Un .mov resta .mov, un .jpg resta .jpg: cambia solo il peso. Tre livelli per video, GIF, foto, audio e PDF. L'originale non si tocca mai: il file compresso arriva accanto, con «(compresso)» nel nome.</p></div>
+ <div class="schermo"><div class="app ha" id="h-comprimi"></div></div>
+ <div class="didascalia"><span>Leggera, Media o Forte</span><span>L'originale resta com'è</span><span>Se non si guadagna, tiene l'originale</span></div>
+</section>
+
+<!-- ================= AVANZAMENTO ================= -->
+<section class="parte largo">
+ <div class="duo">
+  <div class="testo"><span class="mono">Mentre lavora</span><h2>Tu continui,<br><em>Halo converte.</em></h2>
+   <p>La finestra si chiude e la conversione va avanti in una notifica in vetro in alto a destra, con la percentuale e il pulsante Annulla.</p>
+   <ul class="lista">
+    <li><b>Converti ancora</b> lo stesso file in un altro formato.</li>
+    <li><b>Mostra nel Finder</b> il file appena fatto.</li>
+    <li><b>Invia a…</b> un'altra app di Kairos.</li>
+    <li><b>Popup, Centro Notifiche o tutti e due</b>: scegli tu nelle Impostazioni.</li>
+   </ul></div>
+  <div class="schermo quadro"><div class="app ha" id="h-avanza"></div></div>
+ </div>
+</section>
+
+<!-- ================= INVIA A ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">Invia a</span><h2>Il file pronto,<br><em>già nell'app giusta.</em></h2>
+  <p>L'ultima voce della ruota manda i file alle app di Kairos che hai installato, con Synapse. Pandora li apre in un progetto, Theia li mette sulla lavagna, Kroma apre la foto. Con Kairos li carichi anche su Drive e copi il link per il cliente.</p></div>
+ <div class="schermo"><div class="app ha" id="h-invia"></div></div>
+ <div class="didascalia"><span>Solo le app installate</span><span>Anche dal riquadro «Fatto»</span><span>Drive e Cassetto di Synapse</span></div>
+</section>
+
+<!-- ================= FORMATI ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">Formati</span><h2>Sessantasette formati,<br><em>in nove famiglie.</em></h2>
+  <p>Immagini, foto RAW, documenti, fogli di calcolo, audio, video, archivi, sottotitoli e modelli grafici di Premiere e After Effects. Nelle Impostazioni una tabella ti dice cosa diventa cosa, e la ricerca trova subito il formato.</p></div>
+ <div class="schermo"><div class="app ha" id="h-formati"></div></div>
+ <div class="didascalia"><span>21 formati RAW</span><span>Word, Pages, PowerPoint e PDF</span><span>Excel, ODS e CSV</span></div>
+</section>
+
+<!-- ================= TUTTO IL RESTO ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">E poi</span><h2>Tutto il resto<br><em>che serve.</em></h2></div>
+ <div class="extra">
+  <div><b>La scorciatoia che vuoi</b><span>Shift, Shift premuto due volte, ⌃⌥R o ⌥⌘R. Maiuscole e Shift+clic non aprono la ruota.</span></div>
+  <div><b>Dove finiscono i file</b><span>Nella stessa cartella dell'originale o in Download, e se vuoi alla fine si apre il Finder.</span></div>
+  <div><b>MOV in MP4, subito</b><span>Se il video è già H.264 o HEVC cambia solo il contenitore: un attimo, e stesso peso.</span></div>
+  <div><b>Foto RAW</b><span>Canon, Nikon, Sony, Fuji, Olympus, Panasonic e altre, in JPG, PNG, TIFF, HEIC, WEBP o AVIF.</span></div>
+  <div><b>PDF e documenti</b><span>Un PDF diventa Word, Pages, PowerPoint, testo, Markdown, ePub, JPG o PNG.</span></div>
+  <div><b>Cartelle e archivi</b><span>Una cartella diventa ZIP, TAR o GZIP. Un RAR si apre e diventa ZIP.</span></div>
+  <div><b>Modelli grafici .mogrt</b><span>Ne tiri fuori l'anteprima video, la copertina e il progetto di After Effects con i suoi materiali.</span></div>
+  <div><b>Strumenti di conversione</b><span>FFmpeg, ImageMagick, LibreOffice e gli altri si installano una volta con Homebrew. Le immagini base vanno anche senza.</span></div>
+  <div><b>File in arrivo da Synapse</b><span>Un file mandato a Halo da un'altra app apre la finestra: scegli Converti o Comprimi.</span></div>
+ </div>
+</section>
+
+<section class="fine largo">
+ <span class="mono">Halo è dentro Kairos</span>
+ <h2>Pronto a <em>convertire?</em></h2>
+ <div class="bottoni" style="margin-top:30px"><a class="btn pieno" href="https://github.com/kairoscreativeforge/kairoscreativeforge.github.io/releases/latest/download/Kairos-Creative-Forge.dmg">Scarica Kairos per Mac</a><a class="btn" href="index.html#tutte">← Torna ai nove</a></div>
+ <div class="altre" id="altre"></div>
+</section>
+
+<footer><span class="mono">© 2026 LastKeyMedias · Kairos Creative Forge</span><div class="mono"><a href="index.html" data-i18n="piede.home">Home</a><a href="requisiti.html" data-i18n="piede.requisiti">Requisiti</a><a href="servizi.html" data-i18n="piede.servizi">Servizi</a><a href="privacy.html" data-i18n="piede.privacy">Privacy</a><a href="termini.html" data-i18n="piede.termini">Termini</a></div></footer>
+
+<script>
+// anello del cursore
+(()=>{const a=document.getElementById('anello');let lx=-100,ly=-100;
+ const sopra=()=>{const el=document.elementFromPoint(lx,ly);a.classList.toggle('su',!!(el&&el.closest('a,button')))};
+ addEventListener('mousemove',e=>{lx=e.clientX;ly=e.clientY;a.style.transform=`translate(${lx}px,${ly}px) translate(-50%,-50%)`;sopra()});
+ addEventListener('scroll',sopra,{passive:true});})();
+</script>
+<script src="js/halo-schermate.js"></script>
+<script>
+// le finestre sono disegnate a 1280×800: si scalano sulla larghezza del contenitore
+const scala=()=>document.querySelectorAll('.schermo').forEach(s=>{s.firstElementChild.style.transform=`scale(${s.clientWidth/s.firstElementChild.offsetWidth})`});
+scala();addEventListener('resize',scala);
+// le altre app
+[['pandora','Pandora VideoEditor','app-pandora.html'],['kroma','Kroma PhotoEditor','app-kroma.html'],['theia','Theia Storyboards','app-theia.html'],['siphon','Siphon WebDownloader'],['argus','Argus ContentPlanner'],['talos','Talos VPN'],['pulse','Pulse AutoClicker'],['atlas','Atlas Dashboard']]
+.forEach(([f,n,l])=>{document.getElementById('altre').insertAdjacentHTML('beforeend',`<a href="${l||'index.html#tutte'}"><img src="img/${f}-1024.png" alt="">${n}</a>`)});
+</script>
+<script src="js/testi-app-halo.js"></script>
+<script src="js/righe-pari.js"></script>
+<script src="js/lingua.js"></script>
+</body>
+</html>

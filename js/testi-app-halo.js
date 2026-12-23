@@ -1,0 +1,181 @@
+// Traduzioni della pagina di Halo (fa fede il testo italiano).
+// La barra in alto e il piede usano data-i18n (window.TESTI); il resto della pagina, schermate comprese,
+// si traduce pezzo per pezzo: ogni testo italiano ha la sua versione [inglese, spagnolo].
+window.TESTI = {
+ en: {'nav.app': 'The apps', 'nav.privacy': 'Privacy', 'nav.scarica': 'Download',
+  'piede.home': 'Home', 'piede.privacy': 'Privacy', 'piede.termini': 'Terms', 'piede.requisiti': 'Requirements', 'piede.servizi': 'Services',
+  __titolo: 'Halo FileConverter · Kairos Creative Forge',
+  __descrizione: 'Halo FileConverter: select a file in the Finder, press Shift and from the wheel convert it, compress it or send it to another app. Video, photos, audio and documents on your Mac.'},
+ es: {'nav.app': 'Las apps', 'nav.privacy': 'Privacidad', 'nav.scarica': 'Descargar',
+  'piede.home': 'Inicio', 'piede.privacy': 'Privacidad', 'piede.termini': 'Términos', 'piede.requisiti': 'Requisitos', 'piede.servizi': 'Servicios',
+  __titolo: 'Halo FileConverter · Kairos Creative Forge',
+  __descrizione: 'Halo FileConverter: seleccionas un archivo en el Finder, pulsas Shift y desde la rueda lo conviertes, lo comprimes o lo mandas a otra app. Vídeo, fotos, audio y documentos en tu Mac.'}
+};
+
+(() => {
+ const R = [
+ ["← I nove", "← The nine", "← Las nueve"],
+ ["File · 04 / 09", "Files · 04 / 09", "Archivos · 04 / 09"],
+ ["Selezioni un file nel Finder, premi Shift e sotto il mouse si apre la ruota: converti, comprimi o mandi il file a un'altra app. Video, foto, audio e documenti, sul tuo Mac.", "Select a file in the Finder, press Shift and the wheel opens under your mouse: convert, compress or send the file to another app. Video, photos, audio and documents, on your Mac.", "Seleccionas un archivo en el Finder, pulsas Shift y bajo el ratón se abre la rueda: conviertes, comprimes o mandas el archivo a otra app. Vídeo, fotos, audio y documentos, en tu Mac."],
+ ["Scarica Kairos per Mac", "Download Kairos for Mac", "Descargar Kairos para Mac"],
+ ["Guarda come funziona ↓", "See how it works ↓", "Mira cómo funciona ↓"],
+ ["Video di presentazione", "Introduction video", "Vídeo de presentación"],
+ ["In arrivo", "Coming soon", "Próximamente"],
+ // la ruota
+ ["La ruota", "The wheel", "La rueda"],
+ ["Premi Shift,", "Press Shift,", "Pulsa Shift,"],
+ ["arriva la ruota.", "here comes the wheel.", "llega la rueda."],
+ ["Selezioni uno o più file nel Finder e tocchi Shift: sotto il mouse si apre una ruota con otto voci. Converti, Comprimi e Invia a, più AirDrop, Float, Copy, Move e Copy Path. Esc o un clic fuori la chiudono.", "Select one or more files in the Finder and tap Shift: a wheel with eight options opens under your mouse. Convert, Compress and Send to, plus AirDrop, Float, Copy, Move and Copy Path. Esc or a click outside closes it.", "Seleccionas uno o más archivos en el Finder y tocas Shift: bajo el ratón se abre una rueda con ocho opciones. Convertir, Comprimir y Enviar a, más AirDrop, Float, Copy, Move y Copy Path. Esc o un clic fuera la cierran."],
+ ["Archivio", "File", "Archivo"], ["Modifica", "Edit", "Edición"], ["Vista", "View", "Visualización"], ["Vai", "Go", "Ir"], ["Finestra", "Window", "Ventana"], ["Aiuto", "Help", "Ayuda"],
+ ["mer 23 dic 15:49", "Wed 23 Dec 15:49", "mié 23 dic 15:49"],
+ ["Clienti", "Clients", "Clientes"], ["Reel dicembre", "December reels", "Reels de diciembre"], ["Esportati", "Exported", "Exportados"],
+ ["CONVERTI", "CONVERT", "CONVERTIR"], ["COMPRIMI", "COMPRESS", "COMPRIMIR"], ["INVIA A", "SEND TO", "ENVIAR A"],
+ ["11,8 MB · 6000 × 4000 px", "11.8 MB · 6000 × 4000 px", "11,8 MB · 6000 × 4000 px"],
+ ["24,0 MP · 300 dpi", "24.0 MP · 300 dpi", "24,0 MP · 300 dpi"],
+ ["Un tocco di Shift, da solo", "A single tap of Shift", "Un toque de Shift, solo"],
+ ["Uno o più file insieme", "One or more files at once", "Uno o más archivos a la vez"],
+ ["Anche dal menu in alto", "Also from the menu bar", "También desde el menú de arriba"],
+ ["Mandi i file a un iPhone o a un Mac qui vicino, senza aprire niente.", "Send files to a nearby iPhone or Mac without opening anything.", "Mandas los archivos a un iPhone o a un Mac cercano, sin abrir nada."],
+ ["L'anteprima del file resta sopra tutte le finestre e la sposti dove vuoi.", "The file preview stays above every window and you move it wherever you like.", "La vista previa queda encima de todas las ventanas y la mueves donde quieras."],
+ ["Copy e Move", "Copy and Move", "Copy y Move"],
+ ["Copy copia i file da incollare altrove, Move li sposta nella cartella che scegli.", "Copy copies the files to paste elsewhere, Move moves them to the folder you choose.", "Copy copia los archivos para pegarlos en otro sitio, Move los mueve a la carpeta que eliges."],
+ ["Copia il percorso del file, pronto da incollare nel Terminale o in una mail.", "Copies the file's path, ready to paste into Terminal or an email.", "Copia la ruta del archivo, lista para pegar en el Terminal o en un correo."],
+ // converti
+ ["Converti", "Convert", "Convertir"],
+ ["Scegli il formato,", "Pick the format,", "Eliges el formato,"],
+ ["vedi il risultato.", "see the result.", "ves el resultado."],
+ ["La finestra ti dice tutto del file: peso, risoluzione, DPI, colore e quanto viene grande in stampa. Scegli il formato e le dimensioni, e prima di convertire vedi come sarà e quanto peserà.", "The window tells you everything about the file: size, resolution, DPI, colour and how big it prints. Pick the format and dimensions, and before converting you see what it will look like and how much it will weigh.", "La ventana te dice todo del archivo: peso, resolución, DPI, color y qué tamaño tiene impreso. Eliges el formato y las dimensiones, y antes de convertir ves cómo será y cuánto pesará."],
+ ["IMMAGINI · JPG", "IMAGES · JPG", "IMÁGENES · JPG"],
+ ["Cambia formato (es. MOV → MP4)", "Change format (e.g. MOV → MP4)", "Cambia el formato (p. ej. MOV → MP4)"],
+ ["Comprimi", "Compress", "Comprimir"],
+ ["Stesso formato, file più leggero", "Same format, lighter file", "Mismo formato, archivo más ligero"],
+ ["CONVERTI IN", "CONVERT TO", "CONVERTIR A"],
+ ["RISULTATO · WEBP", "RESULT · WEBP", "RESULTADO · WEBP"],
+ ["Dimensioni", "Dimensions", "Dimensiones"],
+ ["Originale", "Original", "Original"],
+ ["1080 px largh.", "1080 px wide", "1080 px de ancho"],
+ ["2048 px largh.", "2048 px wide", "2048 px de ancho"],
+ ["Risoluzione", "Resolution", "Resolución"],
+ ["6000 × 4000 px · 24,0 MP", "6000 × 4000 px · 24.0 MP", "6000 × 4000 px · 24,0 MP"],
+ ["Stampa a 300 dpi", "Print at 300 dpi", "Impresión a 300 dpi"],
+ ["50,8 × 33,9 cm", "50.8 × 33.9 cm", "50,8 × 33,9 cm"],
+ ["Colore", "Colour", "Color"],
+ ["Peso stimato", "Estimated size", "Peso estimado"],
+ ["≈ 7,2 MB  (−39%)", "≈ 7.2 MB  (−39%)", "≈ 7,2 MB  (−39%)"],
+ ["Annulla", "Cancel", "Cancelar"],
+ ["Converti in WEBP", "Convert to WEBP", "Convertir a WEBP"],
+ ["Foto, RAW, video, audio e documenti", "Photos, RAW, video, audio and documents", "Fotos, RAW, vídeo, audio y documentos"],
+ ["Dimensioni al 75, 50 o 25%", "Dimensions at 75, 50 or 25%", "Dimensiones al 75, 50 o 25 %"],
+ ["Peso stimato prima di partire", "Estimated size before you start", "Peso estimado antes de empezar"],
+ // comprimi
+ ["Stesso formato,", "Same format,", "Mismo formato,"],
+ ["file più leggero.", "lighter file.", "archivo más ligero."],
+ ["Un .mov resta .mov, un .jpg resta .jpg: cambia solo il peso. Tre livelli per video, GIF, foto, audio e PDF. L'originale non si tocca mai: il file compresso arriva accanto, con «(compresso)» nel nome.", "A .mov stays .mov, a .jpg stays .jpg: only the size changes. Three levels for video, GIFs, photos, audio and PDFs. The original is never touched: the compressed file lands next to it, with «(compresso)» in its name.", "Un .mov sigue siendo .mov, un .jpg sigue siendo .jpg: solo cambia el peso. Tres niveles para vídeo, GIF, fotos, audio y PDF. El original nunca se toca: el archivo comprimido llega al lado, con «(compresso)» en el nombre."],
+ ["QUANTO COMPRIMERE", "HOW MUCH TO COMPRESS", "CUÁNTO COMPRIMIR"],
+ ["Leggera", "Light", "Ligera"], ["Qualità quasi identica", "Almost identical quality", "Calidad casi idéntica"],
+ ["Media", "Medium", "Media"], ["Il miglior equilibrio", "The best balance", "El mejor equilibrio"],
+ ["Forte", "Strong", "Fuerte"], ["Il più piccolo possibile", "As small as possible", "Lo más pequeño posible"],
+ ["Formato", "Format", "Formato"],
+ ["JPG (resta lo stesso)", "JPG (stays the same)", "JPG (sigue igual)"],
+ ["Peso originale", "Original size", "Peso original"],
+ ["11,8 MB", "11.8 MB", "11,8 MB"],
+ ["circa 5,9 MB (−50%)", "about 5.9 MB (−50%)", "unos 5,9 MB (−50%)"],
+ ["Dove", "Where", "Dónde"],
+ ["Accanto all'originale, «nome (compresso)»", "Next to the original, «name (compresso)»", "Junto al original, «nombre (compresso)»"],
+ ["L'originale non viene mai toccato; se non si guadagna niente, Halo tiene l'originale.", "The original is never touched; if nothing is gained, Halo keeps the original.", "El original nunca se toca; si no se gana nada, Halo se queda con el original."],
+ ["Comprimi · Media", "Compress · Medium", "Comprimir · Media"],
+ ["Leggera, Media o Forte", "Light, Medium or Strong", "Ligera, Media o Fuerte"],
+ ["L'originale resta com'è", "The original stays as it is", "El original queda como está"],
+ ["Se non si guadagna, tiene l'originale", "If nothing is gained, it keeps the original", "Si no se gana, se queda con el original"],
+ // avanzamento
+ ["Mentre lavora", "While it works", "Mientras trabaja"],
+ ["Tu continui,", "You carry on,", "Tú sigues,"],
+ ["Halo converte.", "Halo converts.", "Halo convierte."],
+ ["La finestra si chiude e la conversione va avanti in una notifica in vetro in alto a destra, con la percentuale e il pulsante Annulla.", "The window closes and the conversion carries on in a glass notification at the top right, with the percentage and a Cancel button.", "La ventana se cierra y la conversión sigue en una notificación de cristal arriba a la derecha, con el porcentaje y el botón Cancelar."],
+ ["Converti ancora", "Convert again", "Convertir otra vez"],
+ ["lo stesso file in un altro formato.", "the same file into another format.", "el mismo archivo a otro formato."],
+ ["Mostra nel Finder", "Show in Finder", "Mostrar en el Finder"],
+ ["il file appena fatto.", "the file you just made.", "el archivo recién hecho."],
+ ["Invia a…", "Send to…", "Enviar a…"],
+ ["un'altra app di Kairos.", "another Kairos app.", "otra app de Kairos."],
+ ["Popup, Centro Notifiche o tutti e due", "Popup, Notification Centre or both", "Popup, Centro de notificaciones o los dos"],
+ [": scegli tu nelle Impostazioni.", ": your choice in Settings.", ": lo eliges en Ajustes."],
+ ["Converto in WEBP…", "Converting to WEBP…", "Convirtiendo a WEBP…"],
+ ["Conversione in corso", "Converting", "Conversión en curso"],
+ ["✕ Annulla", "✕ Cancel", "✕ Cancelar"],
+ ["Conversione completata", "Conversion complete", "Conversión completada"],
+ ["vasi-ceramica.webp · 7,0 MB · 6000 × 4000 px", "vasi-ceramica.webp · 7.0 MB · 6000 × 4000 px", "vasi-ceramica.webp · 7,0 MB · 6000 × 4000 px"],
+ ["Chiudi", "Close", "Cerrar"],
+ // invia a
+ ["Invia a", "Send to", "Enviar a"],
+ ["Il file pronto,", "The file ready,", "El archivo listo,"],
+ ["già nell'app giusta.", "already in the right app.", "ya en la app adecuada."],
+ ["L'ultima voce della ruota manda i file alle app di Kairos che hai installato, con Synapse. Pandora li apre in un progetto, Theia li mette sulla lavagna, Kroma apre la foto. Con Kairos li carichi anche su Drive e copi il link per il cliente.", "The last option on the wheel sends files to the Kairos apps you have installed, through Synapse. Pandora opens them in a project, Theia puts them on the board, Kroma opens the photo. With Kairos you can also upload them to Drive and copy the link for your client.", "La última opción de la rueda manda los archivos a las apps de Kairos que tienes instaladas, con Synapse. Pandora los abre en un proyecto, Theia los pone en la pizarra, Kroma abre la foto. Con Kairos también los subes a Drive y copias el enlace para el cliente."],
+ ["vasi-ceramica.webp · 7,0 MB", "vasi-ceramica.webp · 7.0 MB", "vasi-ceramica.webp · 7,0 MB"],
+ ["· con Synapse", "· with Synapse", "· con Synapse"],
+ ["Nuovo progetto o progetto aperto", "New project or open project", "Proyecto nuevo o proyecto abierto"],
+ ["Mettilo sulla lavagna", "Put it on the board", "Ponlo en la pizarra"],
+ ["Apri la foto", "Open the photo", "Abre la foto"],
+ ["Carica e copia il link da mandare al cliente", "Upload and copy the link to send to the client", "Sube y copia el enlace para mandar al cliente"],
+ ["Lascia nel Cassetto", "Leave in the Drawer", "Dejar en el Cajón"],
+ ["Resta in Synapse per 7 giorni", "Stays in Synapse for 7 days", "Se queda en Synapse 7 días"],
+ ["Solo le app installate", "Only the apps you have installed", "Solo las apps instaladas"],
+ ["Anche dal riquadro «Fatto»", "Also from the «Done» box", "También desde el recuadro «Hecho»"],
+ ["Drive e Cassetto di Synapse", "Drive and the Synapse Drawer", "Drive y el Cajón de Synapse"],
+ // formati
+ ["Formati", "Formats", "Formatos"],
+ ["Sessantasette formati,", "Sixty-seven formats,", "Sesenta y siete formatos,"],
+ ["in nove famiglie.", "in nine families.", "en nueve familias."],
+ ["Immagini, foto RAW, documenti, fogli di calcolo, audio, video, archivi, sottotitoli e modelli grafici di Premiere e After Effects. Nelle Impostazioni una tabella ti dice cosa diventa cosa, e la ricerca trova subito il formato.", "Images, RAW photos, documents, spreadsheets, audio, video, archives, subtitles and motion graphics templates from Premiere and After Effects. In Settings a table tells you what turns into what, and search finds the format straight away.", "Imágenes, fotos RAW, documentos, hojas de cálculo, audio, vídeo, archivos comprimidos, subtítulos y plantillas gráficas de Premiere y After Effects. En Ajustes una tabla te dice qué se convierte en qué, y la búsqueda encuentra el formato al momento."],
+ ["Generale", "General", "General"],
+ ["⌕ Cerca", "⌕ Search", "⌕ Buscar"],
+ ["Immagini", "Images", "Imágenes"],
+ ["Foto RAW", "RAW photos", "Fotos RAW"],
+ ["21 formati RAW", "21 RAW formats", "21 formatos RAW"],
+ ["Word, Pages, PowerPoint e PDF", "Word, Pages, PowerPoint and PDF", "Word, Pages, PowerPoint y PDF"],
+ ["Excel, ODS e CSV", "Excel, ODS and CSV", "Excel, ODS y CSV"],
+ // tutto il resto
+ ["E poi", "And then", "Y además"],
+ ["Tutto il resto", "Everything else", "Todo lo demás"],
+ ["che serve.", "you need.", "que hace falta."],
+ ["La scorciatoia che vuoi", "The shortcut you want", "El atajo que quieras"],
+ ["Shift, Shift premuto due volte, ⌃⌥R o ⌥⌘R. Maiuscole e Shift+clic non aprono la ruota.", "Shift, Shift pressed twice, ⌃⌥R or ⌥⌘R. Capitals and Shift-click don't open the wheel.", "Shift, Shift pulsado dos veces, ⌃⌥R o ⌥⌘R. Las mayúsculas y Shift+clic no abren la rueda."],
+ ["Dove finiscono i file", "Where files end up", "Dónde acaban los archivos"],
+ ["Nella stessa cartella dell'originale o in Download, e se vuoi alla fine si apre il Finder.", "In the same folder as the original or in Downloads, and if you like the Finder opens at the end.", "En la misma carpeta que el original o en Descargas, y si quieres al final se abre el Finder."],
+ ["MOV in MP4, subito", "MOV to MP4, instantly", "MOV a MP4, al instante"],
+ ["Se il video è già H.264 o HEVC cambia solo il contenitore: un attimo, e stesso peso.", "If the video is already H.264 or HEVC only the container changes: a moment, and the same size.", "Si el vídeo ya es H.264 o HEVC solo cambia el contenedor: un momento, y el mismo peso."],
+ ["Canon, Nikon, Sony, Fuji, Olympus, Panasonic e altre, in JPG, PNG, TIFF, HEIC, WEBP o AVIF.", "Canon, Nikon, Sony, Fuji, Olympus, Panasonic and more, into JPG, PNG, TIFF, HEIC, WEBP or AVIF.", "Canon, Nikon, Sony, Fuji, Olympus, Panasonic y otras, a JPG, PNG, TIFF, HEIC, WEBP o AVIF."],
+ ["PDF e documenti", "PDFs and documents", "PDF y documentos"],
+ ["Un PDF diventa Word, Pages, PowerPoint, testo, Markdown, ePub, JPG o PNG.", "A PDF becomes Word, Pages, PowerPoint, text, Markdown, ePub, JPG or PNG.", "Un PDF se convierte en Word, Pages, PowerPoint, texto, Markdown, ePub, JPG o PNG."],
+ ["Cartelle e archivi", "Folders and archives", "Carpetas y archivos comprimidos"],
+ ["Una cartella diventa ZIP, TAR o GZIP. Un RAR si apre e diventa ZIP.", "A folder becomes ZIP, TAR or GZIP. A RAR opens up and becomes ZIP.", "Una carpeta se convierte en ZIP, TAR o GZIP. Un RAR se abre y se convierte en ZIP."],
+ ["Modelli grafici .mogrt", ".mogrt graphics templates", "Plantillas gráficas .mogrt"],
+ ["Ne tiri fuori l'anteprima video, la copertina e il progetto di After Effects con i suoi materiali.", "Pull out the video preview, the cover and the After Effects project with its assets.", "Sacas la vista previa en vídeo, la portada y el proyecto de After Effects con sus materiales."],
+ ["Strumenti di conversione", "Conversion tools", "Herramientas de conversión"],
+ ["FFmpeg, ImageMagick, LibreOffice e gli altri si installano una volta con Homebrew. Le immagini base vanno anche senza.", "FFmpeg, ImageMagick, LibreOffice and the others install once with Homebrew. Basic images work without them too.", "FFmpeg, ImageMagick, LibreOffice y los demás se instalan una vez con Homebrew. Las imágenes básicas funcionan también sin ellos."],
+ ["File in arrivo da Synapse", "Files arriving from Synapse", "Archivos que llegan de Synapse"],
+ ["Un file mandato a Halo da un'altra app apre la finestra: scegli Converti o Comprimi.", "A file sent to Halo from another app opens the window: choose Convert or Compress.", "Un archivo enviado a Halo desde otra app abre la ventana: eliges Convertir o Comprimir."],
+ ["Halo è dentro Kairos", "Halo is inside Kairos", "Halo está dentro de Kairos"],
+ ["Pronto a", "Ready to", "¿Listo para"],
+ ["convertire?", "convert?", "convertir?"],
+ ["← Torna ai nove", "← Back to the nine", "← Volver a las nueve"],
+ ];
+ const M = {en: new Map(), es: new Map()};
+ R.forEach(([it, en, es]) => { M.en.set(it, en); M.es.set(it, es); });
+ const orig = new WeakMap();
+ window.__lingue = {M, orig}; // serve a js/righe-pari.js per contare le righe in ogni lingua
+ const testi = () => {
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentElement.closest('nav,footer,script,style') ? 2 : 1});
+  const L = []; let n; while ((n = w.nextNode())) L.push(n); return L;
+ };
+ document.addEventListener('lingua', e => {
+  const m = M[e.detail];
+  testi().forEach(t => {
+   if (!orig.has(t)) orig.set(t, t.textContent);
+   const o = orig.get(t), k = o.trim();
+   t.textContent = m && m.has(k) ? o.replace(k, m.get(k)) : o;
+  });
+  // le finestre cambiano un po' di larghezza: si riscalano
+  window.dispatchEvent(new Event('resize'));
+ });
+})();

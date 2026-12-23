@@ -697,7 +697,7 @@ $('controlli').innerHTML=sez('Movimento')+riga('Posizione','540,0 812,4',1)+riga
 .forEach(([n,t,st],i)=>{$('preset').insertAdjacentHTML('beforeend',`<div class="pannello" style="height:56px;display:grid;place-items:center;${i==0?'border-color:#3FB27F':''}"><b style="font:900 15px Inter Tight;${st}">${t}</b></div>`)});
 
 // le altre app
-[['kroma','Kroma PhotoEditor','app-kroma.html'],['theia','Theia Storyboards','app-theia.html'],['halo','Halo FileConverter'],['siphon','Siphon WebDownloader'],['argus','Argus ContentPlanner'],['talos','Talos VPN'],['pulse','Pulse AutoClicker'],['atlas','Atlas Dashboard']]
+[['kroma','Kroma PhotoEditor','app-kroma.html'],['theia','Theia Storyboards','app-theia.html'],['halo','Halo FileConverter','app-halo.html'],['siphon','Siphon WebDownloader'],['argus','Argus ContentPlanner'],['talos','Talos VPN'],['pulse','Pulse AutoClicker'],['atlas','Atlas Dashboard']]
 .forEach(([f,n,l])=>{$('altre').insertAdjacentHTML('beforeend',`<a href="${l||'index.html#tutte'}"><img src="img/${f}-1024.png" alt="">${n}</a>`)});
 </script>
 <script src="js/pandora-schermate.js"></script>
