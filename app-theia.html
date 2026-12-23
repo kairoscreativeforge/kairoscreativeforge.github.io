@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theia Storyboards · Kairos Creative Forge</title>
+<meta name="description" content="Theia Storyboards: la lavagna infinita per storyboard, moodboard e calendari social, con Claude che trasforma il copione in scene. Tutto sul tuo Mac.">
+<link rel="icon" href="img/icona-1024.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#0A0807;--testo:#F3EEE9;--tenue:rgba(243,238,233,.62);--linea:rgba(255,255,255,.1);--accento:#F4955F;--kroma:#8CE05A;
+ --arcobaleno:linear-gradient(90deg,#E8808A,#E6964F,#EFD070,#8CE05A,#8FDCD2,#9FD0FF,#B698F2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--fondo);color:var(--testo);font:17px/1.65 "Inter Tight",-apple-system,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;left:50%;top:-320px;width:1000px;height:640px;margin-left:-500px;border-radius:50%;background:radial-gradient(closest-side,rgba(140,224,90,.13),transparent);z-index:-1;pointer-events:none}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tenue)}
+.anello{position:fixed;left:0;top:0;width:34px;height:34px;border:1.5px solid #fff;border-radius:50%;pointer-events:none;z-index:100;mix-blend-mode:difference;transition:width .3s,height .3s,background .3s}
+.anello.su{width:76px;height:76px;background:#fff}
+@media (hover:hover) and (pointer:fine){html,html *{cursor:none!important}}
+@media (hover:none){.anello{display:none}}
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 28px;background:linear-gradient(rgba(10,8,7,.92),rgba(10,8,7,0))}
+.marchio{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px;white-space:nowrap}
+.marchio img{width:32px}
+.marchio .cf{margin-left:-6px}
+@media (max-width:480px){.marchio{font-size:15px;gap:9px}.marchio img{width:28px}.marchio .cf{margin-left:-3px}}
+@media (max-width:340px){.marchio .cf{display:none}}
+.destra{display:flex;align-items:center}
+.voci{display:flex;gap:28px;font-size:14px;color:var(--tenue)}
+.voci a:hover{color:#fff}
+.largo{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* ---------- apertura ---------- */
+.apertura{text-align:center;padding:60px 0 40px}
+.indietro{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border:1px solid rgba(255,255,255,.32);border-radius:999px;background:rgba(255,255,255,.05);color:var(--testo);margin-bottom:34px;transition:background .2s,color .2s,border-color .2s}.indietro:hover{background:#fff;color:#0A0807;border-color:#fff}
+.apertura .icona{width:150px;filter:drop-shadow(0 30px 50px rgba(140,224,90,.28));margin-bottom:22px;animation:galleggia 6s ease-in-out infinite}
+@keyframes galleggia{50%{transform:translateY(-8px)}}
+h1{font-size:clamp(50px,8.4vw,118px);font-weight:800;letter-spacing:-.055em;line-height:.92;margin:14px 0 24px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#D9F7C4,#8CE05A,#5DB43A);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.apertura p{font-size:20px;color:var(--tenue);max-width:680px;margin:0 auto 34px}
+.bottoni{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:16px;border:1px solid var(--linea);transition:transform .2s,background .2s}
+.btn.pieno{background:#fff;color:#0A0807;border-color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.btn:not(.pieno):hover{background:rgba(255,255,255,.06)}
+.btn svg{width:18px;height:18px}
+
+/* ---------- video in arrivo ---------- */
+.video{margin:40px auto 0;aspect-ratio:16/9;border-radius:28px;border:1px dashed rgba(255,255,255,.22);background:radial-gradient(60% 80% at 50% 0,rgba(140,224,90,.12),transparent 70%),#0D0D0F;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}
+.video .play{width:92px;height:92px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);display:grid;place-items:center;margin:0 auto 18px;background:rgba(255,255,255,.04)}
+.video .play::after{content:"";border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:7px}
+.video b{display:block;font-size:20px;font-weight:600}
+
+/* ---------- blocchi ---------- */
+section.parte{padding:110px 0 0}
+.testa{max-width:760px;margin:0 auto 46px;text-align:center}
+h2{font-size:clamp(38px,5.4vw,72px);font-weight:800;letter-spacing:-.05em;line-height:.98;margin:14px 0 18px}
+h2 em{font-style:normal;color:var(--kroma)}
+.testa p{color:var(--tenue);font-size:18px}
+.modi{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.modo{border:1px solid var(--linea);border-radius:24px;padding:30px;background:linear-gradient(180deg,#141416,#0D0D0F)}
+.modo .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(140,224,90,.1);border:1px solid rgba(140,224,90,.38);color:var(--kroma);font-size:20px;margin-bottom:18px}
+.modo h3{font-size:24px;letter-spacing:-.03em;margin-bottom:8px}
+.modo p{color:var(--tenue);font-size:15.5px}
+.punti{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+.punti span{padding:7px 14px;border-radius:999px;font-size:14px;background:rgba(255,255,255,.06);border:1px solid var(--linea)}
+
+/* contenitore della schermata: la finestra è disegnata a 1280×800 e scalata */
+.schermo{position:relative;width:100%;aspect-ratio:16/10;border-radius:18px;overflow:hidden;box-shadow:0 60px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
+.schermo>.app{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0}
+.didascalia{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.didascalia span{font-size:14px;color:var(--tenue)}
+.didascalia span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--kroma);margin-right:8px;vertical-align:middle}
+
+/* ---------- generi ---------- */
+.generi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.genere{border:1px solid var(--linea);border-radius:22px;overflow:hidden;background:#0D0D0F}
+.genere .vista{aspect-ratio:4/3;position:relative}
+.genere div.t{padding:20px 22px 24px}
+.genere h3{font-size:20px;letter-spacing:-.02em;margin-bottom:6px}
+.genere p{color:var(--tenue);font-size:14.5px}
+.genere .tag{position:absolute;left:12px;top:12px;font:500 10px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;backdrop-filter:blur(6px)}
+
+/* ---------- telefono ---------- */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.duo .testo h2{text-align:left}
+.duo .testo p{color:var(--tenue);font-size:18px}
+.lista{list-style:none;display:grid;gap:12px;margin-top:24px}
+.lista li{padding-left:22px;position:relative;color:var(--tenue)}
+.lista li::before{content:"";position:absolute;left:0;top:.72em;width:9px;height:1.5px;background:var(--kroma)}
+.lista b{color:var(--testo);font-weight:600}
+.telefono-scena{display:flex;gap:30px;align-items:center;justify-content:center}
+.telefono{width:250px;aspect-ratio:9/19.5;border-radius:40px;padding:10px;background:#1b1714;box-shadow:0 0 0 2px #2c2622,0 50px 100px -30px rgba(0,0,0,.9)}
+.telefono .dentro{position:relative;width:100%;height:100%;border-radius:31px;overflow:hidden}
+.telefono .isola{position:absolute;top:9px;left:50%;width:76px;height:22px;margin-left:-38px;border-radius:20px;background:#000;z-index:3}
+.ig{position:absolute;inset:0;z-index:2;font:600 11px -apple-system,sans-serif;color:#fff}
+.ig .alto{position:absolute;top:42px;left:14px;font-size:16px;font-weight:700}
+.ig .lato{position:absolute;right:10px;bottom:80px;display:grid;gap:16px;text-align:center;font-size:10px}
+.ig .lato i{display:block;width:24px;height:24px;margin:0 auto 3px;border:2px solid #fff;border-radius:50%}
+.ig .basso{position:absolute;left:12px;right:56px;bottom:22px;font-weight:500;font-size:11px;line-height:1.4}
+.ig .basso b{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.ig .basso b::before{content:"";width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#F6B46E,#EE8A3C)}
+.qr{width:150px;padding:14px;border-radius:20px;background:#fff;color:#111;text-align:center;font:600 11px -apple-system,sans-serif}
+.qr .codice{aspect-ratio:1;margin-bottom:8px;background:
+ conic-gradient(from 90deg at 3px 3px,#0000 90deg,#111 0) 0 0/9px 9px}
+.qr .codice{position:relative;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 21' shape-rendering='crispEdges'%3E%3Cpath fill='%23111' d='M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z'/%3E%3Cpath fill='%23fff' d='M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z'/%3E%3Cpath fill='%23111' d='M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 0h1v2H9zM11 1h2v1h-2zM8 3h2v2H8zM11 4h1v3h-1zM9 7h3v1H9zM0 9h2v1H0zM3 8h2v2H3zM6 9h3v1H6zM10 9h2v2h-2zM13 8h2v1h-2zM16 9h3v1h-3zM19 8h2v3h-2zM1 11h3v1H1zM5 11h2v2H5zM8 12h2v1H8zM12 12h3v1h-3zM16 11h2v2h-2zM9 14h2v2H9zM12 14h1v3h-1zM14 15h3v1h-3zM18 14h3v1h-3zM8 17h3v1H8zM14 17h1v2h-1zM16 18h3v1h-3zM10 19h2v2h-2zM19 19h2v2h-2zM13 20h3v1h-3z'/%3E%3C/svg%3E");background-size:100% 100%}
+
+/* ---------- tutto il resto ---------- */
+.extra{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.extra div{border:1px solid var(--linea);border-radius:20px;padding:24px;background:rgba(255,255,255,.02)}
+.extra b{display:block;font-size:17px;margin-bottom:6px;letter-spacing:-.01em}
+.extra span{color:var(--tenue);font-size:15px}
+.fine{text-align:center;padding:130px 0 40px}
+.fine h2{font-size:clamp(30px,9.4vw,96px);white-space:nowrap}
+.altre{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:40px}
+.altre a{display:flex;align-items:center;gap:8px;border:1px solid var(--linea);border-radius:999px;padding:7px 16px 7px 8px;font-size:14px;font-weight:500;transition:background .2s}
+.altre a:hover{background:rgba(255,255,255,.06)}
+.altre img{width:26px}
+footer{max-width:1180px;margin:60px auto 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:30px 28px 50px;border-top:1px solid var(--linea)}
+footer div{display:flex;flex-wrap:wrap;gap:10px 22px}
+
+@media (max-width:900px){
+ .voci{display:none}.modi,.generi{grid-template-columns:1fr 1fr}.duo{grid-template-columns:1fr;gap:40px}.duo .testo h2{text-align:center}.duo .testo{text-align:center}.lista{text-align:left}
+ .extra{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){.modi,.generi,.extra{grid-template-columns:1fr}.apertura p{font-size:17px}.schermo{border-radius:10px}.telefono{width:200px}.qr{display:none}section.parte{padding-top:80px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.modi.quattro{grid-template-columns:repeat(4,1fr)}
+.modi.quattro .modo{padding:26px 22px}.modi.quattro .modo p{font-size:15px}
+@media (max-width:900px){.modi.quattro{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.modi.quattro{grid-template-columns:1fr}}
+/* =====================================================================
+   FINESTRA DI THEIA (ridisegnata dalle schermate vere, nomi inventati)
+   ===================================================================== */
+.app.th{font:500 12px/1.35 -apple-system,"SF Pro Text","Inter Tight",sans-serif;color:#EDE8E2;overflow:hidden;letter-spacing:0;
+ background:#1A1614;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.2px);background-size:22px 22px}
+.app.th *{box-sizing:border-box}
+.th .vetro{position:absolute;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:#EFEBE6;color:#1C1714;box-shadow:0 10px 30px rgba(0,0,0,.45);z-index:20;white-space:nowrap}
+.th-semafori{left:12px;top:12px;padding:10px 14px!important;gap:7px!important}
+.th-semafori i{width:12px;height:12px;border-radius:50%;background:#FF5F57}.th-semafori i:nth-child(2){background:#FEBC2E}.th-semafori i:nth-child(3){background:#28C840}
+.th-nome{left:96px;top:12px;padding:5px 14px 5px 5px!important;gap:10px!important;font-weight:600;font-size:13px}
+.th-logo{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#8CE05A,#76C947);color:#111;font:800 12px -apple-system,sans-serif;box-shadow:inset 0 0 0 2px #1C120B}
+.th-nome em{font-style:normal;letter-spacing:2px;color:#6A625C;margin-left:4px}
+.th-alto{right:12px;top:12px;background:none!important;box-shadow:none!important;padding:0!important}
+.th-alto span{padding:8px 14px;border-radius:999px;background:#EFEBE6;font-weight:600;font-size:12.5px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.th-alto .seg{display:flex;padding:3px;gap:0}.th-alto .seg b{padding:5px 11px;border-radius:999px;font-weight:600;color:#8A827B}.th-alto .seg b.on{background:#DCEFD0;color:#3E8A22}
+.th-alto span.acc{background:#8CE05A}
+.th-barra{left:50%;bottom:12px;transform:translateX(-50%);padding:6px 10px!important;gap:2px!important;border-radius:22px!important}
+.th-barra div{display:flex;flex-direction:column;align-items:center;gap:3px;width:52px;padding:5px 0;font-size:9.5px;color:#4A433E}
+.th-barra div i{font-style:normal;font-size:16px;line-height:20px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;color:#2A2420}
+.th-barra div.on{color:#3E8A22}.th-barra div.on i{box-shadow:inset 0 0 0 2px #8CE05A;color:#3E8A22}
+.th-barra hr{width:1px;height:34px;border:0;background:#D8D2CC;margin:0 4px}
+.th-zoom{right:12px;bottom:18px;padding:8px 14px!important;gap:14px!important;font-weight:600}
+.th-ctx{left:50%;transform:translateX(-50%);bottom:84px;padding:6px 10px!important;gap:4px!important;font-weight:600;font-size:12px}
+.th-ctx span{padding:5px 9px;border-radius:999px;display:flex;align-items:center;gap:6px}
+.th-ctx span.acc{background:#DCEFD0;color:#3E8A22}
+.th-ctx i.sw{width:14px;height:14px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.th-ctx hr{width:1px;height:20px;border:0;background:#D8D2CC}
+.th-toast{left:50%;top:62px;transform:translateX(-50%);padding:9px 18px!important;font-weight:600;font-size:12.5px;border-radius:8px!important}
+/* il piano della lavagna, disegnato più grande e rimpicciolito come uno zoom */
+.th-piano{position:absolute;left:0;top:0;width:2100px;height:1000px;transform-origin:0 0}
+/* storia in 5 atti */
+.th-copione{position:absolute;background:#0B0908;border:1px solid rgba(255,255,255,.14);border-radius:4px;padding:10px 12px;color:#EDE8E2}
+.th-copione p{font-size:12px;line-height:1.55;color:#C9C2BB;display:flex;gap:6px}.th-copione p span{color:#8A827B}
+.th-vid{position:absolute;width:170px;display:flex;justify-content:space-between;align-items:baseline;font-size:11px}.th-vid b{font-weight:800;color:#EDE8E2}.th-vid span{color:#6A625C;font-size:9px}
+.th-atto{position:absolute}
+.th-atto .bar{height:3px;border-radius:2px}
+.th-atto h5{font:700 9.5px/1.2 -apple-system,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin:0 0 9px;color:#B5ADA6;white-space:nowrap}
+.th-atto .g{display:grid;grid-template-columns:76px 15px 76px 15px 76px;grid-auto-rows:46px 14px;align-items:center;justify-items:center;margin-top:9px}
+.th-atto .g .q{width:76px;height:46px;border-radius:2px;background:#EFEBE6;position:relative;overflow:hidden}
+.th-atto .g .f{color:#8A827B;font-size:10px;line-height:1}
+.th-atto .bar.b{margin-top:9px}
+.th-freccia{position:absolute;color:#8A827B;font-size:20px}
+.th-legenda{position:absolute;width:190px;padding:12px 12px 16px;border-radius:3px;background:#2F8F45;color:#fff;font-size:11px;line-height:1.5}
+.th-legenda b{display:block;font-weight:800;font-size:11.5px;margin-bottom:2px}
+.th-bottone{position:absolute;width:170px;text-align:center;padding:9px 0;border-radius:4px;border:1.5px dashed #5DB43A;background:rgba(140,224,90,.08);color:#8CE05A;font-weight:700;font-size:12px}
+/* scene disegnate (al posto delle foto) */
+.sc{position:absolute;inset:0}
+/* frame */
+.th-frame{position:absolute}
+.th-frame>small{position:absolute;left:0;top:-18px;font-size:11px;color:#A69E97;white-space:nowrap}
+.th-frame>div{position:absolute;inset:0;overflow:hidden}
+.th-frame.neon>div{border:5px solid #8CE05A;border-radius:24px;box-shadow:0 0 22px rgba(140,224,90,.75),0 0 60px rgba(140,224,90,.35)}
+.th-maniglie{position:absolute;border:1.5px solid #8CE05A;z-index:5;pointer-events:none}
+.th-maniglie i{position:absolute;width:9px;height:9px;margin:-5px;border-radius:2px;background:#fff;border:1.5px solid #8CE05A}
+.th-txt{position:absolute;color:#fff;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.th-nota{position:absolute;font-size:10.5px;line-height:1.4;color:#C9C2BB}
+.th-nota b{color:#EDE8E2;display:block;font-size:11.5px}
+/* pannelli chiari */
+.th-pan{position:absolute;z-index:25;background:#F3F0EC;color:#1C1714;border-radius:16px;padding:16px;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.th-pan h6{font:700 14px -apple-system,sans-serif;margin-bottom:10px}
+.th-pan .l{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#7A726B;font-weight:700;margin:12px 0 7px}
+.th-pan .l b{color:#1C1714;letter-spacing:0}
+.th-pan .sws{display:flex;flex-wrap:wrap;gap:6px}
+.th-pan .sws i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.th-pan .sws i.on{box-shadow:0 0 0 2px #F3F0EC,0 0 0 4px #8CE05A}
+.th-pan .rng{height:4px;border-radius:3px;background:#DDD7D1;position:relative}
+.th-pan .rng::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--v);border-radius:3px;background:#8CE05A}
+.th-pan .rng::after{content:"";position:absolute;left:var(--v);top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.th-pan .seg4{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.th-pan .seg4 span{padding:7px 2px;border-radius:9px;background:#E7E2DD;text-align:center;font-weight:600;font-size:11px}
+.th-pan .seg4 span.on{background:#E2F3D6;color:#3E8A22;box-shadow:inset 0 0 0 1.5px #8CE05A}
+.th-pan .tg{display:flex;justify-content:space-between;align-items:center;font-weight:600;margin-top:10px}
+.th-pan .tg i{width:34px;height:20px;border-radius:12px;background:#D2CCC6;position:relative}
+.th-pan .tg i::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.th-pan .tg i.on{background:#8CE05A}.th-pan .tg i.on::after{left:16px}
+.th-pan .bt{display:flex;gap:6px;margin-top:14px}
+.th-pan .bt span{flex:1;padding:8px;border-radius:10px;background:#E7E2DD;text-align:center;font-weight:600;font-size:11.5px}
+/* claude */
+.th-claude{position:absolute;right:12px;top:62px;bottom:12px;width:400px;z-index:22;background:#2A2522;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px;display:flex;flex-direction:column}
+.th-claude .tt{display:flex;align-items:center;gap:10px;font:700 16px -apple-system,sans-serif;margin-bottom:12px}
+.th-claude .tt i{width:28px;height:28px;border-radius:50%;background:#8CE05A;color:#111;display:grid;place-items:center;font-style:normal;font-size:14px}
+.th-claude .tt em{margin-left:auto;font-style:normal;color:#A69E97}
+.th-claude .l{font-size:9.5px;letter-spacing:.16em;color:#A69E97;font-weight:700;margin-bottom:8px}
+.th-azioni{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.th-azioni div{border:1px solid rgba(255,255,255,.09);border-radius:11px;padding:9px 10px;background:#231F1C}
+.th-azioni b{display:block;font-size:11.5px;margin:3px 0 2px}.th-azioni span{font-size:10px;color:#A69E97;line-height:1.3;display:block}
+.th-azioni i{font-style:normal;color:#8CE05A;font-size:12px}
+.th-chat{flex:1;display:flex;flex-direction:column;gap:9px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);overflow:hidden}
+.th-chat .u{align-self:flex-end;max-width:86%;background:#3A3430;border-radius:14px 14px 4px 14px;padding:9px 12px;font-size:11.5px;line-height:1.45}
+.th-chat .c{max-width:92%;font-size:11.5px;line-height:1.5;color:#DCD5CE}
+.th-chat .ok{display:flex;gap:6px;margin-top:8px}.th-chat .ok span{padding:6px 14px;border-radius:999px;background:#3A3430;font-weight:600}.th-chat .ok span.g{background:#8CE05A;color:#111}
+.th-scrivi{margin-top:10px;display:flex;align-items:center;justify-content:space-between;padding:10px 8px 10px 14px;border-radius:14px;background:#211D1A;border:1px solid rgba(255,255,255,.1);color:#8A827B}
+.th-scrivi i{width:26px;height:26px;border-radius:50%;background:#8CE05A;color:#111;display:grid;place-items:center;font-style:normal}
+.th-nota-piccola{font-size:9.5px;color:#8A827B;text-align:center;margin-top:6px}
+/* scheda cliente */
+.th-scheda{position:absolute;background:#F3F0EC;color:#1C1714;border-radius:18px;padding:18px}
+.th-scheda .cap{display:flex;gap:14px;align-items:center;padding-bottom:12px;border-bottom:1px solid #DDD7D1}
+.th-scheda .av{width:62px;height:62px;border-radius:50%;background:#DCEFD0;box-shadow:inset 0 0 0 3px #8CE05A;display:grid;place-items:center;font:800 20px -apple-system,sans-serif;color:#2F6B18}
+.th-scheda h4{font:800 20px -apple-system,sans-serif;letter-spacing:-.02em}
+.th-scheda .sub{font-size:11px;color:#6A625C;margin:2px 0 6px}
+.th-scheda .pl{display:flex;gap:5px}.th-scheda .pl span{padding:3px 10px;border-radius:999px;background:#E2DDD8;font-size:10px;font-weight:600}
+.th-scheda .pl span.v{background:#DCEFD0;color:#2F6B18}
+.th-blocchi{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.th-blocchi div{border-radius:12px;padding:10px 11px;height:112px;overflow:hidden}
+.th-blocchi b{display:block;font-size:11.5px;margin-bottom:5px}
+.th-blocchi ul{margin:0;padding-left:14px;font-size:10px;line-height:1.45;color:#3A332E}
+.th-cal{position:absolute;color:#EDE8E2}
+.th-cal h5{font:800 17px -apple-system,sans-serif;letter-spacing:-.01em;margin-bottom:8px}
+.th-cal .leg{display:flex;gap:6px;margin-bottom:8px}.th-cal .leg span{width:78px;padding:5px;border-radius:3px;text-align:center;font-weight:700;font-size:10px;color:#1C1714}
+.th-cal .gg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.th-cal .gg .n{font-size:9px;color:#8A827B;text-align:center;letter-spacing:.06em}
+.th-cal .gg .d{height:66px;border-radius:4px;background:#25201D;padding:4px 5px;font-size:9px;color:#A69E97;position:relative}
+.th-cal .gg .d.v{background:#1E1A18}
+.th-cal .gg .p{position:absolute;left:5px;right:5px;bottom:5px;top:17px;border-radius:2px;color:#1C1714;font-weight:600;font-size:9px;line-height:1.2;display:grid;place-items:center;text-align:center;padding:2px}
+/* nuovo board */
+.th-casa{position:absolute;inset:0;background:#E9E5E0;color:#1C1714;display:grid;grid-template-columns:250px 1fr}
+.th-lato{background:#DFDAD4;padding:16px 12px}
+.th-lato .lg{display:flex;align-items:center;gap:10px;margin:4px 6px 20px}
+.th-lato .lg b{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(#8CE05A,#76C947);font:800 13px -apple-system,sans-serif;box-shadow:inset 0 0 0 2px #1C120B}
+.th-lato .lg span{font:700 15px -apple-system,sans-serif}.th-lato .lg small{display:block;font-size:8px;letter-spacing:.3em;color:#3E8A22;font-weight:700}
+.th-lato div.v{padding:7px 10px;border-radius:8px;font-weight:600;font-size:12px;display:flex;gap:8px;align-items:center}
+.th-lato div.v.on{background:#D3E8C5;color:#3E8A22}
+.th-lato .m{font-size:9px;letter-spacing:.18em;color:#7A726B;font-weight:700;margin:16px 10px 6px;display:flex;justify-content:space-between}
+.th-lato .m a{letter-spacing:0;color:#3E8A22}
+.th-lato i.c{width:8px;height:8px;border-radius:2px;display:inline-block}
+.th-corpo{padding:24px 28px}
+.th-riga{display:grid;grid-template-columns:70px 1fr 160px 60px;align-items:center;gap:14px;margin-top:18px;padding:10px 14px;border-radius:10px;background:#F3F0EC;font-weight:600;font-size:12px}.th-riga i{height:28px;border-radius:4px;background:repeating-linear-gradient(90deg,#CFC9C3 0 8px,transparent 8px 10px)}.th-riga span{color:#7A726B;font-weight:500}
+.th-corpo h3{font:800 22px -apple-system,sans-serif;letter-spacing:-.02em}
+.th-velo{position:absolute;inset:0;background:rgba(30,25,22,.35)}
+.th-dialogo{position:absolute;left:50%;top:66px;width:690px;margin-left:-345px;background:#2A2522;color:#EDE8E2;border-radius:16px;padding:20px 22px;box-shadow:0 40px 80px rgba(0,0,0,.5)}
+.th-dialogo h6{font:700 16px -apple-system,sans-serif;display:flex;justify-content:space-between}
+.th-dialogo .in{margin:12px 0 8px;padding:9px 12px;border-radius:9px;border:1.5px solid #8CE05A;background:#1E1A18;color:#EDE8E2}
+.th-dialogo .l{font-size:9.5px;letter-spacing:.16em;color:#A69E97;font-weight:700;margin:12px 0 7px}
+.th-modelli{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.th-modelli>div{border-radius:11px;background:#332D29;padding:6px 6px 7px;border:1.5px solid transparent}
+.th-modelli>div.on{border-color:#8CE05A}
+.th-modelli>div>i{display:block;height:92px;border-radius:7px;background:#16120F;position:relative;overflow:hidden}
+.th-modelli>div>b{display:block;font-size:11px;margin-top:6px}
+.th-dialogo .pie{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.th-dialogo .pie span{padding:8px 16px;border-radius:9px;background:#3A3430;font-weight:600}.th-dialogo .pie span.g{background:#8CE05A;color:#111}
+/* telefono */
+.tel-board{position:absolute;inset:0;background:#1A1614;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.2px);background-size:12px 12px}
+.tel-pill{position:absolute;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:#EFEBE6;color:#1C1714;font:600 10px -apple-system,sans-serif}
+.tel-pill b{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#8CE05A,#76C947);font-size:8px;box-shadow:inset 0 0 0 1.5px #1C120B}
+.tel-barra{position:absolute;left:8px;right:8px;bottom:14px;display:flex;justify-content:space-around;padding:6px 4px;border-radius:16px;background:#EFEBE6;color:#4A433E;font:600 7.5px -apple-system,sans-serif}
+.tel-barra span{display:flex;flex-direction:column;align-items:center;gap:2px}.tel-barra span i{font-style:normal;font-size:12px}
+.tel-barra span.on{color:#3E8A22}
+</style>
+</head>
+<body>
+<div class="anello" id="anello"></div>
+<nav>
+ <a class="marchio" href="index.html"><img src="img/icona-1024.png" alt="">Kairos<span class="cf">Creative Forge</span></a>
+ <div class="destra"><div class="voci"><a href="index.html#tutte" data-i18n="nav.app">Le app</a><a href="index.html#privacy" data-i18n="nav.privacy">Privacy</a><a href="index.html#scopri" data-i18n="nav.scarica">Scarica</a></div></div>
+</nav>
+
+
+<!-- ================= APERTURA ================= -->
+<header class="apertura largo">
+ <a class="mono indietro" href="index.html#tutte">← I nove</a><br>
+ <img class="icona" src="img/theia-1024.png" alt="">
+ <div class="mono">Idee · 03 / 09</div>
+ <h1>Theia<br><em>Storyboards.</em></h1>
+ <p>La lavagna infinita per gli storyboard dei tuoi reel: frame, post-it, frecce e immagini, con Claude che trasforma il copione in scene. Tutto sul tuo Mac.</p>
+ <div class="bottoni">
+  <a class="btn pieno" href="https://github.com/kairoscreativeforge/kairoscreativeforge.github.io/releases/latest/download/Kairos-Creative-Forge.dmg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1-2.8-4.1zM14 5.2c.7-.8 1.2-2 1-3.2-1 0-2.3.7-3 1.5-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.4z"/></svg>Scarica Kairos per Mac</a>
+  <a class="btn" href="#modi">Guarda come funziona ↓</a>
+ </div>
+ <div class="video">
+  <div><div class="play"></div><b>Video di presentazione</b><span class="mono">In arrivo</span></div>
+ </div>
+</header>
+
+<!-- ================= LA LAVAGNA ================= -->
+<section class="parte largo" id="modi">
+ <div class="testa"><span class="mono">La lavagna</span><h2>Il video,<br><em>prima che esista.</em></h2>
+  <p>Una lavagna senza bordi con gli strumenti di Miro, nello stesso ordine. La Storia in 5 atti mette ogni video su una riga: copione a sinistra, poi cinque atti da nove scene collegate dalle frecce.</p></div>
+ <div class="schermo"><div class="app th" id="t-lavagna"></div></div>
+ <div class="didascalia"><span>Una riga per ogni video</span><span>Trascini le immagini nei riquadri</span><span>Lavagna nera o bianca</span></div>
+ <div class="modi quattro" style="margin-top:40px">
+  <div class="modo"><h3>Frame</h3><p>In 9:16, 16:9, 4:5, 1:1 o A4, con riempimento, bordo e stili pronti.</p></div>
+  <div class="modo"><h3>Penna</h3><p>Penna, evidenziatore, disegno che riconosce le forme, gomma e lazo.</p></div>
+  <div class="modo"><h3>Post-it e testo</h3><p>Post-it colorati, note, documenti e testi con i font del tuo Mac.</p></div>
+  <div class="modo"><h3>Forme e linee</h3><p>Frecce, frecce a gomito, decine di forme e i diagrammi.</p></div>
+ </div>
+</section>
+
+<!-- ================= CLAUDE ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">Claude</span><h2>Incolli il copione,<br><em>arrivano le scene.</em></h2>
+  <p>Il primo strumento della barra è Claude. Gli dai il copione e crea la Storia in 5 atti o lo storyboard del reel 9:16. Riempie la lavagna di idee, riassume quello che selezioni e fa mappe mentali. Quello che aggiunge lo tieni o lo annulli con un clic.</p></div>
+ <div class="schermo"><div class="app th" id="t-claude"></div></div>
+ <div class="didascalia"><span>Storyboard da copione</span><span>Post-it e idee, riassunti e mappe mentali</span><span>Usa il tuo abbonamento Claude</span></div>
+</section>
+
+<!-- ================= FRAME ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">Frame</span><h2>Ogni frame<br><em>con il suo bordo.</em></h2>
+  <p>Selezioni un frame e scegli proporzioni, riempimento e bordo: colore, spessore, linea continua o tratteggiata, forma, angoli, bagliore neon e ombra. Lo salvi come stile e lo usi su tutti i frame.</p></div>
+ <div class="schermo"><div class="app th" id="t-frame"></div></div>
+ <div class="didascalia"><span>9:16, 16:9, 4:5, 1:1 e A4</span><span>Bordo neon e ombra</span><span>Stili da riusare</span></div>
+</section>
+
+<!-- ================= CLIENTE ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">Scheda cliente</span><h2>Il cliente in una scheda,<br><em>il mese nel calendario.</em></h2>
+  <p>Nella scheda scrivi chi è il cliente, cosa vende, come parla, gli obiettivi e cosa evitare. Poi Claude legge la scheda e mette gli argomenti nei giorni del calendario social del mese.</p></div>
+ <div class="schermo"><div class="app th" id="t-cliente"></div></div>
+ <div class="didascalia"><span>Una scheda per board</span><span>Reel, post, storie e live</span><span>Calendario dal cliente con Claude</span></div>
+</section>
+
+<!-- ================= MODELLI ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">Modelli</span><h2>Settanta modelli,<br><em>già pronti.</em></h2>
+  <p>Storyboard reel e 16:9, copione a due colonne, shot list, moodboard, calendario social, presentazione cliente, SWOT, flowchart e molti altri. Le board si ordinano in cartelle, una per cliente.</p></div>
+ <div class="schermo"><div class="app th" id="t-modelli"></div></div>
+ <div class="didascalia"><span>Cartelle e sottocartelle per cliente</span><span>Salvi i tuoi come modelli</span></div>
+</section>
+
+<!-- ================= TELEFONO ================= -->
+<section class="parte largo">
+ <div class="duo">
+  <div class="testo"><span class="mono">Condividi</span><h2>La board<br><em>sul telefono.</em></h2>
+   <p>Premi Condividi e hai un link e un QR. La board si apre nel browser del telefono, senza installare niente.</p>
+   <ul class="lista">
+    <li><b>Solo vedere o Può modificare</b>, decidi tu.</li>
+    <li><b>Funziona col Mac spento</b>: la board resta online.</li>
+    <li><b>Le modifiche arrivano dappertutto</b>, dal telefono al Mac e viceversa.</li>
+    <li><b>Il link si disattiva</b> quando vuoi.</li>
+   </ul></div>
+  <div class="telefono-scena">
+   <div class="telefono"><div class="dentro" id="t-telefono"><div class="isola"></div></div></div>
+   <div class="qr"><div class="codice"></div>Inquadra col telefono</div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= TUTTO IL RESTO ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">E poi</span><h2>Tutto il resto<br><em>che serve.</em></h2></div>
+ <div class="extra">
+  <div><b>Presenta</b><span>Mostra i frame uno dopo l'altro a tutto schermo. Vai avanti con le frecce, esci con Esc.</span></div>
+  <div><b>Esporta in PNG o PDF</b><span>Tutta la lavagna, la selezione o un file per frame. In 3× un frame 9:16 diventa 1080 × 1920.</span></div>
+  <div><b>Immagini e video</b><span>Li trascini dal Finder o li incolli. Se li lasci su un riquadro di un modello, ci vanno dentro.</span></div>
+  <div><b>Sticker, emoji e GIF</b><span>Cerchi le GIF di GIPHY dentro Theia. Quelle che scegli restano salvate nella board.</span></div>
+  <div><b>Commenti</b><span>Lasci un commento su qualsiasi elemento della lavagna, anche dal telefono.</span></div>
+  <div><b>Tasto destro</b><span>Copia come immagine, copia e incolla lo stile, livelli, collega a, blocca e salva come modello.</span></div>
+  <div><b>Colori del brand</b><span>I colori del cliente sempre in cima, più tutta la tavolozza e il colore su misura.</span></div>
+  <div><b>File in arrivo da Synapse</b><span>Un'immagine o un video mandato da un'altra app di Kairos arriva sulla lavagna aperta.</span></div>
+  <div><b>Niente va perso</b><span>Una board eliminata finisce nel Cestino del Mac e si può ancora recuperare.</span></div>
+ </div>
+</section>
+
+<section class="fine largo">
+ <span class="mono">Theia è dentro Kairos</span>
+ <h2>Pronto a <em>immaginare?</em></h2>
+ <div class="bottoni" style="margin-top:30px"><a class="btn pieno" href="https://github.com/kairoscreativeforge/kairoscreativeforge.github.io/releases/latest/download/Kairos-Creative-Forge.dmg">Scarica Kairos per Mac</a><a class="btn" href="index.html#tutte">← Torna ai nove</a></div>
+ <div class="altre" id="altre"></div>
+</section>
+
+<footer><span class="mono">© 2026 LastKeyMedias · Kairos Creative Forge</span><div class="mono"><a href="index.html" data-i18n="piede.home">Home</a><a href="requisiti.html" data-i18n="piede.requisiti">Requisiti</a><a href="servizi.html" data-i18n="piede.servizi">Servizi</a><a href="privacy.html" data-i18n="piede.privacy">Privacy</a><a href="termini.html" data-i18n="piede.termini">Termini</a></div></footer>
+
+<script>
+// anello del cursore
+(()=>{const a=document.getElementById('anello');let lx=-100,ly=-100;
+ const sopra=()=>{const el=document.elementFromPoint(lx,ly);a.classList.toggle('su',!!(el&&el.closest('a,button')))};
+ addEventListener('mousemove',e=>{lx=e.clientX;ly=e.clientY;a.style.transform=`translate(${lx}px,${ly}px) translate(-50%,-50%)`;sopra()});
+ addEventListener('scroll',sopra,{passive:true});})();
+</script>
+<script src="js/theia-schermate.js"></script>
+<script>
+// le finestre sono disegnate a 1280×800: si scalano sulla larghezza del contenitore
+const scala=()=>document.querySelectorAll('.schermo').forEach(s=>{s.firstElementChild.style.transform=`scale(${s.clientWidth/1280})`});
+scala();addEventListener('resize',scala);
+// le altre app
+[['pandora','Pandora VideoEditor','app-pandora.html'],['kroma','Kroma PhotoEditor','app-kroma.html'],['halo','Halo FileConverter'],['siphon','Siphon WebDownloader'],['argus','Argus ContentPlanner'],['talos','Talos VPN'],['pulse','Pulse AutoClicker'],['atlas','Atlas Dashboard']]
+.forEach(([f,n,l])=>{document.getElementById('altre').insertAdjacentHTML('beforeend',`<a href="${l||'index.html#tutte'}"><img src="img/${f}-1024.png" alt="">${n}</a>`)});
+</script>
+<script src="js/testi-app-theia.js"></script>
+<script src="js/righe-pari.js"></script>
+<script src="js/lingua.js"></script>
+</body>
+</html>
