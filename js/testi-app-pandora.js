@@ -324,6 +324,7 @@ window.TESTI = {
  const M = {en: new Map(), es: new Map()};
  R.forEach(([it, en, es]) => { M.en.set(it, en); M.es.set(it, es); });
  const orig = new WeakMap();
+ window.__lingue = {M, orig}; // serve a js/righe-pari.js per contare le righe in ogni lingua
  const testi = () => {
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentElement.closest('nav,footer,script,style') ? 2 : 1});
   const L = []; let n; while ((n = w.nextNode())) L.push(n); return L;

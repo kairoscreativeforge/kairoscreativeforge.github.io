@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kroma PhotoEditor · Kairos Creative Forge</title>
+<meta name="description" content="Kroma PhotoEditor: sviluppo RAW con luce, colore e maschere intelligenti, più Crea per post, storie e caroselli. Tutto sul tuo Mac.">
+<link rel="icon" href="img/icona-1024.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#0A0807;--testo:#F3EEE9;--tenue:rgba(243,238,233,.62);--linea:rgba(255,255,255,.1);--accento:#F4955F;--kroma:#C9D3E2;
+ --arcobaleno:linear-gradient(90deg,#E8808A,#E6964F,#EFD070,#8CE05A,#8FDCD2,#9FD0FF,#B698F2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--fondo);color:var(--testo);font:17px/1.65 "Inter Tight",-apple-system,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;left:50%;top:-320px;width:1000px;height:640px;margin-left:-500px;border-radius:50%;background:radial-gradient(closest-side,rgba(190,202,222,.16),transparent);z-index:-1;pointer-events:none}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tenue)}
+.anello{position:fixed;left:0;top:0;width:34px;height:34px;border:1.5px solid #fff;border-radius:50%;pointer-events:none;z-index:100;mix-blend-mode:difference;transition:width .3s,height .3s,background .3s}
+.anello.su{width:76px;height:76px;background:#fff}
+@media (hover:hover) and (pointer:fine){html,html *{cursor:none!important}}
+@media (hover:none){.anello{display:none}}
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 28px;background:linear-gradient(rgba(10,8,7,.92),rgba(10,8,7,0))}
+.marchio{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px;white-space:nowrap}
+.marchio img{width:32px}
+.marchio .cf{margin-left:-6px}
+@media (max-width:480px){.marchio{font-size:15px;gap:9px}.marchio img{width:28px}.marchio .cf{margin-left:-3px}}
+@media (max-width:340px){.marchio .cf{display:none}}
+.destra{display:flex;align-items:center}
+.voci{display:flex;gap:28px;font-size:14px;color:var(--tenue)}
+.voci a:hover{color:#fff}
+.largo{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* ---------- apertura ---------- */
+.apertura{text-align:center;padding:60px 0 40px}
+.indietro{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border:1px solid rgba(255,255,255,.32);border-radius:999px;background:rgba(255,255,255,.05);color:var(--testo);margin-bottom:34px;transition:background .2s,color .2s,border-color .2s}.indietro:hover{background:#fff;color:#0A0807;border-color:#fff}
+.apertura .icona{width:150px;filter:drop-shadow(0 30px 50px rgba(190,202,222,.3));margin-bottom:22px;animation:galleggia 6s ease-in-out infinite}
+@keyframes galleggia{50%{transform:translateY(-8px)}}
+h1{font-size:clamp(50px,8.4vw,118px);font-weight:800;letter-spacing:-.055em;line-height:.92;margin:14px 0 24px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#FFFFFF,#9AA6B8,#E4E9F1);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.apertura p{font-size:20px;color:var(--tenue);max-width:680px;margin:0 auto 34px}
+.bottoni{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:16px;border:1px solid var(--linea);transition:transform .2s,background .2s}
+.btn.pieno{background:#fff;color:#0A0807;border-color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.btn:not(.pieno):hover{background:rgba(255,255,255,.06)}
+.btn svg{width:18px;height:18px}
+
+/* ---------- video in arrivo ---------- */
+.video{margin:40px auto 0;aspect-ratio:16/9;border-radius:28px;border:1px dashed rgba(255,255,255,.22);background:radial-gradient(60% 80% at 50% 0,rgba(190,202,222,.14),transparent 70%),#0D0D0F;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}
+.video .play{width:92px;height:92px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);display:grid;place-items:center;margin:0 auto 18px;background:rgba(255,255,255,.04)}
+.video .play::after{content:"";border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:7px}
+.video b{display:block;font-size:20px;font-weight:600}
+
+/* ---------- blocchi ---------- */
+section.parte{padding:110px 0 0}
+.testa{max-width:760px;margin:0 auto 46px;text-align:center}
+h2{font-size:clamp(38px,5.4vw,72px);font-weight:800;letter-spacing:-.05em;line-height:.98;margin:14px 0 18px}
+h2 em{font-style:normal;color:var(--kroma)}
+.testa p{color:var(--tenue);font-size:18px}
+.modi{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.modo{border:1px solid var(--linea);border-radius:24px;padding:30px;background:linear-gradient(180deg,#141416,#0D0D0F)}
+.modo .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(190,202,222,.1);border:1px solid rgba(190,202,222,.35);color:var(--kroma);font-size:20px;margin-bottom:18px}
+.modo h3{font-size:24px;letter-spacing:-.03em;margin-bottom:8px}
+.modo p{color:var(--tenue);font-size:15.5px}
+.punti{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+.punti span{padding:7px 14px;border-radius:999px;font-size:14px;background:rgba(255,255,255,.06);border:1px solid var(--linea)}
+
+/* contenitore della schermata: la finestra è disegnata a 1280×800 e scalata */
+.schermo{position:relative;width:100%;aspect-ratio:16/10;border-radius:18px;overflow:hidden;box-shadow:0 60px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
+.schermo>.app{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0}
+.didascalia{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.didascalia span{font-size:14px;color:var(--tenue)}
+.didascalia span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--kroma);margin-right:8px;vertical-align:middle}
+
+/* ---------- generi ---------- */
+.generi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.genere{border:1px solid var(--linea);border-radius:22px;overflow:hidden;background:#0D0D0F}
+.genere .vista{aspect-ratio:4/3;position:relative}
+.genere div.t{padding:20px 22px 24px}
+.genere h3{font-size:20px;letter-spacing:-.02em;margin-bottom:6px}
+.genere p{color:var(--tenue);font-size:14.5px}
+.genere .tag{position:absolute;left:12px;top:12px;font:500 10px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;backdrop-filter:blur(6px)}
+
+/* ---------- telefono ---------- */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.duo .testo h2{text-align:left}
+.duo .testo p{color:var(--tenue);font-size:18px}
+.lista{list-style:none;display:grid;gap:12px;margin-top:24px}
+.lista li{padding-left:22px;position:relative;color:var(--tenue)}
+.lista li::before{content:"";position:absolute;left:0;top:.72em;width:9px;height:1.5px;background:var(--kroma)}
+.lista b{color:var(--testo);font-weight:600}
+.telefono-scena{display:flex;gap:30px;align-items:center;justify-content:center}
+.telefono{width:250px;aspect-ratio:9/19.5;border-radius:40px;padding:10px;background:#1b1714;box-shadow:0 0 0 2px #2c2622,0 50px 100px -30px rgba(0,0,0,.9)}
+.telefono .dentro{position:relative;width:100%;height:100%;border-radius:31px;overflow:hidden}
+.telefono .isola{position:absolute;top:9px;left:50%;width:76px;height:22px;margin-left:-38px;border-radius:20px;background:#000;z-index:3}
+.ig{position:absolute;inset:0;z-index:2;font:600 11px -apple-system,sans-serif;color:#fff}
+.ig .alto{position:absolute;top:42px;left:14px;font-size:16px;font-weight:700}
+.ig .lato{position:absolute;right:10px;bottom:80px;display:grid;gap:16px;text-align:center;font-size:10px}
+.ig .lato i{display:block;width:24px;height:24px;margin:0 auto 3px;border:2px solid #fff;border-radius:50%}
+.ig .basso{position:absolute;left:12px;right:56px;bottom:22px;font-weight:500;font-size:11px;line-height:1.4}
+.ig .basso b{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.ig .basso b::before{content:"";width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#F6B46E,#EE8A3C)}
+.qr{width:150px;padding:14px;border-radius:20px;background:#fff;color:#111;text-align:center;font:600 11px -apple-system,sans-serif}
+.qr .codice{aspect-ratio:1;margin-bottom:8px;background:
+ conic-gradient(from 90deg at 3px 3px,#0000 90deg,#111 0) 0 0/9px 9px}
+.qr .codice{position:relative;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 21' shape-rendering='crispEdges'%3E%3Cpath fill='%23111' d='M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z'/%3E%3Cpath fill='%23fff' d='M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z'/%3E%3Cpath fill='%23111' d='M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 0h1v2H9zM11 1h2v1h-2zM8 3h2v2H8zM11 4h1v3h-1zM9 7h3v1H9zM0 9h2v1H0zM3 8h2v2H3zM6 9h3v1H6zM10 9h2v2h-2zM13 8h2v1h-2zM16 9h3v1h-3zM19 8h2v3h-2zM1 11h3v1H1zM5 11h2v2H5zM8 12h2v1H8zM12 12h3v1h-3zM16 11h2v2h-2zM9 14h2v2H9zM12 14h1v3h-1zM14 15h3v1h-3zM18 14h3v1h-3zM8 17h3v1H8zM14 17h1v2h-1zM16 18h3v1h-3zM10 19h2v2h-2zM19 19h2v2h-2zM13 20h3v1h-3z'/%3E%3C/svg%3E");background-size:100% 100%}
+
+/* ---------- tutto il resto ---------- */
+.extra{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.extra div{border:1px solid var(--linea);border-radius:20px;padding:24px;background:rgba(255,255,255,.02)}
+.extra b{display:block;font-size:17px;margin-bottom:6px;letter-spacing:-.01em}
+.extra span{color:var(--tenue);font-size:15px}
+.fine{text-align:center;padding:130px 0 40px}
+.fine h2{font-size:clamp(30px,9.4vw,96px);white-space:nowrap}
+.altre{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:40px}
+.altre a{display:flex;align-items:center;gap:8px;border:1px solid var(--linea);border-radius:999px;padding:7px 16px 7px 8px;font-size:14px;font-weight:500;transition:background .2s}
+.altre a:hover{background:rgba(255,255,255,.06)}
+.altre img{width:26px}
+footer{max-width:1180px;margin:60px auto 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:30px 28px 50px;border-top:1px solid var(--linea)}
+footer div{display:flex;flex-wrap:wrap;gap:10px 22px}
+
+@media (max-width:900px){
+ .voci{display:none}.modi,.generi{grid-template-columns:1fr 1fr}.duo{grid-template-columns:1fr;gap:40px}.duo .testo h2{text-align:center}.duo .testo{text-align:center}.lista{text-align:left}
+ .extra{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){.modi,.generi,.extra{grid-template-columns:1fr}.apertura p{font-size:17px}.schermo{border-radius:10px}.telefono{width:200px}.qr{display:none}section.parte{padding-top:80px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* =====================================================================
+   FINESTRA DI KROMA (ridisegnata dalle schermate vere, nomi inventati)
+   ===================================================================== */
+.app.kr{font:500 12px/1.35 -apple-system,"SF Pro Text","Inter Tight",sans-serif;color:#E8E8EB;letter-spacing:0;overflow:hidden;
+ background:#0F0F11;background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);background-size:26px 26px;
+ padding:10px;display:grid;grid-template-rows:46px 1fr 108px;gap:10px}
+.app.kr *{box-sizing:border-box}
+.kr .riq{background:#18181B;border:1px solid rgba(255,255,255,.08);border-radius:14px;position:relative;min-height:0;min-width:0}
+.kr-top{display:flex;align-items:center;gap:8px;padding:0 10px}
+.kr-logo{display:flex;align-items:center;gap:9px;margin-right:8px}
+.kr-logo b{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:linear-gradient(#F1F2F5,#9CA3AE);color:#111;font:800 12px -apple-system,sans-serif}
+.kr-logo span{letter-spacing:.32em;font-weight:600;font-size:11px;color:#D9DBE0}
+.kr-seg{display:flex;padding:3px;border-radius:12px;background:#222226;border:1px solid rgba(255,255,255,.07)}
+.kr-seg span{padding:5px 13px;border-radius:9px;font-weight:600;font-size:12px;color:#C9CBD1}
+.kr-seg span.on{background:linear-gradient(#F4F5F7,#B9BEC6);color:#111}
+.kr-b{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:11px;background:#222226;border:1px solid rgba(255,255,255,.09);font-weight:600;font-size:11.5px;white-space:nowrap}
+.kr-b.cromo{background:linear-gradient(#F4F5F7,#B9BEC6);color:#111;border-color:#ccd}
+.kr-b.tenue{color:#6C6E75}
+.kr-sp{flex:1}
+.kr-tit{font-weight:600;font-size:12.5px;color:#E2E3E7}
+.kr-mid{display:grid;grid-template-columns:66px 318px 1fr;gap:10px;min-height:0}
+.kr-rail{display:flex;flex-direction:column;gap:4px;padding:6px 5px}
+.kr-rail div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border-radius:10px;font-size:9.5px;color:#C4C6CC;text-align:center}
+.kr-rail div i{font-style:normal;font-size:16px;line-height:1;color:#E8E8EB}
+.kr-rail div.on{background:#2A2A2F;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.kr-rail .piu{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(#F4F5F7,#B9BEC6);color:#111!important;font-size:18px!important;font-weight:400}
+.kr-pan{padding:12px 12px;overflow:hidden}
+.kr-isto{height:76px;border-radius:8px;background:#0E0E10;overflow:hidden;margin-bottom:8px}
+.kr-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.kr-h b{font-size:15px;font-weight:700}
+.kr-h span{font-size:10px;color:#6C6E75}
+.kr-sl{margin-bottom:10px}
+.kr-sl .r{display:flex;justify-content:space-between;color:#B9BBC2;font-size:11.5px;margin-bottom:6px}
+.kr-sl .r em{font-style:normal;color:#E8E8EB}
+.kr-sl .t{height:2px;margin:0 8px;background:#3A3A3F;position:relative;border-radius:2px}
+.kr-sl .t i{position:absolute;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:#18181B;border:1.5px solid #E8E8EB}
+.kr-sl.temp .t{background:linear-gradient(90deg,#4F8EE8,#E8D35A)}
+.kr-sl.tinta .t{background:linear-gradient(90deg,#4FC36A,#E05A8F)}
+.kr-sl.tono .t{background:linear-gradient(90deg,#E85A5A,#E8D35A,#5AE87A,#5AC8E8,#8A5AE8,#E85AB8)}
+.kr-riga{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:9px;background:#222226;margin-top:8px;font-weight:600;font-size:12px}
+.kr-riga em{margin-left:auto;font-style:normal;color:#8A8C93}
+.kr-tela{overflow:hidden;background:#121214}
+.kr-foto{position:absolute;background-size:cover;background-position:center}
+.kr-nero{background:#050506;display:grid;place-items:center;color:#2B2B30;font-size:30px}
+.kr-lab{position:absolute;top:10px;padding:3px 8px;border-radius:6px;background:rgba(0,0,0,.65);font:700 9.5px -apple-system,sans-serif;letter-spacing:.08em;color:#fff;z-index:3}
+.kr-div{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;z-index:2;box-shadow:0 0 8px rgba(0,0,0,.6)}
+.kr-div::after{content:"⟷";position:absolute;top:50%;left:50%;width:26px;height:26px;margin:-13px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:12px}
+.kr-lib{display:grid;grid-template-columns:150px 1fr;gap:6px;padding:9px 12px;overflow:hidden}
+.kr-lib .m{font-size:9.5px;letter-spacing:.2em;color:#8A8C93;font-weight:700;margin-bottom:6px}
+.kr-lib .kr-b{margin-bottom:6px;width:fit-content}
+.kr-gr{display:flex;gap:18px;align-items:flex-start;padding-top:2px}
+.kr-gr .d{font-size:11px;font-weight:600;margin-bottom:6px;white-space:nowrap}.kr-gr .d span{color:#6C6E75;font-weight:500;margin-left:5px}
+.kr-gr .mi{display:flex;gap:4px}
+.kr-gr .mi div{width:58px;height:58px;border-radius:6px;background-size:cover;background-position:center}
+.kr-gr .mi div.sel{box-shadow:0 0 0 2px #fff}
+.kr-pill{position:absolute;display:flex;gap:6px;z-index:4}
+.kr-menu{position:absolute;z-index:6;width:186px;padding:6px;border-radius:11px;background:#232327;border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 40px rgba(0,0,0,.6)}
+.kr-menu div{padding:5px 9px;border-radius:6px;font-size:12px;display:flex;gap:8px}
+.kr-menu div.on{background:#3A6FE0;color:#fff}
+.kr-menu hr{border:0;border-top:1px solid rgba(255,255,255,.08);margin:4px 2px}
+.kr-mask{border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px;margin:8px 0 10px}
+.kr-mask .tt{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:7px}
+.kr-mask .tt i{width:16px;height:16px;border-radius:50%;background:linear-gradient(90deg,#111 50%,#fff 50%);border:1px solid #fff}
+.kr-mask .sub{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:7px;background:#232327;margin-bottom:6px}
+.kr-tog{width:28px;height:16px;border-radius:9px;background:#3A6FE0;position:relative;display:inline-block;vertical-align:middle}
+.kr-tog::after{content:"";position:absolute;right:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff}
+.kr-sez{font-weight:700;font-size:12.5px;margin:12px 0 8px;display:flex;justify-content:space-between}
+.kr-sez a{color:#4F8EE8;font-weight:500;font-size:11px}
+/* Crea */
+.kr.crea{grid-template-rows:46px 1fr 100px}
+.kr.crea .kr-mid{grid-template-columns:70px 336px 1fr}
+.kr-cerca{padding:8px 10px;border-radius:9px;background:#222226;color:#8A8C93;margin:8px 0 9px;font-size:11.5px}
+.kr-chips{display:flex;gap:5px;margin-bottom:10px;flex-wrap:wrap}
+.kr-chips span{padding:4px 10px;border-radius:999px;background:#222226;font-weight:600;font-size:11px}
+.kr-chips span.on{background:linear-gradient(#F4F5F7,#B9BEC6);color:#111}
+.kr-mod{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.kr-mod .c{height:148px;border-radius:5px;position:relative;overflow:hidden;padding:12px 10px;text-align:center}
+.kr-mod .c .f{position:absolute;left:18%;right:18%;top:42%;height:30%;border-radius:6px;background-size:cover;background-position:center}
+.kr-mod .n{font-size:10.5px;font-weight:600;margin-top:5px}.kr-mod .n span{display:block;color:#6C6E75;font-weight:500}
+.kr-pagina{position:absolute;overflow:hidden;background:radial-gradient(80% 50% at 50% 100%,rgba(215,120,60,.55),transparent 70%),linear-gradient(#0B0B0C,#1A1210)}
+.kr-zone{position:absolute;border:1.5px dashed rgba(255,255,255,.35);z-index:5;pointer-events:none}
+.kr-sel{position:absolute;border:1.5px solid #fff;z-index:6}
+.kr-sel i{position:absolute;width:9px;height:9px;margin:-5px;border-radius:50%;background:#fff}
+.kr-stella{position:absolute;display:grid;place-items:center;text-align:center;color:#2a0a10;font:800 18px/1.05 Georgia,serif;background:#F25A6A;clip-path:polygon(50% 0,61% 12%,76% 6%,79% 22%,95% 24%,89% 39%,100% 50%,89% 61%,95% 76%,79% 78%,76% 94%,61% 88%,50% 100%,39% 88%,24% 94%,21% 78%,5% 76%,11% 61%,0 50%,11% 39%,5% 24%,21% 22%,24% 6%,39% 12%)}
+.kr-pag{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.kr-pag .p{width:52px;height:66px;border-radius:5px;background-size:cover;background-position:center;position:relative}
+.kr-pag .p.on{box-shadow:0 0 0 2px #fff}
+.kr-pag .add{width:52px;height:66px;border-radius:6px;border:1.5px dashed rgba(255,255,255,.25);display:grid;place-items:center;font-size:18px;color:#8A8C93}
+.kr-liv{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:10px;background:#1F1F23;margin-bottom:6px;border:1px solid transparent}
+.kr-liv.on{border-color:rgba(255,255,255,.35);background:#26262B}
+.kr-liv .mn{width:44px;height:34px;border-radius:6px;background:#0B0B0C;display:grid;place-items:center;font-size:16px;flex:none;background-size:cover;background-position:center}
+.kr-liv b{display:block;font-size:12px}.kr-liv span{font-size:10.5px;color:#8A8C93}
+.kr-liv em{margin-left:auto;font-style:normal;color:#8A8C93;font-size:12px;letter-spacing:6px}
+/* carosello */
+.kr.caro .kr-mid{grid-template-columns:70px 450px 1fr}
+.kr-lbl{font-size:9.5px;letter-spacing:.18em;color:#8A8C93;font-weight:700;margin:12px 0 6px}
+.kr-ta{min-height:70px;border-radius:10px;background:#111113;border:1px solid rgba(255,255,255,.08);padding:10px;font-size:12px;line-height:1.45}
+.kr-stili{display:flex;gap:9px}
+.kr-stili div{text-align:center;font-size:10px;color:#B9BBC2}
+.kr-stili div i{display:block;width:56px;height:68px;border-radius:7px;margin-bottom:4px}
+.kr-stili div.on i{box-shadow:0 0 0 2px #fff}
+.kr-slide{border-radius:6px;overflow:hidden;position:relative;background:radial-gradient(90% 50% at 50% 105%,rgba(215,120,60,.6),transparent 70%),#0B0B0C;padding:12px 11px;font-size:10px}
+.kr-slide .num{font:700 13px Georgia,serif;color:#E0975F}
+.kr-slide h4{font:700 13px/1.15 Georgia,serif;margin:6px 0 5px;color:#fff}
+.kr-slide p{font-size:8.5px;color:#B9BBC2;line-height:1.35}
+.kr-slide .ft{position:absolute;left:11px;right:11px;bottom:12px;height:38%;border-radius:5px;background-size:cover;background-position:center}
+.kr-slide .az{position:absolute;right:6px;top:6px;display:flex;gap:4px}
+.modi.quattro{grid-template-columns:repeat(4,1fr)}
+.modi.quattro .modo{padding:26px 22px}.modi.quattro .modo p{font-size:15px}
+@media (max-width:900px){.modi.quattro{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.modi.quattro{grid-template-columns:1fr}}
+.kr-slide .az span{width:18px;height:18px;border-radius:5px;background:rgba(0,0,0,.6);display:grid;place-items:center;font-size:10px}
+</style>
+</head>
+<body>
+<div class="anello" id="anello"></div>
+<nav>
+ <a class="marchio" href="index.html"><img src="img/icona-1024.png" alt="">Kairos<span class="cf">Creative Forge</span></a>
+ <div class="destra"><div class="voci"><a href="index.html#tutte" data-i18n="nav.app">Le app</a><a href="index.html#privacy" data-i18n="nav.privacy">Privacy</a><a href="index.html#scopri" data-i18n="nav.scarica">Scarica</a></div></div>
+</nav>
+
+<!-- ================= APERTURA ================= -->
+<header class="apertura largo">
+ <a class="mono indietro" href="index.html#tutte">← I nove</a><br>
+ <img class="icona" src="img/kroma-1024.png" alt="">
+ <div class="mono">Foto · 02 / 09</div>
+ <h1>Kroma<br><em>PhotoEditor.</em></h1>
+ <p>Sviluppi le foto RAW con luce, colore e maschere intelligenti, poi con Crea le trasformi in post, storie e caroselli per i social. Tutto sul tuo Mac.</p>
+ <div class="bottoni">
+  <a class="btn pieno" href="https://github.com/kairoscreativeforge/kairoscreativeforge.github.io/releases/latest/download/Kairos-Creative-Forge.dmg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1-2.8-4.1zM14 5.2c.7-.8 1.2-2 1-3.2-1 0-2.3.7-3 1.5-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.4z"/></svg>Scarica Kairos per Mac</a>
+  <a class="btn" href="#modi">Guarda come funziona ↓</a>
+ </div>
+ <div class="video">
+  <div><div class="play"></div><b>Video di presentazione</b><span class="mono">In arrivo</span></div>
+ </div>
+</header>
+
+<!-- ================= MODIFICA E CREA ================= -->
+<section class="parte largo" id="modi">
+ <div class="testa"><span class="mono">Modifica e Crea</span><h2>Ritocchi la foto,<br><em>poi ci fai il post.</em></h2>
+  <p>Due app in una. In alto scegli Modifica o Crea, e la foto che hai appena sistemato passa al post con un clic.</p></div>
+ <div class="modi">
+  <div class="modo"><div class="ico">◐</div><h3>Modifica</h3><p>Sviluppo di RAW e JPEG con luce, curva, colore, effetti, dettaglio e maschere intelligenti. Come Lightroom, sul tuo Mac.</p></div>
+  <div class="modo"><div class="ico">▣</div><h3>Crea</h3><p>Post, storie, caroselli e volantini con modelli, elementi, animazioni e il kit del tuo brand. Come Canva, sul tuo Mac.</p></div>
+  <div class="modo"><div class="ico">⇄</div><h3>Usa in un post</h3><p>Finito il ritocco, un clic porta la foto dentro Crea, pronta da impaginare. Senza esportare e reimportare niente.</p></div>
+ </div>
+</section>
+
+<!-- ================= MODIFICA ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">Modifica</span><h2>Dal RAW alla foto finita,<br><em>prima e dopo.</em></h2>
+  <p>Esposizione, contrasto, luci e ombre, bianchi e neri, curva, bilanciamento del bianco, miscelatore colore e color grading. Apri i RAW di quasi tutte le fotocamere e confronti il prima e il dopo sulla stessa foto.</p></div>
+ <div class="schermo"><div class="app kr" id="k-modifica"></div></div>
+ <div class="didascalia"><span>RAW CR3, ARW, NEF, RAF e DNG</span><span>Prima e dopo sulla stessa foto</span><span>Libreria per importazione o per data</span></div>
+ <div class="modi quattro" style="margin-top:40px">
+  <div class="modo"><h3>Luce</h3><p>Esposizione, contrasto, luci, ombre, bianchi, neri e curva.</p></div>
+  <div class="modo"><h3>Colore</h3><p>Bilanciamento del bianco con contagocce, vividezza, saturazione, miscelatore colore e color grading.</p></div>
+  <div class="modo"><h3>Effetti</h3><p>Texture, chiarezza, rimuovi foschia, vignettatura e grana.</p></div>
+  <div class="modo"><h3>Dettaglio</h3><p>Riduzione del rumore e nitidezza, per le foto scattate con poca luce.</p></div>
+ </div>
+</section>
+
+<!-- ================= MASCHERE ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">Maschere intelligenti</span><h2>Scegli il soggetto,<br><em>ritocchi solo lui.</em></h2>
+  <p>Kroma riconosce da solo soggetto, sfondo, persone e oggetti. Oppure disegni tu con pennello e sfumature, o scegli un intervallo di colore o di luce. Ogni maschera ha i suoi cursori.</p></div>
+ <div class="schermo"><div class="app kr" id="k-maschere"></div></div>
+ <div class="didascalia"><span>Soggetto, sfondo, persone e oggetti</span><span>Pennello e sfumature</span><span>Intervallo di colore e di luminanza</span></div>
+</section>
+
+<!-- ================= CREA ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">Crea</span><h2>Post e caroselli<br><em>senza aprire altro.</em></h2>
+  <p>56 modelli pronti, migliaia di elementi, 1.285 emoji 3D, testi con i font del tuo brand e animazioni. Componi la pagina, controlli le zone sicure di Instagram ed esporti in PNG, JPG, PDF o MP4.</p></div>
+ <div class="schermo"><div class="app kr crea" id="k-crea"></div></div>
+ <div class="schermo" style="margin-top:28px"><div class="app kr crea" id="k-livelli"></div></div>
+ <div class="didascalia"><span>56 modelli in 12 stili</span><span>Livelli, gruppi e blocchi</span><span>Zone sicure di Instagram</span><span>Esporti anche in MP4 animato</span></div>
+</section>
+
+<!-- ================= CAROSELLI ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">Generatore di caroselli</span><h2>Un'idea,<br><em>sette slide.</em></h2>
+  <p>Scrivi un'idea, anche disordinata. Claude scrive i testi nello stile del tuo brand e Kroma impagina copertina, slide numerate e chiusura, con le tue foto nelle cornici. Oppure incolli il tuo testo e ogni riga diventa una slide.</p></div>
+ <div class="schermo"><div class="app kr crea caro" id="k-carosello"></div></div>
+ <div class="didascalia"><span>Dal tuo testo o scritto da Claude</span><span>In italiano, spagnolo o inglese</span><span>Ogni slide si riscrive o si rigenera</span></div>
+</section>
+
+<!-- ================= TUTTO IL RESTO ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">E poi</span><h2>Tutto il resto<br><em>che serve.</em></h2></div>
+ <div class="extra">
+  <div><b>Gomma magica</b><span>Dipingi sopra quello che vuoi togliere e sparisce. Lavora sul Mac e l'originale resta intatto.</span></div>
+  <div><b>Rimuovi sfondo</b><span>Un clic e la foto resta senza sfondo, pronta da mettere sopra un colore o una grafica.</span></div>
+  <div><b>Il kit del tuo brand</b><span>Colori, font, loghi, sfondi e account per ogni brand. Ogni post nasce già nel suo stile.</span></div>
+  <div><b>Elementi come in Canva</b><span>Forme, illustrazioni, emoji 3D, cornici, 35 griglie, icone e loghi social, con la ricerca.</span></div>
+  <div><b>Foto da Unsplash e Pexels</b><span>Cerchi e inserisci foto libere senza uscire da Kroma, con il nome dell'autore salvato.</span></div>
+  <div><b>Animazioni</b><span>Dissolvenza, testo che sale, macchina da scrivere, zoom e rimbalzo. Le guardi con Anteprima.</span></div>
+  <div><b>Ridimensiona</b><span>Da post a storia, reel o miniatura di YouTube, oppure su misura in pixel, millimetri o centimetri.</span></div>
+  <div><b>Invia ad Argus</b><span>Il post finito va dritto ad Argus come nuovo post da programmare, attraverso Synapse.</span></div>
+  <div><b>Esportazione su misura</b><span>JPEG, HEIC, TIFF o PNG, in sRGB o Display P3, con autore e diritti scritti nel file.</span></div>
+ </div>
+</section>
+
+<section class="fine largo">
+ <span class="mono">Kroma è dentro Kairos</span>
+ <h2>Pronto a <em>creare?</em></h2>
+ <div class="bottoni" style="margin-top:30px"><a class="btn pieno" href="https://github.com/kairoscreativeforge/kairoscreativeforge.github.io/releases/latest/download/Kairos-Creative-Forge.dmg">Scarica Kairos per Mac</a><a class="btn" href="index.html#tutte">← Torna ai nove</a></div>
+ <div class="altre" id="altre"></div>
+</section>
+
+<footer><span class="mono">© 2026 LastKeyMedias · Kairos Creative Forge</span><div class="mono"><a href="index.html" data-i18n="piede.home">Home</a><a href="requisiti.html" data-i18n="piede.requisiti">Requisiti</a><a href="servizi.html" data-i18n="piede.servizi">Servizi</a><a href="privacy.html" data-i18n="piede.privacy">Privacy</a><a href="termini.html" data-i18n="piede.termini">Termini</a></div></footer>
+
+<script>
+// anello del cursore
+(()=>{const a=document.getElementById('anello');let lx=-100,ly=-100;
+ const sopra=()=>{const el=document.elementFromPoint(lx,ly);a.classList.toggle('su',!!(el&&el.closest('a,button')))};
+ addEventListener('mousemove',e=>{lx=e.clientX;ly=e.clientY;a.style.transform=`translate(${lx}px,${ly}px) translate(-50%,-50%)`;sopra()});
+ addEventListener('scroll',sopra,{passive:true});})();
+</script>
+<script src="js/kroma-schermate.js"></script>
+<script>
+// le finestre sono disegnate a 1280×800: si scalano sulla larghezza del contenitore
+const scala=()=>document.querySelectorAll('.schermo').forEach(s=>{s.firstElementChild.style.transform=`scale(${s.clientWidth/1280})`});
+scala();addEventListener('resize',scala);
+// le altre app
+[['pandora','Pandora VideoEditor','app-pandora.html'],['theia','Theia Storyboards'],['halo','Halo FileConverter'],['siphon','Siphon WebDownloader'],['argus','Argus ContentPlanner'],['talos','Talos VPN'],['pulse','Pulse AutoClicker'],['atlas','Atlas Dashboard']]
+.forEach(([f,n,l])=>{document.getElementById('altre').insertAdjacentHTML('beforeend',`<a href="${l||'index.html#tutte'}"><img src="img/${f}-1024.png" alt="">${n}</a>`)});
+</script>
+<script src="js/testi-app-kroma.js"></script>
+<script src="js/righe-pari.js"></script>
+<script src="js/lingua.js"></script>
+</body>
+</html>
