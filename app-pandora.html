@@ -113,13 +113,13 @@ h2 em{font-style:normal;color:var(--pandora)}
 .extra b{display:block;font-size:17px;margin-bottom:6px;letter-spacing:-.01em}
 .extra span{color:var(--tenue);font-size:15px}
 .fine{text-align:center;padding:130px 0 40px}
-.fine h2{font-size:clamp(44px,7vw,96px)}
+.fine h2{font-size:clamp(30px,9.4vw,96px);white-space:nowrap}
 .altre{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:40px}
 .altre a{display:flex;align-items:center;gap:8px;border:1px solid var(--linea);border-radius:999px;padding:7px 16px 7px 8px;font-size:14px;font-weight:500;transition:background .2s}
 .altre a:hover{background:rgba(255,255,255,.06)}
 .altre img{width:26px}
 footer{max-width:1180px;margin:60px auto 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:30px 28px 50px;border-top:1px solid var(--linea)}
-footer div{display:flex;gap:22px}
+footer div{display:flex;flex-wrap:wrap;gap:10px 22px}
 
 @media (max-width:900px){
  .voci{display:none}.modi,.generi{grid-template-columns:1fr 1fr}.duo{grid-template-columns:1fr;gap:40px}.duo .testo h2{text-align:center}.duo .testo{text-align:center}.lista{text-align:left}
@@ -647,7 +647,7 @@ footer div{display:flex;gap:22px}
 
 <section class="fine largo">
  <span class="mono">Pandora è dentro Kairos</span>
- <h2>Pronto a<br><em>montare?</em></h2>
+ <h2>Pronto a <em>montare?</em></h2>
  <div class="bottoni" style="margin-top:30px"><a class="btn pieno" href="https://github.com/kairoscreativeforge/kairoscreativeforge.github.io/releases/latest/download/Kairos-Creative-Forge.dmg">Scarica Kairos per Mac</a><a class="btn" href="index.html#tutte">← Torna ai nove</a></div>
  <div class="altre" id="altre"></div>
 </section>
