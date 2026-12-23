@@ -95,6 +95,9 @@ h2.grande{font-size:clamp(40px,6vw,84px);font-weight:700;letter-spacing:-.05em;l
 .app h3{font-size:20px;font-weight:600;letter-spacing:-.02em;transform:translateZ(24px)}
 .app p{color:var(--tenue);font-size:14.5px;margin-top:8px;transform:translateZ(14px)}
 .app .mono{position:absolute;top:26px;right:28px}
+.app.con-pagina{display:block;color:inherit;text-decoration:none}
+.app .vai{display:inline-block;margin-top:14px;font-size:13px;font-weight:500;color:#F4955F;transform:translateZ(14px);transition:letter-spacing .3s}
+.app.con-pagina:hover .vai{letter-spacing:.02em}
 
 /* servizi */
 .servizi{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -231,7 +234,7 @@ footer div{display:flex;gap:22px}
 
 <!-- 4 · griglia con inclinazione 3D -->
 <section id="tutte" style="padding-top:0"><div class="box">
- <div class="testa"><span class="mono" data-i18n="tutte.etichetta">Tutte e nove</span><h2 class="grande" data-i18n="tutte.titolo">Uno strumento<br>per ogni lavoro.</h2></div>
+ <div class="testa"><span class="mono" data-i18n="tutte.etichetta">I nove</span><h2 class="grande" data-i18n="tutte.titolo">Uno strumento<br>per ogni lavoro.</h2></div>
  <div class="griglia" id="griglia"></div>
 </div></section>
 
@@ -286,18 +289,18 @@ footer div{display:flex;gap:22px}
    </div>
   </div>
  </div>
- <footer><span class="mono">© 2026 LastKeyMedias · Kairos Creative Forge</span><div class="mono"><a href="privacy.html" data-i18n="piede.privacy">Privacy</a><a href="termini.html" data-i18n="piede.termini">Termini</a></div></footer>
+ <footer><span class="mono">© 2026 LastKeyMedias · Kairos Creative Forge</span><div class="mono"><a href="requisiti.html" data-i18n="piede.requisiti">Requisiti</a><a href="servizi.html" data-i18n="piede.servizi">Servizi</a><a href="privacy.html" data-i18n="piede.privacy">Privacy</a><a href="termini.html" data-i18n="piede.termini">Termini</a></div></footer>
 </div>
 
 <script>
 const ferma = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const APP = [
- {f:'pandora',n:'Pandora VideoEditor',t:'Video',c:'rgba(230,150,79,.45)',
-  d:"Butti dentro il girato e lui fa il resto: taglia pause e prese sbagliate, aggiunge sottotitoli, musica e scritte. Esporti pronto per Reel, TikTok o YouTube.",
-  b:"Montaggio automatico, in verticale o in orizzontale."},
+ {f:'pandora',n:'Pandora VideoEditor',t:'Video',c:'rgba(230,150,79,.45)',p:'app-pandora.html',
+  d:"Monti a mano su una timeline completa, con tracce, keyframe, colore ed effetti. Oppure lasci fare a lui: taglia pause e prese sbagliate, mette sottotitoli e musica.",
+  b:"Timeline manuale o montaggio automatico."},
  {f:'kroma',n:'Kroma PhotoEditor',t:'Foto',c:'rgba(200,200,210,.3)',
-  d:"Apri il RAW, sistemi luce e colore, scontorni con le maschere intelligenti. Tutto succede sul tuo Mac: le foto non partono mai verso un server.",
-  b:"Ritocco RAW e colore, tutto sul tuo Mac."},
+  d:"Sviluppi il RAW con luce, colore e maschere intelligenti, poi passi a Crea e componi post e caroselli per i social. Tutto sul tuo Mac, senza server.",
+  b:"Ritocco RAW e post per i social, sul tuo Mac."},
  {f:'theia',n:'Theia Storyboards',t:'Idee',c:'rgba(140,224,90,.35)',
   d:"Una lavagna senza bordi dove trascini immagini, note e frecce. Costruisci storyboard e moodboard e vedi l'intero progetto in un colpo d'occhio.",
   b:"Storyboard e moodboard su una lavagna infinita."},
@@ -386,7 +389,7 @@ const tx = (i,k) => ((window.TESTI_APP||{})[window.LINGUA]||[])[i]?.[k] ?? APP[i
 // ---------- 4 · griglia: inclinazione 3D con il cursore ----------
 (()=>{
  const g=document.getElementById('griglia');
- APP.forEach((a,i)=>{const d=document.createElement('div');d.className='app';d.innerHTML=`<span class="mono">0${i+1}</span><img src="${img(a.f)}" alt=""><h3>${a.n}</h3><p>${tx(i,'b')}</p>`;g.appendChild(d);
+ APP.forEach((a,i)=>{const d=document.createElement(a.p?'a':'div');d.className='app';if(a.p){d.href=a.p;d.classList.add('con-pagina')}d.innerHTML=`<span class="mono">0${i+1}</span><img src="${img(a.f)}" alt=""><h3>${a.n}</h3><p>${tx(i,'b')}</p>`+(a.p?`<span class="vai" data-i18n="tutte.scopri">Scopri l'app →</span>`:'');g.appendChild(d);
   d.addEventListener('mousemove',e=>{const r=d.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
    d.style.transition='transform .1s';d.style.transform=`rotateY(${(px-.5)*14}deg) rotateX(${-(py-.5)*14}deg) translateZ(10px)`;
    d.style.setProperty('--gx',px*100+'%');d.style.setProperty('--gy',py*100+'%')});

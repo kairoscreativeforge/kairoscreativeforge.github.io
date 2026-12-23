@@ -8,7 +8,7 @@ window.TESTI = {
   'eroe.testo': 'Kairos is the hub for your creative apps on Mac. From the menu bar it installs, launches and updates every tool and makes them work together, with your files always kept local.',
   'btn.mac': 'Download for Mac', 'btn.presto': '· soon',
   'app.etichetta': 'The apps', 'app.titolo': 'Flip the card.', 'app.gira': 'Flip to the next ↻',
-  'tutte.etichetta': 'All nine', 'tutte.titolo': 'A tool<br>for every job.',
+  'tutte.etichetta': 'The nine', 'tutte.scopri': 'Discover the app →', 'tutte.titolo': 'A tool<br>for every job.',
   'servizi.etichetta': 'Kairos services', 'servizi.titolo': 'Already inside Kairos.<br>Nothing to install.',
   'syn.etichetta': 'The postman for your apps',
   'syn.testo': 'Move files from one app to another with a single gesture, no folders to dig through. No duplicate copies: even a 4 GB video takes up space only once.',
@@ -29,7 +29,7 @@ window.TESTI = {
   'prom.3': '<b>Protected credentials</b><p>Sign-in credentials are kept in the macOS Keychain, encrypted by the system. They are never stored in plain text or shared with third parties.</p>',
   'prom.leggi': 'How, why, pros and cons →',
   'forgia': 'Light <em class="arc">the forge.</em>',
-  'piede.privacy': 'Privacy', 'piede.termini': 'Terms'
+  'piede.privacy': 'Privacy', 'piede.termini': 'Terms', 'piede.requisiti': 'Requirements', 'piede.servizi': 'Services'
  },
  es: {
   __titolo: 'Kairos Creative Forge · LastKeyMedias',
@@ -39,7 +39,7 @@ window.TESTI = {
   'eroe.testo': 'Kairos es el centro de tus apps creativas para Mac. Desde la barra de menús instala, abre y actualiza cada herramienta y las hace trabajar juntas, con tus archivos siempre en local.',
   'btn.mac': 'Descargar para Mac', 'btn.presto': '· pronto',
   'app.etichetta': 'Las apps', 'app.titolo': 'Gira la tarjeta.', 'app.gira': 'Gira la siguiente ↻',
-  'tutte.etichetta': 'Las nueve', 'tutte.titolo': 'Una herramienta<br>para cada trabajo.',
+  'tutte.etichetta': 'Las nueve', 'tutte.scopri': 'Descubre la app →', 'tutte.titolo': 'Una herramienta<br>para cada trabajo.',
   'servizi.etichetta': 'Los servicios de Kairos', 'servizi.titolo': 'Ya dentro de Kairos.<br>Nada que instalar.',
   'syn.etichetta': 'El cartero de tus apps',
   'syn.testo': 'Pasa archivos de una app a otra con un gesto, sin buscar carpetas. Sin copias dobles: incluso un vídeo de 4 GB ocupa espacio una sola vez.',
@@ -60,15 +60,15 @@ window.TESTI = {
   'prom.3': '<b>Credenciales protegidas</b><p>Las credenciales de acceso se guardan en el Llavero de macOS, cifradas por el sistema. Nunca se guardan en texto plano ni se transmiten a terceros.</p>',
   'prom.leggi': 'Cómo, por qué, pros y contras →',
   'forgia': 'Enciende <em class="arc">la forja.</em>',
-  'piede.privacy': 'Privacidad', 'piede.termini': 'Términos'
+  'piede.privacy': 'Privacidad', 'piede.termini': 'Términos', 'piede.requisiti': 'Requisitos', 'piede.servizi': 'Servicios'
  }
 };
 
 // testi delle nove app, nello stesso ordine di APP
 window.TESTI_APP = {
  en: [
-  {t:'Video', d:'Drop in your footage and it does the rest: cuts pauses and bad takes, adds subtitles, music and captions. Export ready for Reels, TikTok or YouTube.', b:'Automatic editing, vertical or horizontal.'},
-  {t:'Photo', d:'Open the RAW, fix light and colour, cut out subjects with smart masks. Everything happens on your Mac: your photos never travel to a server.', b:'RAW and colour retouching, all on your Mac.'},
+  {t:'Video', d:'Edit by hand on a full timeline, with tracks, keyframes, colour and effects. Or let it do the work: it cuts pauses and bad takes and adds subtitles and music.', b:'Manual timeline or automatic editing.'},
+  {t:'Photo', d:'Develop the RAW with light, colour and smart masks, then switch to Create and design posts and carousels for social media. All on your Mac, no server.', b:'RAW retouching and social posts, on your Mac.'},
   {t:'Ideas', d:'A borderless board where you drag in images, notes and arrows. Build storyboards and moodboards and see the whole project at a glance.', b:'Storyboards and moodboards on an infinite board.'},
   {t:'Files', d:'Right-click a file in the Finder, pick the format and you are done. Video, photos, audio and documents converted and compressed without opening a single website.', b:'Convert and compress any file from the Finder.'},
   {t:'Download', d:'Copy a link and Siphon downloads it as MP4 or MP3 at the highest quality. If you already have that file, it tells you before making a duplicate.', b:'Video and audio from a link, no duplicates.'},
@@ -78,8 +78,8 @@ window.TESTI_APP = {
   {t:'Management', d:'Projects, clients, deadlines and income on a single screen. It never connects to the internet and does not talk to the other apps: your accounts stay yours.', b:'Clients and income at a glance, offline.'}
  ],
  es: [
-  {t:'Vídeo', d:'Metes el material grabado y él hace el resto: corta pausas y tomas falsas, añade subtítulos, música y textos. Exportas listo para Reels, TikTok o YouTube.', b:'Montaje automático, en vertical u horizontal.'},
-  {t:'Foto', d:'Abres el RAW, ajustas luz y color, recortas con máscaras inteligentes. Todo ocurre en tu Mac: las fotos nunca salen hacia un servidor.', b:'Retoque RAW y color, todo en tu Mac.'},
+  {t:'Vídeo', d:'Montas a mano en una línea de tiempo completa, con pistas, keyframes, color y efectos. O dejas que lo haga él: corta pausas y tomas falsas, pone subtítulos y música.', b:'Línea de tiempo manual o montaje automático.'},
+  {t:'Foto', d:'Revelas el RAW con luz, color y máscaras inteligentes, luego pasas a Crear y diseñas posts y carruseles para redes. Todo en tu Mac, sin servidores.', b:'Retoque RAW y posts para redes, en tu Mac.'},
   {t:'Ideas', d:'Una pizarra sin bordes donde arrastras imágenes, notas y flechas. Construyes storyboards y moodboards y ves todo el proyecto de un vistazo.', b:'Storyboards y moodboards en una pizarra infinita.'},
   {t:'Archivos', d:'Clic derecho en un archivo en el Finder, eliges el formato y listo. Vídeos, fotos, audio y documentos convertidos y comprimidos sin abrir ninguna web.', b:'Convierte y comprime cualquier archivo desde el Finder.'},
   {t:'Descargas', d:'Copias un enlace y Siphon lo descarga en MP4 o MP3 a la máxima calidad. Si ese archivo ya lo tienes, te avisa antes de crear un duplicado.', b:'Vídeo y audio desde un enlace, sin duplicados.'},

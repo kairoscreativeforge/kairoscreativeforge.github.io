@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Servizi esterni · Kairos Creative Forge</title>
+<link rel="icon" href="img/icona-1024.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#0A0807;--testo:#F3EEE9;--tenue:rgba(243,238,233,.62);--linea:rgba(255,255,255,.1);--accento:#F4955F;
+ --arcobaleno:linear-gradient(90deg,#E8808A,#E6964F,#EFD070,#8CE05A,#8FDCD2,#9FD0FF,#B698F2)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--fondo);color:var(--testo);font:17px/1.7 "Inter Tight",-apple-system,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;left:50%;top:-320px;width:900px;height:600px;margin-left:-450px;border-radius:50%;background:radial-gradient(closest-side,rgba(244,149,95,.16),transparent);z-index:-1;pointer-events:none}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tenue)}
+.anello{position:fixed;left:0;top:0;width:34px;height:34px;margin:0;border:1.5px solid #fff;border-radius:50%;pointer-events:none;z-index:100;mix-blend-mode:difference;transition:width .3s,height .3s,margin .3s,background .3s}
+.anello.su{width:76px;height:76px;background:#fff}
+@media (hover:hover) and (pointer:fine){html,html *{cursor:none!important}}
+@media (hover:none){.anello{display:none}}
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 28px;background:linear-gradient(rgba(10,8,7,.92),rgba(10,8,7,0))}
+.marchio{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px}
+.marchio img{width:32px}
+.marchio .cf{margin-left:-6px}
+.marchio{white-space:nowrap}
+@media (max-width:480px){.marchio{font-size:15px;gap:9px}.marchio img{width:28px}.marchio .cf{margin-left:-3px}}
+@media (max-width:340px){.marchio .cf{display:none}}
+.voci{display:flex;gap:28px;font-size:14px;color:var(--tenue)}
+.voci a:hover,.voci a.qui{color:#fff}
+main{max-width:760px;margin:0 auto;padding:70px 28px 40px}
+h1{font-size:clamp(48px,8vw,92px);font-weight:800;letter-spacing:-.055em;line-height:.95;margin:16px 0 18px}
+h1 em{font-style:normal;background:var(--arcobaleno);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro{font-size:19px;color:var(--tenue);margin-bottom:46px}
+.blocco{border:1px solid var(--linea);border-radius:24px;padding:30px 32px;margin-bottom:16px;background:linear-gradient(180deg,#15100D,#0F0B09)}
+.blocco h2{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
+.blocco h2::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--arcobaleno);flex:none}
+.blocco p,.blocco li{color:var(--tenue)}
+.blocco ul{list-style:none;display:grid;gap:12px}
+.blocco li{padding-left:20px;position:relative}
+.blocco li::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:1.5px;background:var(--accento)}
+.blocco b{color:var(--testo);font-weight:600}
+.blocco a{color:var(--accento);text-decoration:underline;text-underline-offset:3px}
+.blocco.en{background:none;border-style:dashed}
+footer{max-width:760px;margin:40px auto 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:30px 28px 50px;border-top:1px solid var(--linea)}
+footer div{display:flex;gap:22px}
+@media (max-width:700px){.voci{display:none}.blocco{padding:24px 22px}main{padding-top:40px}}
+.indietro{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border:1px solid rgba(255,255,255,.32);border-radius:999px;background:rgba(255,255,255,.05);color:var(--testo);margin-bottom:24px;transition:background .2s,color .2s,border-color .2s}.indietro:hover{background:#fff;color:#0A0807;border-color:#fff}
+.altre{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:36px}.altre .mono{width:100%}
+.altre a{border:1px solid var(--linea);border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px;transition:background .2s}.altre a:hover{background:rgba(255,255,255,.06)}
+.app-tag{margin-left:auto;font:500 11px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--accento);border:1px solid rgba(244,149,95,.4);border-radius:999px;padding:4px 10px;white-space:nowrap}
+@media (max-width:560px){.blocco h2{flex-wrap:wrap}.app-tag{margin-left:21px}}
+</style>
+</head>
+<body>
+<div class="anello" id="anello"></div>
+<nav>
+ <a class="marchio" href="index.html"><img src="img/icona-1024.png" alt="">Kairos<span class="cf">Creative Forge</span></a>
+ <div class="voci"><a href="index.html" data-i18n="nav.home">Home</a><a href="privacy.html" data-i18n="nav.privacy">Privacy</a><a href="termini.html" data-i18n="nav.termini">Termini</a></div>
+</nav>
+<main data-i18n="main">
+<a class="mono indietro" href="requisiti.html">← Torna ai requisiti</a>
+<h1>Servizi<br><em>esterni.</em></h1>
+<p class="intro">Le app di Kairos lavorano sul tuo Mac, ma per alcune funzioni si appoggiano a servizi di terzi. Qui trovi quali sono, a cosa servono e quali app li usano.</p>
+<section class="blocco"><h2>GitHub<span class="app-tag">Kairos</span></h2><p>Ospita questo sito e i file di Kairos: quando scarichi Kairos o un aggiornamento, il file arriva da GitHub. Siphon scarica da qui anche il suo motore, yt-dlp, appena esce una versione nuova.</p></section>
+<section class="blocco"><h2>Cloudflare<span class="app-tag">Kairos · Theia</span></h2><p>Due piccoli servizi sempre accesi. Per Kairos tiene i codici di prova delle app, se sono stati attivati e gli avvisi di manomissione. Per Theia consegna al telefono le board che scegli di condividere, anche con il Mac spento. I tuoi file non passano da qui.</p></section>
+<section class="blocco"><h2>Proton VPN<span class="app-tag">Talos</span></h2><p>Talos usa i server di Proton VPN, con il protocollo WireGuard, per far passare il tuo traffico in modo protetto. Ti serve un account Proton, da cui scarichi le configurazioni dei server e le importi in Talos. In futuro arriverà anche Mullvad, per avere più paesi.</p></section>
+<section class="blocco"><h2>Liste di blocco pubbliche<span class="app-tag">Talos</span></h2><p>Per bloccare pubblicità e tracker Talos scarica e aggiorna liste di blocco pubbliche e mantenute dalla comunità. Il controllo avviene sul tuo Mac.</p></section>
+<section class="blocco"><h2>Meta · Instagram<span class="app-tag">Argus</span></h2><p>Argus si collega a Instagram con le API ufficiali di Meta, quindi serve un account Instagram professionale. Un server sempre acceso riceve commenti e messaggi in tempo reale, pubblica i post anche con il Mac spento e salva le statistiche prima che Meta le cancelli.</p></section>
+<section class="blocco"><h2>Anthropic · Claude<span class="app-tag">Theia · Pandora</span></h2><p>Le funzioni di intelligenza artificiale di Theia e il Motion graphic di Pandora usano Claude Code, già installato sul tuo Mac, con il tuo account Claude. Le app non leggono né salvano le tue credenziali: l'accesso lo fa Claude Code. Il testo che chiedi di elaborare viene mandato ad Anthropic.</p></section>
+<section class="blocco"><h2>Homebrew<span class="app-tag">Pandora · Siphon · Halo · Talos</span></h2><p>Il gestore di pacchetti più usato su Mac. Le app lo usano per installare strumenti open source come ffmpeg, Node.js, LibreOffice e WireGuard. Se manca, l'app ti spiega come installarlo.</p></section>
+<section class="blocco"><h2>Hugging Face<span class="app-tag">Pandora</span></h2><p>Al primo uso Pandora scarica da qui i modelli che poi lavorano offline sul tuo Mac: Whisper per la trascrizione, le voci di Piper e il modello di Apple per scontornare gli oggetti. Ogni file è controllato con la sua impronta prima di essere usato.</p></section>
+<section class="blocco"><h2>Openverse<span class="app-tag">Pandora</span></h2><p>Quando cerchi musica o effetti sonori dentro Pandora, la ricerca passa da Openverse, che raccoglie archivi con licenze libere come Freesound e Jamendo. Non serve un account.</p></section>
+</main>
+<footer><span class="mono">© 2026 LastKeyMedias · Kairos Creative Forge</span><div class="mono"><a href="index.html" data-i18n="piede.home">Home</a><a href="requisiti.html" data-i18n="piede.requisiti">Requisiti</a><a href="servizi.html" data-i18n="piede.servizi">Servizi</a><a href="privacy.html" data-i18n="piede.privacy">Privacy</a><a href="termini.html" data-i18n="piede.termini">Termini</a></div></footer>
+<script>
+(()=>{const a=document.getElementById('anello');let lx=-100,ly=-100;
+ const sopra=()=>{const el=document.elementFromPoint(lx,ly);a.classList.toggle('su',!!(el&&el.closest('a,button')))};
+ addEventListener('mousemove',e=>{lx=e.clientX;ly=e.clientY;a.style.transform=`translate(${lx}px,${ly}px) translate(-50%,-50%)`;sopra()});
+ addEventListener('scroll',sopra,{passive:true});})();
+</script>
+<script src="js/testi-servizi.js"></script>
+<script src="js/lingua.js"></script>
+</body>
+</html>

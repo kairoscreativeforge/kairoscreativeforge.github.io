@@ -11,7 +11,7 @@ window.TESTI = {
 <section class="blocco"><h2>Google Drive</h2><p>«Share with Drive» uses your Google account and is also subject to Google's terms. You can disconnect it whenever you want.</p></section>
 <section class="blocco"><h2>Changes</h2><p>These terms may change with new versions; the date at the top shows the last update.</p></section>
 <section class="blocco en"><h2>Note</h2><p>This is a translation for convenience. In case of differences, the Italian version prevails.</p></section>`,
-  'piede.home': 'Home', 'piede.privacy': 'Privacy', 'piede.termini': 'Terms'
+  'piede.home': 'Home', 'piede.privacy': 'Privacy', 'piede.termini': 'Terms', 'piede.requisiti': 'Requirements', 'piede.servizi': 'Services'
  },
  es: {
   __titolo: 'Términos · Kairos Creative Forge',
@@ -24,6 +24,6 @@ window.TESTI = {
 <section class="blocco"><h2>Google Drive</h2><p>«Compartir con Drive» usa tu cuenta de Google y está sujeto también a los términos de Google. Puedes desconectarlo cuando quieras.</p></section>
 <section class="blocco"><h2>Cambios</h2><p>Estos términos pueden cambiar con las nuevas versiones; la fecha de arriba indica la última actualización.</p></section>
 <section class="blocco en"><h2>Nota</h2><p>Esta es una traducción de cortesía. En caso de diferencias, prevalece la versión italiana.</p></section>`,
-  'piede.home': 'Inicio', 'piede.privacy': 'Privacidad', 'piede.termini': 'Términos'
+  'piede.home': 'Inicio', 'piede.privacy': 'Privacidad', 'piede.termini': 'Términos', 'piede.requisiti': 'Requisitos', 'piede.servizi': 'Servicios'
  }
 };

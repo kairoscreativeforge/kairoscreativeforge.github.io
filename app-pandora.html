@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pandora VideoEditor · Kairos Creative Forge</title>
+<meta name="description" content="Pandora VideoEditor: editor video per Mac con timeline manuale completa e montaggio automatico. Colore, effetti, testi, audio e sottotitoli, tutto sul tuo Mac.">
+<link rel="icon" href="img/icona-1024.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#0A0807;--testo:#F3EEE9;--tenue:rgba(243,238,233,.62);--linea:rgba(255,255,255,.1);--accento:#F4955F;--pandora:#EE8A3C;
+ --arcobaleno:linear-gradient(90deg,#E8808A,#E6964F,#EFD070,#8CE05A,#8FDCD2,#9FD0FF,#B698F2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--fondo);color:var(--testo);font:17px/1.65 "Inter Tight",-apple-system,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;left:50%;top:-320px;width:1000px;height:640px;margin-left:-500px;border-radius:50%;background:radial-gradient(closest-side,rgba(238,138,60,.2),transparent);z-index:-1;pointer-events:none}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tenue)}
+.anello{position:fixed;left:0;top:0;width:34px;height:34px;border:1.5px solid #fff;border-radius:50%;pointer-events:none;z-index:100;mix-blend-mode:difference;transition:width .3s,height .3s,background .3s}
+.anello.su{width:76px;height:76px;background:#fff}
+@media (hover:hover) and (pointer:fine){html,html *{cursor:none!important}}
+@media (hover:none){.anello{display:none}}
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 28px;background:linear-gradient(rgba(10,8,7,.92),rgba(10,8,7,0))}
+.marchio{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px;white-space:nowrap}
+.marchio img{width:32px}
+.marchio .cf{margin-left:-6px}
+@media (max-width:480px){.marchio{font-size:15px;gap:9px}.marchio img{width:28px}.marchio .cf{margin-left:-3px}}
+@media (max-width:340px){.marchio .cf{display:none}}
+.destra{display:flex;align-items:center}
+.voci{display:flex;gap:28px;font-size:14px;color:var(--tenue)}
+.voci a:hover{color:#fff}
+.largo{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* ---------- apertura ---------- */
+.apertura{text-align:center;padding:60px 0 40px}
+.indietro{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border:1px solid rgba(255,255,255,.32);border-radius:999px;background:rgba(255,255,255,.05);color:var(--testo);margin-bottom:34px;transition:background .2s,color .2s,border-color .2s}.indietro:hover{background:#fff;color:#0A0807;border-color:#fff}
+.apertura .icona{width:150px;filter:drop-shadow(0 30px 50px rgba(238,138,60,.35));margin-bottom:22px;animation:galleggia 6s ease-in-out infinite}
+@keyframes galleggia{50%{transform:translateY(-8px)}}
+h1{font-size:clamp(50px,8.4vw,118px);font-weight:800;letter-spacing:-.055em;line-height:.92;margin:14px 0 24px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#F6B46E,#EE8A3C,#E8808A);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.apertura p{font-size:20px;color:var(--tenue);max-width:680px;margin:0 auto 34px}
+.bottoni{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:16px;border:1px solid var(--linea);transition:transform .2s,background .2s}
+.btn.pieno{background:#fff;color:#0A0807;border-color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.btn:not(.pieno):hover{background:rgba(255,255,255,.06)}
+.btn svg{width:18px;height:18px}
+
+/* ---------- video in arrivo ---------- */
+.video{margin:40px auto 0;aspect-ratio:16/9;border-radius:28px;border:1px dashed rgba(255,255,255,.22);background:radial-gradient(60% 80% at 50% 0,rgba(238,138,60,.18),transparent 70%),#0F0B09;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}
+.video .play{width:92px;height:92px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);display:grid;place-items:center;margin:0 auto 18px;background:rgba(255,255,255,.04)}
+.video .play::after{content:"";border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:7px}
+.video b{display:block;font-size:20px;font-weight:600}
+
+/* ---------- blocchi ---------- */
+section.parte{padding:110px 0 0}
+.testa{max-width:760px;margin:0 auto 46px;text-align:center}
+h2{font-size:clamp(38px,5.4vw,72px);font-weight:800;letter-spacing:-.05em;line-height:.98;margin:14px 0 18px}
+h2 em{font-style:normal;color:var(--pandora)}
+.testa p{color:var(--tenue);font-size:18px}
+.modi{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.modo{border:1px solid var(--linea);border-radius:24px;padding:30px;background:linear-gradient(180deg,#16110D,#0F0B09)}
+.modo .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(238,138,60,.14);border:1px solid rgba(238,138,60,.4);color:var(--pandora);font-size:20px;margin-bottom:18px}
+.modo h3{font-size:24px;letter-spacing:-.03em;margin-bottom:8px}
+.modo p{color:var(--tenue);font-size:15.5px}
+.punti{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+.punti span{padding:7px 14px;border-radius:999px;font-size:14px;background:rgba(255,255,255,.06);border:1px solid var(--linea)}
+
+/* contenitore della schermata: la finestra è disegnata a 1280×800 e scalata */
+.schermo{position:relative;width:100%;aspect-ratio:16/10;border-radius:18px;overflow:hidden;box-shadow:0 60px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
+.schermo>.app{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0}
+.didascalia{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.didascalia span{font-size:14px;color:var(--tenue)}
+.didascalia span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--pandora);margin-right:8px;vertical-align:middle}
+
+/* ---------- generi ---------- */
+.generi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.genere{border:1px solid var(--linea);border-radius:22px;overflow:hidden;background:#0F0B09}
+.genere .vista{aspect-ratio:4/3;position:relative}
+.genere div.t{padding:20px 22px 24px}
+.genere h3{font-size:20px;letter-spacing:-.02em;margin-bottom:6px}
+.genere p{color:var(--tenue);font-size:14.5px}
+.genere .tag{position:absolute;left:12px;top:12px;font:500 10px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;backdrop-filter:blur(6px)}
+
+/* ---------- telefono ---------- */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.duo .testo h2{text-align:left}
+.duo .testo p{color:var(--tenue);font-size:18px}
+.lista{list-style:none;display:grid;gap:12px;margin-top:24px}
+.lista li{padding-left:22px;position:relative;color:var(--tenue)}
+.lista li::before{content:"";position:absolute;left:0;top:.72em;width:9px;height:1.5px;background:var(--pandora)}
+.lista b{color:var(--testo);font-weight:600}
+.telefono-scena{display:flex;gap:30px;align-items:center;justify-content:center}
+.telefono{width:250px;aspect-ratio:9/19.5;border-radius:40px;padding:10px;background:#1b1714;box-shadow:0 0 0 2px #2c2622,0 50px 100px -30px rgba(0,0,0,.9)}
+.telefono .dentro{position:relative;width:100%;height:100%;border-radius:31px;overflow:hidden}
+.telefono .isola{position:absolute;top:9px;left:50%;width:76px;height:22px;margin-left:-38px;border-radius:20px;background:#000;z-index:3}
+.ig{position:absolute;inset:0;z-index:2;font:600 11px -apple-system,sans-serif;color:#fff}
+.ig .alto{position:absolute;top:42px;left:14px;font-size:16px;font-weight:700}
+.ig .lato{position:absolute;right:10px;bottom:80px;display:grid;gap:16px;text-align:center;font-size:10px}
+.ig .lato i{display:block;width:24px;height:24px;margin:0 auto 3px;border:2px solid #fff;border-radius:50%}
+.ig .basso{position:absolute;left:12px;right:56px;bottom:22px;font-weight:500;font-size:11px;line-height:1.4}
+.ig .basso b{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.ig .basso b::before{content:"";width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#F6B46E,#EE8A3C)}
+.qr{width:150px;padding:14px;border-radius:20px;background:#fff;color:#111;text-align:center;font:600 11px -apple-system,sans-serif}
+.qr .codice{aspect-ratio:1;margin-bottom:8px;background:
+ conic-gradient(from 90deg at 3px 3px,#0000 90deg,#111 0) 0 0/9px 9px}
+.qr .codice{position:relative;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 21' shape-rendering='crispEdges'%3E%3Cpath fill='%23111' d='M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z'/%3E%3Cpath fill='%23fff' d='M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z'/%3E%3Cpath fill='%23111' d='M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 0h1v2H9zM11 1h2v1h-2zM8 3h2v2H8zM11 4h1v3h-1zM9 7h3v1H9zM0 9h2v1H0zM3 8h2v2H3zM6 9h3v1H6zM10 9h2v2h-2zM13 8h2v1h-2zM16 9h3v1h-3zM19 8h2v3h-2zM1 11h3v1H1zM5 11h2v2H5zM8 12h2v1H8zM12 12h3v1h-3zM16 11h2v2h-2zM9 14h2v2H9zM12 14h1v3h-1zM14 15h3v1h-3zM18 14h3v1h-3zM8 17h3v1H8zM14 17h1v2h-1zM16 18h3v1h-3zM10 19h2v2h-2zM19 19h2v2h-2zM13 20h3v1h-3z'/%3E%3C/svg%3E");background-size:100% 100%}
+
+/* ---------- tutto il resto ---------- */
+.extra{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.extra div{border:1px solid var(--linea);border-radius:20px;padding:24px;background:rgba(255,255,255,.02)}
+.extra b{display:block;font-size:17px;margin-bottom:6px;letter-spacing:-.01em}
+.extra span{color:var(--tenue);font-size:15px}
+.fine{text-align:center;padding:130px 0 40px}
+.fine h2{font-size:clamp(44px,7vw,96px)}
+.altre{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:40px}
+.altre a{display:flex;align-items:center;gap:8px;border:1px solid var(--linea);border-radius:999px;padding:7px 16px 7px 8px;font-size:14px;font-weight:500;transition:background .2s}
+.altre a:hover{background:rgba(255,255,255,.06)}
+.altre img{width:26px}
+footer{max-width:1180px;margin:60px auto 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:30px 28px 50px;border-top:1px solid var(--linea)}
+footer div{display:flex;gap:22px}
+
+@media (max-width:900px){
+ .voci{display:none}.modi,.generi{grid-template-columns:1fr 1fr}.duo{grid-template-columns:1fr;gap:40px}.duo .testo h2{text-align:center}.duo .testo{text-align:center}.lista{text-align:left}
+ .extra{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){.modi,.generi,.extra{grid-template-columns:1fr}.apertura p{font-size:17px}.schermo{border-radius:10px}.telefono{width:200px}.qr{display:none}section.parte{padding-top:80px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* =====================================================================
+   FINESTRA DI PANDORA (ridisegnata, nomi inventati)
+   ===================================================================== */
+.app{font:500 12px/1.35 -apple-system,"SF Pro Text","Inter Tight",sans-serif;color:#EDE6DF;
+ background:radial-gradient(70% 60% at 0 0,rgba(238,138,60,.32),transparent 60%),radial-gradient(60% 60% at 100% 100%,rgba(238,138,60,.18),transparent 60%),#17110D;overflow:hidden;letter-spacing:0}
+.app *{box-sizing:border-box}
+.app .barra{height:36px;display:flex;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid rgba(255,255,255,.07)}
+.app .semafori{display:flex;gap:7px}.app .semafori i{width:11px;height:11px;border-radius:50%;background:#FF5F57}.app .semafori i:nth-child(2){background:#FEBC2E}.app .semafori i:nth-child(3){background:#28C840}
+.app .nome{font-weight:800;letter-spacing:.02em;font-size:12.5px}.app .nome span{color:var(--pandora);font-weight:600}
+.app .scheda{display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.07);font-weight:600;font-size:11.5px}
+.app .scheda i{width:7px;height:7px;border-radius:2px;background:var(--pandora)}
+.app .scheda.off{background:none;color:rgba(237,230,223,.5)}
+.app .pill{display:flex;padding:2px;border-radius:9px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+.app .pill span{padding:3px 10px;border-radius:7px;font-size:11px;font-weight:600;color:rgba(237,230,223,.55)}
+.app .pill span.on{background:rgba(255,255,255,.14);color:#fff}
+.app .spazio{flex:1}
+.app .salvato{font-size:10.5px;color:rgba(237,230,223,.5)}
+.app .bt{padding:5px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.12);font-weight:600;font-size:11px}
+.app .bt.or{background:var(--pandora);border-color:var(--pandora);color:#1a0f07}
+.app .pannello{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden;position:relative}
+.app .pannello::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 30%);pointer-events:none}
+.app .linguette{display:flex;gap:4px;padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.06);align-items:center}
+.app .linguette span{padding:3px 8px;border-radius:6px;font-weight:600;font-size:11px;color:rgba(237,230,223,.5)}
+.app .linguette span.on{background:rgba(255,255,255,.1);color:#fff}
+.app .linguette em{margin-left:auto;font-style:normal;font-size:10px;color:rgba(237,230,223,.45)}
+.app .tenue{color:rgba(237,230,223,.5)}
+.app .num{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:#9CC7FF}
+.app .tc{font-family:"JetBrains Mono",monospace;font-weight:500;color:var(--pandora);font-size:12px}
+
+/* ---------- editor come l'app vera ---------- */
+.app.ed{display:flex;flex-direction:column;--pandora:#EE8A3C;background:radial-gradient(60% 50% at 10% 0,rgba(238,138,60,.22),transparent 60%),radial-gradient(60% 60% at 100% 100%,rgba(238,138,60,.12),transparent 60%),#1A120D}
+.app.ed.blu{--pandora:#4E8CF0;background:radial-gradient(60% 50% at 10% 0,rgba(78,140,240,.2),transparent 60%),radial-gradient(60% 60% at 100% 100%,rgba(78,140,240,.12),transparent 60%),#111419}
+.app .foto:not(.sc){position:absolute;inset:0;background-size:cover;background-position:center}
+.app .sp{flex:1}.app .sp-v{flex:1}
+.app .ic{opacity:.85}
+.app .piccolo{font-size:10px;line-height:1.4}
+.app .tenue2{color:rgba(237,230,223,.5)}
+.ed-top{height:38px;flex:none;display:flex;align-items:center;gap:8px;padding:0 10px 0 70px;position:relative}
+.ed-top::before{content:"";position:absolute;left:14px;top:13px;width:11px;height:11px;border-radius:50%;background:#FF5F57;box-shadow:17px 0 #FEBC2E,34px 0 #28C840}
+.ed-logo{font-weight:900;font-size:12.5px;display:flex;gap:6px;align-items:center}.ed-logo b{color:var(--pandora);font-weight:900}
+.ed-tab{display:flex;align-items:center;gap:7px;margin-left:12px;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);font-weight:700;font-size:11.5px}
+.ed-tab i{width:7px;height:7px;border-radius:50%}.ed-tab .x{opacity:.5}.ed-piu{opacity:.6;font-size:15px}
+.ed-seg{display:inline-flex;padding:2px;border-radius:9px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.1);gap:2px}
+.ed-seg>span{padding:3px 10px;border-radius:7px;font-size:11px;font-weight:700;color:rgba(237,230,223,.55);white-space:nowrap}
+.ed-seg>span.on{background:rgba(255,255,255,.14);color:#fff}
+.ed-seg.sm>span{padding:3px 8px;font-size:10.5px}
+.ed-seg.larga{display:flex}.ed-seg.larga>span{flex:0 0 auto}
+.ed-ws{font-weight:600;font-size:11.5px;display:flex;gap:6px;align-items:center}
+.ed-salv{font-size:10.5px;color:rgba(237,230,223,.55);display:flex;align-items:center;gap:5px}.ed-salv i{width:6px;height:6px;border-radius:50%;background:#3FBF6A}
+.ed-gh{padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.14);font-weight:700;font-size:11px;display:flex;gap:5px;align-items:center}
+.ed-gh.or{background:var(--pandora);border-color:var(--pandora);color:#1b0f06}
+.ed-corpo{flex:1;display:grid;gap:7px;padding:0 7px 7px;min-height:0}
+.ed-corpo.vert{grid-template-columns:288px 1fr 400px;grid-template-rows:368px 1fr;grid-template-areas:"m c d" "m b b"}
+.ed-corpo.oriz{grid-template-rows:410px 1fr;grid-template-areas:"c m d" "b b b"}
+.ed-mon{grid-area:m}.ed-c{grid-area:c}.ed-d{grid-area:d}.ed-basso{grid-area:b;display:flex;gap:6px;min-height:0}
+.ed-pan{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:12px;overflow:hidden;position:relative;display:flex;flex-direction:column;min-height:0}
+.ed-ling{display:flex;gap:3px;padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.06);flex:none}
+.ed-ling span{padding:3px 8px;border-radius:6px;font-weight:600;font-size:11px;color:rgba(237,230,223,.55)}
+.ed-ling span.on{background:rgba(255,255,255,.1);color:#fff}.ed-ling .piu{color:var(--pandora)}
+.ed-pad{padding:9px 10px;display:flex;flex-direction:column;gap:7px;flex:1;min-height:0}
+.ed-pad p{margin:0}
+.ed-chip{padding:3px 8px;border-radius:7px;background:rgba(255,255,255,.08);font-weight:700;font-size:11px}
+.ed-mini{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:7px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);font-weight:600;font-size:10.5px;white-space:nowrap}
+.ed-mini.or{background:var(--pandora);border-color:var(--pandora);color:#1b0f06}
+.ed-mini.on2{border-color:rgba(238,138,60,.55);color:#F6B46E;background:rgba(238,138,60,.1)}
+.ed-mini.or2{border-color:var(--pandora);background:rgba(238,138,60,.2)}
+.ed-mini.forte{background:rgba(255,255,255,.12)}
+.ed-mini i{width:7px;height:7px;border-radius:50%}
+.ed-riga-bt{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ed-campo{padding:6px 9px;border-radius:7px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.08);font-size:11px}
+.ed-campo .sel{background:rgba(78,140,240,.5);padding:0 2px}
+.ed-brano{display:flex;align-items:center;gap:8px;padding:5px 7px;border-radius:8px;background:rgba(255,255,255,.04)}
+.ed-brano>div{flex:1;min-width:0}.ed-brano .pl{font-size:10px}
+.ed-vers{display:flex;flex-direction:column;gap:4px}
+.ed-vers div{display:flex;gap:8px;align-items:center;padding:5px 7px;border-radius:7px;background:rgba(255,255,255,.04)}.ed-vers b{flex:1}
+/* monitor */
+.ed-mon-testa{display:flex;justify-content:space-between;align-items:center;padding:7px 8px;font-size:10px}
+.ed-mon-area{flex:1;display:grid;place-items:center;min-height:0;background:rgba(0,0,0,.25)}
+.ed-quadro{position:relative;overflow:hidden;background:#000}
+.ed-quadro.v{height:100%;max-height:490px;aspect-ratio:9/16}
+.ed-quadro.o{width:94%;aspect-ratio:16/9}
+.ed-zona{position:absolute;left:7%;right:18%;top:14%;bottom:28%;border:1px dashed rgba(120,190,255,.8)}
+.ed-zona span{position:absolute;top:-13px;left:0;font-weight:700;font-size:7px;color:#8CC6FF;letter-spacing:.04em;white-space:nowrap}
+.ed-tcriga{text-align:center;padding:5px 0 0;font-size:10px}
+.ed-trasporto{display:flex;align-items:center;gap:7px;padding:6px 8px;font-size:11px;flex:none}
+.ed-trasporto .play{width:22px;height:22px;border-radius:50%;background:var(--pandora);color:#1b0f06;display:grid;place-items:center;font-size:9px}
+.ed-trasporto .on{color:var(--pandora)}
+.ed-split{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.6)}
+.ed-pd{position:absolute;top:6px;background:rgba(0,0,0,.75);color:#fff;font-weight:800;font-size:8px;padding:3px 6px;border-radius:3px;letter-spacing:.05em}
+/* colore */
+#s-colore .ed-corpo.vert{grid-template-rows:478px 1fr}
+.ed-corpo.oriz{grid-template-columns:310px 1fr 350px}
+.blu .ed-mini.on2{border-color:rgba(78,140,240,.6);color:#9CC0FF;background:rgba(78,140,240,.12)}
+.ed-sez{font-size:11px;margin-top:2px}.ed-sez.chiusa{color:rgba(237,230,223,.7)}
+.ed-cursori{display:grid;grid-template-columns:80px 1fr 36px 12px;gap:4px 10px;align-items:center;font-size:10.5px}
+.ed-cursori .num{text-align:right}
+.ed-ruote{display:flex;justify-content:space-around}
+.ed-ruota{position:relative;width:64px;height:64px;border-radius:50%;background:conic-gradient(from 90deg,#f44,#fc4,#4f4,#4ff,#44f,#f4f,#f44);box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
+.ed-ruota::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(40,30,25,.9),rgba(40,30,25,.35) 45%,transparent 72%)}
+.ed-ruota i{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;border:1.5px solid #fff;z-index:1}
+/* timeline */
+.ed-attr{width:36px;flex:none;align-items:center;gap:9px;padding:8px 0;font-size:12px}
+.ed-attr span{width:26px;height:22px;display:grid;place-items:center;border-radius:7px;color:rgba(237,230,223,.75)}
+.ed-attr span.on{background:var(--pandora);color:#1b0f06}
+.ed-db{width:34px;flex:none;align-items:center;padding:6px 0;font-size:8.5px;gap:4px}
+.ed-db-barre{flex:1;display:flex;gap:3px;align-items:flex-end}.ed-db-barre i{width:5px;border-radius:2px;background:linear-gradient(0deg,#3FBF6A 60%,#E8C341 82%,#E24C4C)}
+.ed-tl{flex:1}
+.ed-tl-testa{display:flex;align-items:center;gap:6px;padding:6px 8px;flex:none}
+.ed-tl-testa .tc{margin-right:4px}
+.ed-seqtab{white-space:nowrap;padding:3px 9px;border-radius:7px;font-weight:700;font-size:10.5px;color:rgba(237,230,223,.5)}
+.ed-seqtab.on{background:rgba(255,255,255,.1);color:#fff}
+.ed-lung{font-size:8.5px;font-weight:800;letter-spacing:.06em;color:rgba(237,230,223,.5)}
+.ed-zoom{width:90px;height:4px;border-radius:2px;background:linear-gradient(90deg,#5B8CF0 80%,rgba(255,255,255,.15) 80%);position:relative}
+.ed-zoom i{position:absolute;left:80%;top:50%;width:11px;height:11px;margin:-5.5px;border-radius:50%;background:#fff}
+.ed-tl-corpo{flex:1;display:flex;min-height:0;border-top:1px solid rgba(255,255,255,.06)}
+.ed-teste{width:74px;flex:none;padding-top:20px;border-right:1px solid rgba(255,255,255,.06)}
+.ed-tr{height:27px;display:flex;align-items:center;gap:3px;padding:0 5px;font-size:9px}
+.ed-tr .nome{font-weight:800;color:#9AA8FF;width:19px}.ed-tr.a .nome{color:#7FD1B6}
+.ed-tr b{width:15px;height:15px;border-radius:4px;border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;font-size:7.5px}
+.ed-sep{height:6px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:2px}
+.ed-piste{flex:1;position:relative}
+.ed-righello{height:20px;display:flex;justify-content:space-between;padding:0 4px;font:500 8.5px "JetBrains Mono",monospace;color:rgba(237,230,223,.5);align-items:center;border-bottom:1px solid rgba(255,255,255,.05)}
+.ed-riga{height:27px;position:relative}
+.ed-clip{position:absolute;top:3px;bottom:3px;border-radius:5px;padding:0 6px;font-size:9.5px;font-weight:700;color:#fff;overflow:hidden;white-space:nowrap;display:flex;align-items:center;border:1px solid rgba(255,255,255,.2)}
+.ed-clip.v{background:#6B6BF0;background-image:repeating-linear-gradient(90deg,transparent 0 9px,rgba(0,0,0,.12) 9px 10px)}
+.ed-clip.sel{box-shadow:0 0 0 2px var(--pandora)}
+.ed-clip.t{background:#D9558E}.ed-clip.r{background:#8F5BD9}
+.ed-clip.au,.ed-clip.mu,.ed-clip.fx{background:#2E9C7C;background-image:repeating-linear-gradient(90deg,transparent 0 2px,rgba(255,255,255,.3) 2px 3px);background-size:6px 45%;background-repeat:repeat-x;background-position:0 85%}
+.ed-clip.mu{background-color:#2A8C93}.ed-clip.fx{background-color:#C9A43A;color:#1b1407}
+.ed-testina{position:absolute;top:0;bottom:0;width:1.5px;background:var(--pandora);z-index:3}
+.ed-testina::before{content:"";position:absolute;top:0;left:-5px;border-left:5.5px solid transparent;border-right:5.5px solid transparent;border-top:8px solid var(--pandora)}
+.ed-scorc{display:flex;gap:12px;align-items:center;padding:6px 10px;font-size:9.5px;color:rgba(237,230,223,.6);border-top:1px solid rgba(255,255,255,.06);flex:none;white-space:nowrap}
+.ed-scorc .or{color:var(--pandora);font-weight:700}
+.ed-scorc b{display:inline-block;min-width:14px;padding:0 3px;margin-right:2px;border-radius:3px;border:1px solid rgba(255,255,255,.2);color:#fff;text-align:center;font-size:8.5px}
+/* keyframe a schermo intero */
+.kf{position:absolute;inset:0;display:flex;flex-direction:column;background:#17110D;font-size:11px}
+.kf-testa{height:44px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid rgba(255,255,255,.07);font-size:12.5px}
+.kf-testa .rombo{color:#EE8A3C;font-size:15px}
+.kf-corpo{flex:1;display:flex;min-height:0}
+.kf-sx{width:262px;flex:none;padding:8px;display:flex;flex-direction:column;gap:1px;border-right:1px solid rgba(255,255,255,.06)}
+.kf-prop{display:grid;grid-template-columns:14px 8px 1fr 54px 12px 12px;gap:6px;align-items:center;padding:4px 6px;border-radius:6px}
+.kf-prop.on{background:rgba(255,255,255,.07)}
+.kf-prop i{width:6px;height:6px;border-radius:50%}
+.kf-prop .num{text-align:right}
+.kf-sel{margin:10px 6px 4px;font-size:9px;font-weight:800;letter-spacing:.1em;color:rgba(237,230,223,.55)}
+.kf-curve{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;padding:0 4px 6px}
+.app .kf-mini.foto:not(.sc){position:relative;inset:auto;margin:auto auto 0;width:118px;aspect-ratio:9/16;border-radius:4px;overflow:hidden}
+.kf-dx{flex:1;position:relative;display:flex;flex-direction:column;min-width:0}
+.kf-chips{display:flex;gap:6px;align-items:center;padding:8px 12px}
+.kf-graf{position:relative;height:330px;margin-left:56px;margin-right:14px}
+.kf-graf svg{position:absolute;inset:18px 0 0 0;width:100%;height:calc(100% - 18px)}
+.kf-et{position:absolute;left:4px;top:0;color:#EE8A3C;font-size:10px}
+.kf-asse{position:absolute;left:-44px;top:14px;bottom:-4px;display:flex;flex-direction:column;justify-content:space-between;font:500 9px "JetBrains Mono",monospace;color:#EE8A3C;opacity:.8}
+.kf-tempi{position:relative;display:flex;justify-content:space-between;padding:6px 14px 6px 140px;border-top:1px solid rgba(255,255,255,.07);font:500 8.5px "JetBrains Mono",monospace;color:rgba(237,230,223,.5);margin-top:6px}
+.kf-tempi b{position:absolute;left:14px;font-weight:700;font-size:10.5px;font-family:inherit;color:rgba(237,230,223,.7)}
+.kf-tc{position:absolute;left:calc(140px + 24.5%);top:18px;transform:translateX(-50%);background:#EE8A3C;color:#1b0f06;font:700 9px "JetBrains Mono",monospace;padding:2px 6px;border-radius:5px;font-style:normal;z-index:2}
+.kf-riga{position:relative;height:21.5px;display:flex;align-items:center;padding-left:14px;font-size:10px;border-bottom:1px solid rgba(255,255,255,.03)}
+.kf-riga i{position:absolute;width:9px;height:9px;margin-left:-4.5px;transform:rotate(45deg);top:6px}
+.kf-linea{position:absolute;left:calc(56px + (100% - 70px) * .29);top:52px;bottom:0;width:1.5px;background:#EE8A3C}
+/* home */
+.hm{position:absolute;inset:0;display:grid;grid-template-columns:210px 1fr 260px;gap:8px;padding:30px 8px 8px;background:radial-gradient(60% 50% at 30% 0,rgba(238,138,60,.18),transparent 60%),#1A120D}
+.hm::before{content:"";position:absolute;left:14px;top:10px;width:11px;height:11px;border-radius:50%;background:#FF5F57;box-shadow:17px 0 #FEBC2E,34px 0 #28C840}
+.hm .ed-pan{padding:12px}
+.hm-logo{font-weight:900;font-size:13px;margin:2px 4px 12px}.hm-logo b{color:#EE8A3C;font-weight:900}
+.hm-voce{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:7px;color:rgba(237,230,223,.7);font-size:11.5px}
+.hm-voce.on{background:rgba(238,138,60,.16);color:#fff}
+.hm-voce em{margin-left:auto;font-style:normal;font-size:10px;opacity:.6}
+.hm-voce .pt{width:7px;height:7px;border-radius:50%}
+.hm-et{margin:14px 8px 6px;font-size:9px;font-weight:800;letter-spacing:.12em;color:rgba(237,230,223,.5)}
+.hm-c h3{margin:2px 0 14px;font:800 24px "Inter Tight",sans-serif}
+.hm-modi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hm-modi>div{position:relative;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);min-height:128px}
+.hm-modi>div.on{border-color:rgba(238,138,60,.6)}
+.hm-modi .ic{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.07);color:#EE8A3C}
+.hm-modi em{position:absolute;right:12px;top:12px;font-style:normal;font-size:9px;opacity:.5}
+.hm-modi b{display:block;margin:10px 0 4px;font-size:14px}.hm-modi p{margin:0;font-size:10.5px;color:rgba(237,230,223,.6)}
+.hm-drop{display:flex;align-items:center;gap:8px;margin-top:12px;padding:10px 12px;border-radius:12px;border:1px dashed rgba(238,138,60,.45);color:rgba(237,230,223,.6)}
+.hm-tit{display:block;margin:16px 0 8px;font-size:12px}
+.hm-rec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.hm-rec>div{border-radius:10px;overflow:hidden;background:rgba(255,255,255,.04);display:flex;flex-direction:column;font-size:10px}
+.app .hm-rec .foto:not(.sc){position:relative;inset:auto;height:120px}.hm-rec b{padding:7px 8px 1px;font-size:11px}.hm-rec .tenue{padding:0 8px 8px}
+.hm-az{display:flex;gap:8px;align-items:center;padding:8px 10px;margin-bottom:6px;border-radius:9px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);font-weight:600}
+.hm-num{display:flex;justify-content:space-between;padding:5px 4px;color:rgba(237,230,223,.65)}.hm-num b{color:#fff}
+.hm-pulisci{margin:6px 0;padding:8px;border-radius:9px;border:1px solid rgba(238,138,60,.5);color:#F6B46E;text-align:center;font-weight:700}
+.hm-velo{position:absolute;inset:0;background:rgba(10,6,4,.45)}
+.hm-modale{position:absolute;left:300px;right:300px;top:168px;bottom:80px;border-radius:18px;background:#2A211C;border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 80px rgba(0,0,0,.6);padding:12px 22px;display:flex;flex-direction:column;gap:10px}
+.hm-mtesta{display:flex;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.07);margin:0 -22px;padding:0 14px 10px}
+.hm-mtit{display:flex;justify-content:space-between;align-items:center}.hm-mtit h3{margin:0;font:800 24px "Inter Tight",sans-serif}
+.hm-mtit .ed-mini,.hm-mtesta .ed-mini{border-radius:999px;padding:5px 12px;font-size:11px}
+.hm-cli{display:flex;gap:10px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.05)}
+.hm-cli>div:first-child{flex:1}
+.hm-cn{display:flex;align-items:center;gap:7px;font-size:12.5px}.hm-cn span{font-size:10.5px;font-weight:700}.hm-cn i{width:9px;height:9px;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
+.hm-anteprima{font-size:21px;margin:3px 0 6px;color:#fff}
+.hm-font{display:flex;gap:6px;margin-bottom:5px}.hm-font span{display:flex;flex-direction:column;padding:4px 9px;border-radius:7px;background:rgba(255,255,255,.06)}
+.hm-font em{font-style:normal;font-size:7.5px;font-weight:800;letter-spacing:.08em;opacity:.55}.hm-font b{font-size:12px}
+.hm-cbt{display:flex;flex-direction:column;gap:6px;justify-content:center}.hm-cbt .ed-mini{border-radius:999px;padding:5px 14px;justify-content:center}
+
+/* scene finte al posto del girato */
+.sc{position:relative;overflow:hidden;background:#333}
+.sc-mare{background:radial-gradient(circle at 62% 44%,#FFE2A8 0 6%,rgba(255,200,120,.5) 8%,transparent 22%),linear-gradient(#F3B07A 0%,#E7825E 40%,#8B4B5E 52%,#24405E 53%,#132B45 100%)}
+.sc-cafe{background:radial-gradient(circle at 18% 30%,rgba(255,190,110,.75) 0 5%,transparent 6%),radial-gradient(circle at 78% 22%,rgba(255,170,90,.6) 0 7%,transparent 8%),radial-gradient(circle at 55% 12%,rgba(255,220,160,.5) 0 4%,transparent 5%),radial-gradient(circle at 88% 60%,rgba(255,150,80,.45) 0 6%,transparent 7%),linear-gradient(160deg,#5A3622,#2A1A12 60%,#1A110C)}
+.sc-notte{background:radial-gradient(circle at 20% 70%,rgba(255,120,200,.6) 0 3%,transparent 4%),radial-gradient(circle at 70% 64%,rgba(120,200,255,.7) 0 3%,transparent 4%),radial-gradient(circle at 45% 58%,rgba(255,220,120,.6) 0 2%,transparent 3%),linear-gradient(#141B3A,#2B2350 55%,#0D0F1F)}
+.sc-bosco{background:radial-gradient(ellipse at 50% 0,rgba(255,240,190,.55),transparent 55%),linear-gradient(#5F7F4A,#2F4A2C 55%,#16241A)}
+.sc-studio{background:radial-gradient(ellipse at 30% 20%,rgba(255,230,200,.35),transparent 60%),linear-gradient(135deg,#6B5A4C,#3A2F28)}
+.sc-cucina{background:radial-gradient(ellipse at 70% 10%,rgba(255,255,255,.35),transparent 50%),linear-gradient(#B9A38A,#7B6550 60%,#4A3B2E)}
+.sc.foto{background-size:cover;background-position:center}
+/* persona stilizzata (sagoma) */
+.sc.persona::after{content:"";position:absolute;left:50%;bottom:-6%;width:62%;height:46%;transform:translateX(-50%);border-radius:48% 48% 0 0;background:linear-gradient(#2A221D,#1B1512)}
+.sc.persona::before{content:"";position:absolute;left:50%;bottom:36%;width:28%;aspect-ratio:1/1.15;transform:translateX(-50%);border-radius:50%;background:linear-gradient(#3A2E27,#241C17);z-index:1}
+.cap{position:absolute;left:6%;right:6%;text-align:center;font:900 22px/1.05 "Inter Tight",sans-serif;text-transform:uppercase;letter-spacing:-.01em;color:#fff;text-shadow:0 3px 8px rgba(0,0,0,.6);z-index:2}
+.cap em{font-style:normal;color:#FFB35C}
+
+/* timeline */
+.tl{position:relative}
+.tl .riga{position:relative;height:34px;border-bottom:1px solid rgba(255,255,255,.05)}
+.tl .clip{position:absolute;top:4px;bottom:4px;border-radius:5px;padding:3px 6px;font-size:10px;font-weight:700;color:#fff;overflow:hidden;white-space:nowrap;border:1px solid rgba(255,255,255,.18)}
+.tl .v{background:#5B6FE0}.tl .t{background:#D9558E}.tl .r{background:#8F5BD9}.tl .a{background:#2E9C7C}.tl .m{background:#2A8C93}.tl .e{background:#C9A43A;color:#1b1407}
+.tl .a,.tl .m{background-image:repeating-linear-gradient(90deg,transparent 0 3px,rgba(255,255,255,.35) 3px 4px);background-size:7px 40%;background-repeat:repeat-x;background-position:0 70%}
+.tl .sel{box-shadow:0 0 0 2px #fff}
+.tl .testina{position:absolute;top:0;bottom:0;width:1.5px;background:var(--pandora);z-index:3}
+.tl .testina::before{content:"";position:absolute;top:0;left:-6px;border-left:6.5px solid transparent;border-right:6.5px solid transparent;border-top:9px solid var(--pandora)}
+.tl .kf{position:absolute;top:50%;width:7px;height:7px;margin:-3.5px;transform:rotate(45deg);background:#fff;z-index:2}
+.cursore{position:absolute;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:16px solid #fff;transform:rotate(-28deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.6));z-index:9}
+.slider{height:4px;border-radius:2px;background:rgba(255,255,255,.12);position:relative}
+.slider i{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.ruota{width:78px;height:78px;border-radius:50%;background:conic-gradient(red,#ff0,lime,cyan,blue,#f0f,red);position:relative}
+.ruota::after{content:"";position:absolute;inset:9px;border-radius:50%;background:radial-gradient(#2a221d,#14100d)}
+.ruota i{position:absolute;width:9px;height:9px;border-radius:50%;border:2px solid #fff;z-index:2}
+</style>
+</head>
+<body>
+<div class="anello" id="anello"></div>
+<nav>
+ <a class="marchio" href="index.html"><img src="img/icona-1024.png" alt="">Kairos<span class="cf">Creative Forge</span></a>
+ <div class="destra"><div class="voci"><a href="index.html#tutte" data-i18n="nav.app">Le app</a><a href="index.html#privacy" data-i18n="nav.privacy">Privacy</a><a href="index.html#scopri" data-i18n="nav.scarica">Scarica</a></div></div>
+</nav>
+
+<!-- ================= APERTURA ================= -->
+<header class="apertura largo">
+ <a class="mono indietro" href="index.html#tutte">← I nove</a><br>
+ <img class="icona" src="img/pandora-1024.png" alt="">
+ <div class="mono">Video · 01 / 09</div>
+ <h1>Pandora<br><em>VideoEditor.</em></h1>
+ <p>Un editor video completo per Mac. Monti a mano su una timeline professionale, oppure lasci che Pandora tagli, sottotitoli e metta la musica da solo. Poi rifinisci come vuoi.</p>
+ <div class="bottoni">
+  <a class="btn pieno" href="https://github.com/kairoscreativeforge/kairoscreativeforge.github.io/releases/latest/download/Kairos-Creative-Forge.dmg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1-2.8-4.1zM14 5.2c.7-.8 1.2-2 1-3.2-1 0-2.3.7-3 1.5-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.4z"/></svg>Scarica Kairos per Mac</a>
+  <a class="btn" href="#modi">Guarda come funziona ↓</a>
+ </div>
+ <div class="video">
+  <div><div class="play"></div><b>Video di presentazione</b><span class="mono">In arrivo</span></div>
+ </div>
+</header>
+
+<!-- ================= TRE MODI ================= -->
+<section class="parte largo" id="modi">
+ <div class="testa"><span class="mono">Tre modi di montare</span><h2>Automatico, manuale<br><em>o tutti e due.</em></h2>
+  <p>Scegli tu quanto lavoro fare. Puoi partire in automatico e passare alla timeline in qualsiasi momento.</p></div>
+ <div class="modi">
+  <div class="modo"><div class="ico">✦</div><h3>Automatico</h3><p>Trascini le clip e Pandora ascolta il parlato: taglia pause e prese sbagliate, mette i sottotitoli nel tuo stile, la musica sotto la voce e il volume giusto per i social.</p></div>
+  <div class="modo"><div class="ico">✎</div><h3>Manuale</h3><p>Una timeline professionale con tracce video e audio senza limiti, keyframe, colore, effetti, testi animati e maschere. Tutto a mano, come piace a te.</p></div>
+  <div class="modo"><div class="ico">⇄</div><h3>Ibrido</h3><p>Pandora fa il primo montaggio e lo mette sulla timeline a tracce separate. Tu sistemi solo quello che vuoi cambiare.</p></div>
+ </div>
+</section>
+
+<!-- ================= HOME ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">La Home</span><h2>Tutto il lavoro<br><em>a portata di clic.</em></h2>
+  <p>Clienti, progetti recenti e azioni rapide in una schermata. Ogni cliente ha i suoi font e i suoi colori, e l'app si colora con il suo marchio.</p></div>
+ <div class="schermo"><div class="app" style="display:flex;flex-direction:column">
+  <div class="barra"><div class="semafori"><i></i><i></i><i></i></div><div class="nome">PANDORA <span>Studio</span></div><div class="spazio"></div><span class="salvato">● Tutto salvato</span><span class="bt">⚙ Impostazioni</span></div>
+  <div style="flex:1;display:grid;grid-template-columns:200px 1fr 270px;gap:10px;padding:10px">
+   <div class="pannello" style="padding:10px;display:grid;align-content:start;gap:3px">
+    <div style="padding:7px 9px;border-radius:8px;background:rgba(238,138,60,.25);font-weight:700">⌂ Home</div>
+    <div style="padding:7px 9px;display:flex">▤ Progetti<span class="tenue" style="margin-left:auto">42</span></div>
+    <div style="padding:7px 9px;display:flex">◎ Clienti<span class="tenue" style="margin-left:auto">4</span></div>
+    <div style="padding:7px 9px">◫ Libreria media</div>
+    <div style="padding:7px 9px">T Testi e preset</div>
+    <div style="padding:7px 9px">↓ Siphon</div>
+    <div class="tenue" style="padding:14px 9px 4px;font-size:10px;letter-spacing:.08em;font-weight:700">CLIENTI</div>
+    <div style="padding:6px 9px;display:flex;align-items:center;gap:8px"><i style="width:8px;height:8px;border-radius:2px;background:#EE8A3C"></i>Nova Studio<span class="tenue" style="margin-left:auto">16</span></div>
+    <div style="padding:6px 9px;display:flex;align-items:center;gap:8px"><i style="width:8px;height:8px;border-radius:2px;background:#4E8CF0"></i>Casa Albera<span class="tenue" style="margin-left:auto">11</span></div>
+    <div style="padding:6px 9px;display:flex;align-items:center;gap:8px"><i style="width:8px;height:8px;border-radius:2px;background:#3FB27F"></i>Bistrò Sale<span class="tenue" style="margin-left:auto">9</span></div>
+    <div style="padding:6px 9px;display:flex;align-items:center;gap:8px"><i style="width:8px;height:8px;border-radius:2px;background:#E0558E"></i>Fit Lab<span class="tenue" style="margin-left:auto">6</span></div>
+    <div style="padding:6px 9px" class="tenue">+ Nuovo cliente</div>
+   </div>
+   <div class="pannello" style="padding:24px 26px">
+    <div class="tenue">Lunedì 22 dicembre</div>
+    <div style="font-size:24px;font-weight:800;letter-spacing:-.02em;margin:2px 0 18px">Cosa montiamo oggi?</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+     <div class="pannello" style="padding:16px;height:132px"><div style="width:30px;height:30px;border-radius:9px;background:rgba(238,138,60,.18);display:grid;place-items:center;color:#EE8A3C;margin-bottom:12px">✦</div><b style="font-size:14px">Automatico</b><div class="tenue" style="margin-top:4px">Trascini le clip: tagli, sottotitoli, musica. Poi ritocchi.</div></div>
+     <div class="pannello" style="padding:16px;height:132px;border-color:#EE8A3C;box-shadow:0 0 24px rgba(238,138,60,.25)"><div style="width:30px;height:30px;border-radius:9px;background:rgba(238,138,60,.18);display:grid;place-items:center;color:#EE8A3C;margin-bottom:12px">✎</div><b style="font-size:14px">Manuale</b><div class="tenue" style="margin-top:4px">Timeline completa: tracce, keyframe, colore, effetti.</div></div>
+     <div class="pannello" style="padding:16px;height:132px"><div style="width:30px;height:30px;border-radius:9px;background:rgba(238,138,60,.18);display:grid;place-items:center;color:#EE8A3C;margin-bottom:12px">⇄</div><b style="font-size:14px">Ibrido</b><div class="tenue" style="margin-top:4px">Il primo montaggio lo fa Pandora, il resto tu.</div></div>
+    </div>
+    <div style="margin:14px 0 18px;padding:13px 14px;border:1px dashed rgba(255,255,255,.18);border-radius:12px;display:flex;align-items:center;gap:10px"><span class="tenue">↓ Trascina qui le clip per cominciare, oppure</span><span class="bt" style="background:rgba(255,255,255,.08)">Scegli dal Mac</span><span class="spazio"></span><span class="pill"><span class="on">▯ 9:16</span><span>▭ 16:9</span></span><span class="bt">Cliente: Nova Studio ▾</span></div>
+    <div style="display:flex;align-items:center;margin-bottom:10px"><b style="font-size:13px">Recenti</b><span class="spazio"></span><span class="pill"><span class="on">Tutti</span><span>Nova</span><span>Albera</span><span>Sale</span></span></div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:9px" id="recenti"></div>
+   </div>
+   <div class="pannello" style="padding:12px;display:grid;align-content:start;gap:7px">
+    <div class="tenue" style="font-size:10px;letter-spacing:.08em;font-weight:700;padding:2px 4px">AZIONI RAPIDE</div>
+    <div class="pannello" style="padding:9px 11px;display:flex">⇣ Importa media<span class="tenue" style="margin-left:auto">⌘I</span></div>
+    <div class="pannello" style="padding:9px 11px;display:flex">↓ Scarica da link (Siphon)<span class="tenue" style="margin-left:auto">⌘L</span></div>
+    <div class="pannello" style="padding:9px 11px;display:flex">▤ Apri progetto<span class="tenue" style="margin-left:auto">⌘O</span></div>
+    <div class="tenue" style="font-size:10px;letter-spacing:.08em;font-weight:700;padding:12px 4px 2px">QUESTO MESE</div>
+    <div style="display:flex;padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.06)">Video esportati<b style="margin-left:auto">31</b></div>
+    <div style="display:flex;padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.06)">Ore di girato<b style="margin-left:auto">5 h 40 min</b></div>
+    <div style="display:flex;padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.06)">Prese sbagliate tolte<b style="margin-left:auto">402</b></div>
+    <div class="tenue" style="font-size:10px;letter-spacing:.08em;font-weight:700;padding:12px 4px 2px">SPAZIO</div>
+    <div style="display:flex;padding:6px 4px">Cache e anteprime<b style="margin-left:auto">2,1 GB</b></div>
+    <div style="padding:9px;border-radius:10px;border:1px solid rgba(238,138,60,.5);background:rgba(238,138,60,.12);text-align:center;color:#F6B46E;font-weight:700">Pulisci la cache</div>
+   </div>
+  </div>
+ </div></div>
+ <div class="didascalia"><span>Clienti con font e colori fissi</span><span>Progetti recenti con anteprima</span><span>Verticale 9:16 o orizzontale 16:9</span></div>
+</section>
+
+<!-- ================= MANUALE ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">Montaggio manuale</span><h2>Una timeline vera,<br><em>senza compromessi.</em></h2>
+  <p>Tracce video e audio quante ne vuoi, keyframe con curve, fusioni, ritaglio, motion blur, marker e strumenti da professionista. Il progetto si salva da solo e tiene le versioni precedenti. E nello stesso progetto lavori alla versione verticale e a quella orizzontale: passi dall'una all'altra con un clic su 9:16 o 16:9.</p></div>
+ <div class="schermo"><div class="app" style="display:flex;flex-direction:column">
+  <div class="barra"><div class="semafori"><i></i><i></i><i></i></div><div class="nome">PANDORA <span>Studio</span></div>
+   <span class="scheda"><i></i>Nova · Reel apertura</span><span class="scheda off"><i style="background:#4E8CF0"></i>Albera · Tour camere</span><span class="tenue">+</span>
+   <div class="spazio"></div><span class="pill"><span>✦ Automatico</span><span class="on">✎ Manuale</span></span><span class="pill"><span class="on">▯ 9:16</span><span>▭ 16:9</span></span><div class="spazio"></div>
+   <span class="salvato">● Salvato · adesso</span><span class="bt">⚡ Esportazione rapida</span><span class="bt or">Esporta ⌘M</span></div>
+  <div style="height:430px;display:grid;grid-template-columns:300px 1fr 330px;gap:8px;padding:8px 8px 0">
+   <div class="pannello">
+    <div class="linguette"><span class="on">Media</span><span>Effetti</span><span>Testi</span><span>Elementi</span><span>Siphon</span></div>
+    <div style="padding:8px;display:flex;gap:6px"><div style="flex:1;padding:5px 9px;border-radius:7px;background:rgba(255,255,255,.06)" class="tenue">⌕ Cerca nel progetto</div><span class="bt">⇣ Importa</span></div>
+    <div style="padding:0 8px;display:grid;gap:2px" id="media"></div>
+   </div>
+   <div class="pannello" style="display:flex;flex-direction:column">
+    <div class="linguette"><span class="on">Programma · Reel apertura</span><span>Sorgente</span><em>1080 × 1920 · 30 fps</em></div>
+    <div style="flex:1;display:grid;place-items:center;position:relative;background:rgba(0,0,0,.25)">
+     <div class="sc foto" style="width:186px;height:330px;border-radius:2px;background-image:url(img/pandora/porto.jpg);">
+      <div class="cap" style="top:16%;font-size:17px">Weekend<br><em>al porto</em></div>
+      <div style="position:absolute;inset:14px 12px;border:1px dashed rgba(255,255,255,.45);z-index:3"></div>
+      <div style="position:absolute;left:14px;top:2px;font:700 7px -apple-system;color:#fff;z-index:3;opacity:.8">ZONA SICURA INSTAGRAM</div>
+     </div>
+    </div>
+    <div style="height:40px;display:flex;align-items:center;gap:10px;padding:0 12px;border-top:1px solid rgba(255,255,255,.06)"><span class="tc">00:00:03:12</span><span class="tenue" style="font-family:JetBrains Mono,monospace;font-size:10.5px">/ 00:00:24:08</span><span class="spazio"></span><span>⇤</span><span>◀◀</span><span style="width:26px;height:26px;border-radius:7px;background:var(--pandora);display:grid;place-items:center;color:#1a0f07">▶</span><span>▶▶</span><span>⇥</span><span class="spazio"></span><span class="bt">📱 Telefono</span><span class="bt">½ ▾</span><span class="bt">Adatta ▾</span></div>
+   </div>
+   <div class="pannello">
+    <div class="linguette"><span class="on">Controlli</span><span>Colore</span><span>Audio</span><span>Sottotitoli</span><em>◆ Keyframe</em></div>
+    <div style="padding:10px 12px;display:flex;align-items:center;gap:7px;border-bottom:1px solid rgba(255,255,255,.06)"><i style="width:8px;height:8px;border-radius:2px;background:#5B6FE0"></i><b>nova_IMG_2041.mov</b><span class="tenue" style="margin-left:auto">V1</span></div>
+    <div style="padding:8px 12px;display:grid;grid-template-columns:1fr 92px 60px;row-gap:9px;align-items:center" id="controlli"></div>
+   </div>
+  </div>
+  <div style="flex:1;display:grid;grid-template-columns:40px 1fr 34px;gap:8px;padding:8px">
+   <div class="pannello" style="display:grid;align-content:start;justify-items:center;gap:13px;padding-top:10px;font-size:14px"><span style="color:#fff;background:rgba(238,138,60,.3);width:28px;height:28px;border-radius:7px;display:grid;place-items:center">➚</span><span>⇥</span><span>✂</span><span>⟷</span><span>✒</span><span>✋</span><span>⌕</span><span>T</span></div>
+   <div class="pannello" style="display:flex;flex-direction:column">
+    <div style="height:32px;display:flex;align-items:center;gap:10px;padding:0 10px;border-bottom:1px solid rgba(255,255,255,.06)"><span class="tc">00:00:03:12</span><span class="pill"><span class="on">Reel apertura</span><span>Versione corta</span></span><span class="tenue">⊓ Magnete · ◆ Keyframe · ⊕ Marker</span><span class="spazio"></span><span class="bt">+ Traccia video</span><span class="bt">+ Traccia audio</span></div>
+    <div style="flex:1;display:grid;grid-template-columns:110px 1fr">
+     <div style="border-right:1px solid rgba(255,255,255,.06);padding-top:20px">
+      <div class="tl"><div class="riga" style="display:flex;align-items:center;gap:6px;padding-left:8px"><b>V3</b><span class="tenue">👁 🔒 Testi</span></div><div class="riga" style="display:flex;align-items:center;gap:6px;padding-left:8px"><b>V2</b><span class="tenue">👁 🔒 Regolaz.</span></div><div class="riga" style="display:flex;align-items:center;gap:6px;padding-left:8px"><b>V1</b><span class="tenue">👁 🔒 Girato</span></div><div class="riga" style="display:flex;align-items:center;gap:6px;padding-left:8px"><b style="color:#5CD6A8">A1</b><span class="tenue">M S Voce</span></div><div class="riga" style="display:flex;align-items:center;gap:6px;padding-left:8px"><b style="color:#5CD6A8">A2</b><span class="tenue">M S Musica</span></div><div class="riga" style="display:flex;align-items:center;gap:6px;padding-left:8px"><b style="color:#5CD6A8">A3</b><span class="tenue">M S Effetti</span></div></div>
+     </div>
+     <div style="position:relative">
+      <div style="height:20px;display:flex;font:500 9px JetBrains Mono,monospace;color:rgba(237,230,223,.4);border-bottom:1px solid rgba(255,255,255,.06)"><span style="flex:1;padding-left:4px">00:00</span><span style="flex:1">00:05</span><span style="flex:1">00:10</span><span style="flex:1">00:15</span><span style="flex:1">00:20</span></div>
+      <div class="tl">
+       <div class="riga"><div class="clip t" style="left:1%;width:18%">T Weekend al porto ✦</div><div class="clip t" style="left:44%;width:15%">T Tappa n. 2</div><div class="clip t" style="left:74%;width:16%">T Segui per altri</div></div>
+       <div class="riga"><div class="clip r" style="left:20%;width:42%">◫ Livello di regolazione · Colore caldo</div></div>
+       <div class="riga"><div class="clip v sel" style="left:1%;width:21%">nova_IMG_2041<span class="kf" style="left:20%"></span><span class="kf" style="left:80%"></span></div><div class="clip v" style="left:22.3%;width:34%">nova_IMG_2043</div><div class="clip v" style="left:56.6%;width:26%">nova_IMG_2047</div></div>
+       <div class="riga"><div class="clip a" style="left:1%;width:81.6%">Voce · −14,1 dB</div></div>
+       <div class="riga"><div class="clip m" style="left:1%;width:92%">♫ estate_lounge.mp3 · −22 dB</div></div>
+       <div class="riga"><div class="clip e" style="left:21.6%;width:3%">✳</div><div class="clip e" style="left:56%;width:3%">✳</div></div>
+       <div class="testina" style="left:14%;top:-20px"></div>
+      </div>
+     </div>
+    </div>
+    <div style="height:24px;display:flex;align-items:center;gap:14px;padding:0 10px;border-top:1px solid rgba(255,255,255,.06);font-size:10px" class="tenue"><span><b style="color:#fff">V</b> Selezione</span><span><b style="color:#fff">C</b> Taglia</span><span><b style="color:#fff">B</b> Ripple</span><span><b style="color:#fff">I / O</b> Ingresso e uscita</span><span><b style="color:#fff">⌘K</b> Dividi</span><span style="margin-left:auto">? tutte le scorciatoie</span></div>
+   </div>
+   <div class="pannello" style="padding:20px 7px 8px;display:flex;gap:4px;justify-content:center"><div style="width:7px;border-radius:2px;background:linear-gradient(transparent 22%,#E24C4C 22% 28%,#E8C341 28% 38%,#3FBF6A 38%)"></div><div style="width:7px;border-radius:2px;background:linear-gradient(transparent 26%,#E8C341 26% 36%,#3FBF6A 36%)"></div></div>
+  </div>
+ </div></div>
+ <div class="didascalia"><span>Tracce illimitate</span><span>Keyframe con curve</span><span>27 metodi di fusione</span><span>Salvataggio continuo e versioni</span><span>Verticale e orizzontale nello stesso progetto</span><span>Pannelli da spostare come vuoi</span></div>
+</section>
+
+<!-- ================= AUTOMATICO ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">Montaggio automatico</span><h2>Parli tu,<br><em>monta lui.</em></h2>
+  <p>Pandora ascolta il parlato sul tuo Mac, senza mandarlo da nessuna parte. Toglie pause e prese sbagliate, mette i sottotitoli con la parola forte evidenziata, la musica che si abbassa quando parli e il volume giusto per Instagram e TikTok.</p></div>
+ <div class="schermo"><div class="app" style="display:flex;flex-direction:column">
+  <div class="barra"><div class="semafori"><i></i><i></i><i></i></div><div class="nome">PANDORA <span>Studio</span></div><span class="scheda"><i></i>Nova · Tre errori</span>
+   <div class="spazio"></div><span class="pill"><span class="on">✦ Automatico</span><span>✎ Manuale</span></span><span class="bt">⇄ Porta in timeline manuale</span><div class="spazio"></div><span class="salvato">● Salvato · adesso</span><span class="bt or">Esporta ⌘M</span></div>
+  <div style="flex:1;display:grid;grid-template-columns:400px 1fr 310px;gap:8px;padding:8px 8px 0">
+   <div style="display:grid;grid-template-rows:auto 1fr;gap:8px">
+    <div class="pannello"><div class="linguette"><span class="on">Stile del video</span><em>un clic: l'anteprima cambia subito</em></div>
+     <div style="padding:9px;display:grid;grid-template-columns:repeat(3,1fr);gap:7px" id="stili"></div></div>
+    <div class="pannello"><div class="linguette"><span class="on">Testo del video</span><em>clic = evidenzia · doppio clic = correggi</em></div>
+     <div style="padding:12px 14px;font-size:13.5px;line-height:2.05;word-spacing:3px">Oggi ti mostro <span style="background:rgba(238,138,60,.3);padding:2px 5px;border-radius:5px">tre</span> errori che fanno quasi tutti quando aprono un locale. <span style="text-decoration:line-through;opacity:.4">ehm</span> Il primo è <span style="text-decoration:underline wavy #E24C4C;text-underline-offset:4px">aspetare</span> troppo prima di <span style="background:#fff;color:#111;padding:2px 5px;border-radius:5px">chiedere</span> un parere ai clienti. Il secondo è copiare il menù di chi c'è già.</div>
+     <div style="margin:0 14px;display:flex;gap:8px;align-items:center"><span class="pannello" style="padding:6px 10px">aspettare</span><span style="width:26px;height:26px;border-radius:7px;background:var(--pandora);display:grid;place-items:center;color:#1a0f07">✓</span><span class="tenue">correzione: cambia solo il testo, non i tempi</span></div></div>
+   </div>
+   <div class="pannello" style="display:flex;flex-direction:column">
+    <div class="linguette"><span class="on">Anteprima · Cinema</span><em>dal vivo, senza esportare</em></div>
+    <div style="flex:1;display:grid;place-items:center;background:rgba(0,0,0,.25)">
+     <div class="sc foto" style="width:224px;height:398px;background-image:url(img/pandora/olive.jpg);"><div class="cap" style="bottom:20%;font-size:20px;text-transform:none;font-weight:800">un <em>parere</em> ai clienti</div></div>
+    </div>
+    <div style="height:42px;display:flex;align-items:center;gap:10px;padding:0 12px;border-top:1px solid rgba(255,255,255,.06)"><span class="tc">00:00:06:28</span><span class="spazio"></span><span>◀◀</span><span style="width:28px;height:28px;border-radius:7px;background:var(--pandora);display:grid;place-items:center;color:#1a0f07">▶</span><span>▶▶</span><span class="spazio"></span><span class="bt">▣ Zona sicura</span></div>
+   </div>
+   <div class="pannello">
+    <div class="linguette"><span class="on">Ritocco</span></div>
+    <div style="padding:6px 12px;display:grid;gap:13px">
+     <div style="display:flex;align-items:center">Gancio<span class="pannello" style="margin-left:auto;padding:4px 9px">Tre errori da evitare</span></div>
+     <div style="display:flex;align-items:center">Posizione sottotitoli<span class="tenue" style="margin-left:auto">▲ ▼ ↺</span></div>
+     <div style="display:flex;align-items:center">Evidenza<span class="pill" style="margin-left:auto"><span class="on">Colore</span><span>Fondo</span><span>Rimbalzo</span></span></div>
+     <div style="display:flex;align-items:center">Musica<span class="tenue" style="margin-left:auto">estate_lounge · −22 dB</span></div>
+     <div style="display:flex;align-items:center">Musica sotto la voce<span style="margin-left:auto;width:30px;height:17px;border-radius:9px;background:var(--pandora);position:relative"><i style="position:absolute;right:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff"></i></span></div>
+     <div style="display:flex;align-items:center">Effetti sonori sui tagli<span style="margin-left:auto;width:30px;height:17px;border-radius:9px;background:var(--pandora);position:relative"><i style="position:absolute;right:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff"></i></span></div>
+     <div style="display:flex;align-items:center">Volume finale<b style="margin-left:auto">−14 LUFS</b></div>
+     <div style="display:flex;align-items:center">Lingua del parlato<span class="tenue" style="margin-left:auto">Italiano ▾</span></div>
+     <div class="pannello" style="padding:10px;margin-top:4px"><b>Prese sbagliate tolte: 7</b><div class="tenue">Pause tolte: 23 · durata 41 s → 27 s</div></div>
+    </div>
+   </div>
+  </div>
+  <div class="pannello" style="margin:8px;height:118px">
+   <div class="linguette"><span class="on">Timeline</span><em>trascina per spostarli · clic su un blocco = vai lì</em></div>
+   <div style="padding:6px 10px;display:grid;grid-template-columns:70px 1fr;row-gap:6px;font-size:10.5px" class="tenue">
+    <span>Video</span><div style="display:flex;gap:3px"><i style="flex:2;height:15px;border-radius:4px;background:#5B6FE0"></i><i style="flex:5;height:15px;border-radius:4px;background:#5B6FE0"></i><i style="flex:3;height:15px;border-radius:4px;background:#5B6FE0"></i><i style="flex:3;height:15px;border-radius:4px;background:#5B6FE0"></i><i style="flex:2;height:15px;border-radius:4px;background:#5B6FE0"></i></div>
+    <span>Testi</span><div style="display:flex;gap:3px"><i style="flex:2;height:15px;border-radius:4px;background:#D9558E"></i><i style="flex:6"></i><i style="flex:2;height:15px;border-radius:4px;background:#D9558E"></i><i style="flex:5"></i></div>
+    <span>Sottotitoli</span><div style="height:15px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 44px,transparent 44px 48px);border-radius:3px"></div>
+    <span>Audio</span><div style="height:15px;background:repeating-linear-gradient(90deg,transparent 0 3px,#3FBF95 3px 4px);background-size:7px 60%;background-repeat:repeat-x;background-position:0 50%"></div>
+   </div>
+  </div>
+ </div></div>
+ <div class="didascalia"><span>Trascrizione sul Mac, in italiano, spagnolo e inglese</span><span>6 stili di sottotitoli</span><span>Correggi il testo con un doppio clic</span><span>Musica che si abbassa quando parli</span></div>
+</section>
+
+<!-- ================= COLORE ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">Colore</span><h2>Il colore giusto,<br><em>prima e dopo.</em></h2>
+  <p>Temperatura, esposizione, luci e ombre, bianchi e neri, ruote colore, curve e LUT. Con la correzione automatica parti già da un buon punto, e con la clip maestra la correzione ti segue in tutti i progetti.</p></div>
+ <div class="schermo"><div class="app ed blu" id="s-colore"></div></div>
+ <div class="didascalia"><span>Correzione automatica</span><span>LUT .cube</span><span>Curve</span><span>Il colore dell'app segue il cliente</span></div>
+</section>
+
+<!-- ================= EFFETTI, TESTI, MASCHERE ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">Effetti, testi e maschere</span><h2>Scontorni con un clic,<br><em>animi con due.</em></h2>
+  <p>74 effetti video con 10 transizioni, 47 animazioni di testo pronte, 24 effetti audio. Clicchi su una persona o su un oggetto e Pandora lo scontorna da solo, poi segue il movimento per tutta la clip.</p></div>
+ <div class="schermo"><div class="app" style="display:flex;flex-direction:column">
+  <div class="barra"><div class="semafori"><i></i><i></i><i></i></div><div class="nome">PANDORA <span>Studio</span></div><span class="scheda"><i style="background:#3FB27F"></i>Sale · Menù d'estate</span>
+   <div class="spazio"></div><span class="pill"><span>✦ Automatico</span><span class="on">✎ Manuale</span></span><div class="spazio"></div><span class="salvato">● Salvato · adesso</span><span class="bt or" style="background:#3FB27F;border-color:#3FB27F">Esporta ⌘M</span></div>
+  <div style="flex:1;display:grid;grid-template-columns:420px 1fr 330px;gap:8px;padding:8px">
+   <div class="pannello">
+    <div class="linguette"><span>Media</span><span class="on">Effetti</span><span>Testi</span><span>Elementi</span></div>
+    <div style="padding:8px;display:flex;gap:5px;flex-wrap:wrap"><span class="bt" style="background:rgba(255,255,255,.1)">Tutti</span><span class="bt">Colore</span><span class="bt">Sfocatura</span><span class="bt">Stile</span><span class="bt">Distorsione</span><span class="bt">Transizioni</span><span class="bt">Entrate</span></div>
+    <div style="padding:0 8px;display:grid;grid-template-columns:repeat(3,1fr);gap:7px" id="effetti"></div>
+   </div>
+   <div class="pannello" style="display:flex;flex-direction:column">
+    <div class="linguette"><span class="on">Programma · Menù d'estate</span><em>✒ Maschera · clic sul soggetto</em></div>
+    <div style="flex:1;display:grid;place-items:center;background:rgba(0,0,0,.25)">
+     <div class="sc foto" style="width:300px;height:533px;transform:scale(.92);background-image:url(img/pandora/salmone.jpg)">
+      <div style="position:absolute;left:36%;top:31.5%;width:42%;height:24%;border-radius:46% 54% 50% 50%;border:2px solid #B07BFF;background:rgba(176,123,255,.16);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 0 18px rgba(176,123,255,.6)"></div>
+      <div class="cursore" style="left:58%;top:44%"></div>
+      <div class="cap" style="top:12%;font-size:24px">Menù<br><em>d'estate</em></div>
+     </div>
+    </div>
+    <div style="height:40px;display:flex;align-items:center;gap:8px;padding:0 12px;border-top:1px solid rgba(255,255,255,.06)"><span class="bt" style="background:rgba(176,123,255,.25);border-color:#B07BFF">● Aggiungi</span><span class="bt">○ Togli</span><span class="bt">⌖ Segui il movimento</span><span class="spazio"></span><span class="bt">◧ Prima / dopo</span></div>
+   </div>
+   <div class="pannello">
+    <div class="linguette"><span class="on">Controlli</span><span>Colore</span><span>Audio</span></div>
+    <div style="padding:10px 12px;display:grid;gap:8px">
+     <b>Effetti sulla clip</b>
+     <div class="pannello" style="padding:9px 11px;display:flex">◐ Scontorno · Oggetto<span class="tenue" style="margin-left:auto">⌖ seguito</span></div>
+     <div class="pannello" style="padding:9px 11px;display:flex">✺ Bagliore<span class="tenue" style="margin-left:auto">30 %</span></div>
+     <div class="pannello" style="padding:9px 11px;display:flex">≋ Sfocatura sullo sfondo<span class="tenue" style="margin-left:auto">18 px</span></div>
+     <b style="margin-top:8px">Testo · preset</b>
+     <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px" id="preset"></div>
+     <div style="display:flex;align-items:center;margin-top:4px">Velocità animazione<div class="slider" style="width:110px;margin-left:auto"><i style="left:60%"></i></div></div>
+    </div>
+   </div>
+  </div>
+ </div></div>
+ <div class="didascalia"><span>Scontorno di persone e oggetti</span><span>Tracciamento del movimento</span><span>Anteprima animata di ogni effetto</span><span>Stabilizzazione</span></div>
+</section>
+
+<!-- ================= GENERI ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">Non solo parlato</span><h2>Ogni genere<br><em>ha il suo montaggio.</em></h2>
+  <p>Quando crei un video nuovo scegli il genere, e Pandora prepara un montaggio pensato per quel tipo di contenuto, già sulla timeline.</p></div>
+ <div class="generi">
+  <div class="genere"><div class="vista sc foto" style="background-image:url(img/pandora/salmone.jpg);"><span class="tag">Parlato</span><div class="cap" style="bottom:14%;font-size:18px">ecco il <em>segreto</em></div></div><div class="t"><h3>Parlato</h3><p>Per chi parla in camera: tagli, sottotitoli, gancio iniziale e musica sotto la voce.</p></div></div>
+  <div class="genere"><div class="vista sc foto" style="background-image:url(img/pandora/dj.jpg)"><span class="tag">Cinematic</span><div class="cap" style="bottom:42%;font-size:18px;letter-spacing:.3em;font-weight:600">ESTATE</div></div><div class="t"><h3>Cinematic</h3><p>Trova il ritmo della canzone e taglia sui battiti, scegliendo le inquadrature più nitide e luminose.</p></div></div>
+  <div class="genere"><div class="vista sc foto" style="background-image:url(img/pandora/gaming.jpg)"><span class="tag">Gaming</span></div><div class="t"><h3>Gaming</h3><p>Guarda la partita, trova i momenti migliori e li monta seguendo l'azione, con il cartello finale.</p></div></div>
+  <div class="genere"><div class="vista sc foto" style="background-image:url(img/pandora/motion.jpg)"><span class="tag">Motion graphic</span></div><div class="t"><h3>Motion graphic</h3><p>Grafiche animate, anche in 3D, disegnate con Claude sul tuo brief, con voce e musica generate sul Mac.</p></div></div>
+ </div>
+</section>
+
+<!-- ================= TELEFONO ================= -->
+<section class="parte largo">
+ <div class="duo">
+  <div class="testo"><span class="mono">Anteprima sul telefono</span><h2>Guardalo dove<br><em>lo guarderanno.</em></h2>
+   <p>Inquadri il codice e il video si apre sul tuo telefono, dentro una finta schermata di Instagram o TikTok. Vedi subito se i sottotitoli finiscono sotto i pulsanti.</p>
+   <ul class="lista"><li><b>Solo sulla tua rete:</b> il video passa dal Mac al telefono di casa tua, senza caricarlo online.</li><li><b>Si aggiorna da solo</b> due secondi dopo ogni modifica.</li><li><b>Zona sicura</b> di Instagram Reels sempre visibile nel monitor.</li></ul></div>
+  <div class="telefono-scena">
+   <div class="telefono"><div class="dentro sc foto" style="background-image:url(img/pandora/drink.jpg);"><div class="isola"></div><div class="cap" style="bottom:34%;font-size:19px">Tre <em>errori</em><br>da evitare</div>
+    <div class="ig"><div class="alto">Reels</div><div class="lato"><span><i></i>12,4K</span><span><i></i>318</span><span><i></i>Invia</span></div><div class="basso"><b>nova.studio</b>Tre errori che fanno tutti quando aprono un locale 👇</div></div></div></div>
+   <div class="qr"><div class="codice"></div>Inquadra con il telefono</div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= TUTTO IL RESTO ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">E poi</span><h2>Tutto il resto<br><em>che serve.</em></h2></div>
+ <div class="extra">
+  <div><b>Sottotitoli dalla voce</b><span>Su una traccia a parte, da dividere, unire e correggere come vuoi.</span></div>
+  <div><b>Audio da studio</b><span>Mixer, 24 effetti audio e volume finale a −14 LUFS, come chiedono i social.</span></div>
+  <div><b>Esporta in tanti formati</b><span>MP4, GIF, WebM e PNG, in verticale o in orizzontale.</span></div>
+  <div><b>Versioni automatiche</b><span>Salva di continuo e tiene una versione ogni 15 minuti: torni indietro quando vuoi.</span></div>
+  <div><b>Video dell'iPhone in HDR</b><span>Corregge da solo la patina bianca dei video HDR dell'iPhone.</span></div>
+  <div><b>Media in ordine</b><span>Video, musica, effetti sonori e grafiche finiscono da soli nelle loro cartelle.</span></div>
+  <div><b>Insieme a Siphon e Synapse</b><span>Scarichi da un link dentro Pandora e ricevi i file dalle altre app di Kairos.</span></div>
+  <div><b>Scorciatoie da tastiera</b><span>Quelle che conosci già, con l'elenco sempre a portata sotto la timeline.</span></div>
+  <div><b>In tre lingue</b><span>L'app parla italiano, spagnolo e inglese, e trascrive il parlato nelle stesse lingue.</span></div>
+ </div>
+</section>
+
+<section class="fine largo">
+ <span class="mono">Pandora è dentro Kairos</span>
+ <h2>Pronto a<br><em>montare?</em></h2>
+ <div class="bottoni" style="margin-top:30px"><a class="btn pieno" href="https://github.com/kairoscreativeforge/kairoscreativeforge.github.io/releases/latest/download/Kairos-Creative-Forge.dmg">Scarica Kairos per Mac</a><a class="btn" href="index.html#tutte">← Torna ai nove</a></div>
+ <div class="altre" id="altre"></div>
+</section>
+
+<footer><span class="mono">© 2026 LastKeyMedias · Kairos Creative Forge</span><div class="mono"><a href="index.html" data-i18n="piede.home">Home</a><a href="requisiti.html" data-i18n="piede.requisiti">Requisiti</a><a href="servizi.html" data-i18n="piede.servizi">Servizi</a><a href="privacy.html" data-i18n="piede.privacy">Privacy</a><a href="termini.html" data-i18n="piede.termini">Termini</a></div></footer>
+
+<script>
+// anello del cursore
+(()=>{const a=document.getElementById('anello');let lx=-100,ly=-100;
+ const sopra=()=>{const el=document.elementFromPoint(lx,ly);a.classList.toggle('su',!!(el&&el.closest('a,button')))};
+ addEventListener('mousemove',e=>{lx=e.clientX;ly=e.clientY;a.style.transform=`translate(${lx}px,${ly}px) translate(-50%,-50%)`;sopra()});
+ addEventListener('scroll',sopra,{passive:true});})();
+
+// le finestre sono disegnate a 1280×800: si scalano sulla larghezza del contenitore
+const scala=()=>document.querySelectorAll('.schermo').forEach(s=>{s.firstElementChild.style.transform=`scale(${s.clientWidth/1280})`});
+scala();addEventListener('resize',scala);
+
+const fotoSc=s=>s.startsWith('foto')?`background-image:url(img/pandora/${s.slice(5)}.jpg)`:'';
+const $=id=>document.getElementById(id);
+// progetti recenti (nomi inventati)
+[['foto drink','NOVA','#EE8A3C','Tre errori','Ibrido · 9:16 · 2 min fa','Tre <em>errori</em>'],
+ ['foto porto','ALBERA','#4E8CF0','Tour camere','Manuale · 16:9 · ieri',''],
+ ['foto hummus','SALE','#3FB27F','Ricetta veloce','Automatico · 9:16 · 3 gg','In <em>5 minuti</em>'],
+ ['foto dj','FIT LAB','#E0558E','Allenamento','Manuale · 9:16 · 5 gg','Zero <em>scuse</em>'],
+ ['foto olive','SALE','#3FB27F',"Menù d'estate",'Manuale · 9:16 · 1 sett','']
+].forEach(([s,c,col,n,d,cap])=>{$('recenti').insertAdjacentHTML('beforeend',`<div class="pannello"><div class="sc ${s}" style="height:118px;${s.startsWith('foto')?`background-image:url(img/pandora/${s.slice(5)}.jpg)`:''}">${cap?`<div class="cap" style="bottom:10%;font-size:11px">${cap}</div>`:''}<span style="position:absolute;left:6px;top:6px;z-index:3;background:rgba(0,0,0,.6);color:${col};font:800 8px -apple-system;padding:2px 5px;border-radius:3px">${c}</span></div><div style="padding:7px 8px"><b>${n}</b><div class="tenue" style="font-size:10px">${d}</div></div></div>`)});
+
+// pannello media
+[['▾ ▣','nova_reel_apertura',0,'#EE8A3C',1],['▾ ▣','girato',1,'#EE8A3C',0],['','nova_IMG_2041.mov',2,'#5B6FE0',0,1],['','nova_IMG_2043.mov',2,'#5B6FE0'],['','nova_IMG_2047.mov',2,'#5B6FE0'],['▾ ▣','audio',1,'#EE8A3C'],['♫','estate_lounge.mp3',2,'#2A8C93'],['✳','whoosh_corto.wav',2,'#C9A43A'],['◫','Livello di regolazione',1,'#8F5BD9'],['T','Titolo · preset Impatto',1,'#D9558E'],['▸ ▣','Siphon',1,'#8FDCD2']]
+.forEach(([i,n,l,c,b,sel])=>{$('media').insertAdjacentHTML('beforeend',`<div style="display:flex;align-items:center;gap:7px;padding:5px 6px 5px ${6+l*16}px;border-radius:6px;${sel?'background:rgba(91,111,224,.3)':''}"><i style="width:7px;height:7px;border-radius:2px;background:${c}"></i>${l==2&&i==''?'<span class="sc sc-cafe" style="width:22px;height:16px;border-radius:3px"></span>':`<span class="tenue">${i}</span>`}<span style="${b?'font-weight:800':''}">${n}</span></div>`)});
+
+// controlli con keyframe
+const sez=t=>`<b style="grid-column:1/-1;margin-top:4px">▾ ${t}</b>`;
+const riga=(n,v,k)=>`<span class="tenue">◷ <span style="color:#EDE6DF">${n}</span></span><span class="num">${v}</span><span style="text-align:right;color:#9CC7FF">${k?'◆ ◆':'↺'}</span>`;
+$('controlli').innerHTML=sez('Movimento')+riga('Posizione','540,0 812,4',1)+riga('Scala','112,0 %',1)+riga('Rotazione','0,0°')+riga('Punto di ancoraggio','540,0 960,0')+sez('Opacità e fusione')+riga('Opacità','100,0 %')+`<span class="tenue">Metodo di fusione</span><span class="pannello" style="grid-column:2/-1;padding:3px 8px">Normale ▾</span>`+sez('Ritaglio')+riga('Sinistra','3,0 %',1)+riga('Sfumatura bordo','0 px')+sez('Motion blur')+riga('Angolo otturatore','180°');
+
+// stili dei sottotitoli
+[['Classico','oggi ti mostro','',0],['Impatto','TRE','bg',0],['Parola singola','ERRORI','',0],['Pulito','oggi ti mostro','sm',0],['Cinema','un <em>parere</em>','',1],['Segui','tre errori che','bg2',0]]
+.forEach(([n,t,s,on])=>{$('stili').insertAdjacentHTML('beforeend',`<div class="sc foto" style="height:120px;background-image:url(img/pandora/olive.jpg);border-radius:9px;${on?'box-shadow:0 0 0 2px #EE8A3C':''}"><div class="cap" style="top:38%;font-size:${s=='sm'?9:12}px;${s=='bg'?'background:#EE8A3C;margin:0 18%;padding:2px 0':''}${s=='bg2'?'background:rgba(255,255,255,.9);color:#111;text-shadow:none;margin:0 10%;padding:2px 0;font-size:10px':''};${n=='Cinema'?'text-transform:none':''}">${t}</div><b style="position:absolute;left:7px;bottom:6px;z-index:3;color:#fff;text-shadow:0 1px 3px #000">${n}</b></div>`)});
+
+// libreria effetti con anteprima
+[['Bagliore','foto drink','filter:brightness(1.3) saturate(1.3)'],['Bianco e nero','foto dj','filter:grayscale(1)'],['Sfocatura','foto porto','filter:blur(2px)'],['Duotono','foto drink','filter:hue-rotate(60deg) saturate(1.4)'],['Grana pellicola','foto hummus','filter:contrast(1.2) sepia(.3)'],['Vignettatura','foto salmone','box-shadow:inset 0 0 30px 10px #000'],['Dissolvenza','foto olive','opacity:.55'],['Zoom a scatto','foto piatto','transform:scale(1.25)'],['Glitch RGB','foto dj','filter:hue-rotate(160deg) saturate(2)'],['Specchio','foto porto','transform:scaleX(-1)'],['Mosaico','foto hummus','filter:contrast(1.6) saturate(.6)'],['Luce calda','foto salmone','filter:sepia(.6) saturate(1.5)']]
+.forEach(([n,s,st])=>{$('effetti').insertAdjacentHTML('beforeend',`<div><div style="height:72px;border-radius:8px;overflow:hidden"><div class="sc ${s}" style="height:100%;${fotoSc(s)};${st}"></div></div><div style="font-size:10.5px;margin-top:4px">${n}</div></div>`)});
+
+// preset di testo
+[['Impatto','IMPATTO',''],['Scivola','scivola','font-style:italic'],['Rimbalzo','Rimbalzo',''],['Neon','NEON','color:#FF7BD5;text-shadow:0 0 8px #FF7BD5']]
+.forEach(([n,t,st],i)=>{$('preset').insertAdjacentHTML('beforeend',`<div class="pannello" style="height:56px;display:grid;place-items:center;${i==0?'border-color:#3FB27F':''}"><b style="font:900 15px Inter Tight;${st}">${t}</b></div>`)});
+
+// le altre app
+[['kroma','Kroma PhotoEditor'],['theia','Theia Storyboards'],['halo','Halo FileConverter'],['siphon','Siphon WebDownloader'],['argus','Argus ContentPlanner'],['talos','Talos VPN'],['pulse','Pulse AutoClicker'],['atlas','Atlas Dashboard']]
+.forEach(([f,n])=>{$('altre').insertAdjacentHTML('beforeend',`<a href="index.html#tutte"><img src="img/${f}-1024.png" alt="">${n}</a>`)});
+</script>
+<script src="js/pandora-schermate.js"></script>
+<script src="js/testi-app-pandora.js"></script>
+<script src="js/lingua.js"></script>
+</body>
+</html>
