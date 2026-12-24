@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Requisiti di sistema · Kairos Creative Forge</title>
+<script defer src="js/horus.js"></script>
 <link rel="icon" href="img/icona-1024.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -64,9 +65,9 @@ footer div{display:flex;flex-wrap:wrap;gap:10px 22px}
 <section class="blocco"><h2>Consigliati</h2><ul><li><b>macOS 26 Tahoe:</b> le app hanno l'interfaccia in vetro (Liquid Glass) e Kairos controlla gli aggiornamenti con due firme invece di una, compresa una firma post-quantistica.</li><li><b>16 GB di memoria</b> (stima) se monti video lunghi o in 4K con Pandora.</li><li><b>Almeno 20 GB liberi</b> sul disco (stima), per le app, i motori che scaricano al primo avvio e i progetti.</li></ul></section>
 <section class="blocco"><h2>App per app</h2><ul><li><b>Kroma, Talos e Cerberus</b> richiedono macOS 14 Sonoma o successivo.</li><li><b>Pandora</b> al primo avvio scarica il suo motore: Whisper per la trascrizione (il modello pesa circa 1,5 GB), la voce e la musica. Usa Homebrew per installare ffmpeg e Node.js. Il Motion graphic usa Claude Code con un tuo account Claude.</li><li><b>Siphon</b> installa da solo yt-dlp e ffmpeg con Homebrew.</li><li><b>Halo</b> per alcuni formati, come documenti e certi file RAW, usa strumenti open source che si installano con Homebrew.</li><li><b>Theia</b> usa Claude Code con un tuo account Claude per le funzioni di intelligenza artificiale. Il resto funziona senza.</li><li><b>Pulse</b> chiede il permesso di Accessibilità di macOS per muovere il mouse e cliccare al posto tuo.</li><li><b>Argus</b> si collega a Instagram tramite le API ufficiali di Meta: serve un account Instagram professionale.</li></ul></section>
 <section class="blocco"><h2>Mi serve Tahoe?</h2><p>No. Tutte le funzioni principali vanno da macOS 13 in poi, compresa la <b>trascrizione con Whisper</b> di Pandora, che funziona sul Mac con qualsiasi versione supportata. Con Tahoe cambiano l'aspetto in vetro delle finestre e il doppio controllo della firma degli aggiornamenti: sulle versioni precedenti Kairos verifica comunque ogni aggiornamento con la firma principale.</p></section>
-<div class="altre"><span class="mono">Vedi anche</span><a href="servizi.html">Servizi esterni usati dalle app →</a></div>
+<div class="altre"><span class="mono">Vedi anche</span><a href="servizi.html">Servizi esterni usati dalle app →</a><a href="segnala.html" data-horus="Segnala da Requisiti">Qualcosa non va? Segnala un problema →</a></div>
 </main>
-<footer><span class="mono">© 2026 LastKeyMedias · Kairos Creative Forge</span><div class="mono"><a href="index.html" data-i18n="piede.home">Home</a><a href="requisiti.html" data-i18n="piede.requisiti">Requisiti minimi</a><a href="servizi.html" data-i18n="piede.servizi">Servizi esterni</a><a href="privacy.html" data-i18n="piede.privacy">Privacy</a><a href="termini.html" data-i18n="piede.termini">Termini</a></div></footer>
+<footer><span class="mono">© 2026 LastKeyMedias · Kairos Creative Forge</span><div class="mono"><a href="index.html" data-i18n="piede.home">Home</a><a href="requisiti.html" data-i18n="piede.requisiti">Requisiti minimi</a><a href="servizi.html" data-i18n="piede.servizi">Servizi esterni</a><a href="segnala.html" data-i18n="piede.segnala" data-horus="Link Segnala">Segnala un problema</a><a href="privacy.html" data-i18n="piede.privacy" data-horus="Link Privacy">Privacy</a><a href="termini.html" data-i18n="piede.termini">Termini</a></div></footer>
 <script>
 (()=>{const a=document.getElementById('anello');let lx=-100,ly=-100;
  const sopra=()=>{const el=document.elementFromPoint(lx,ly);a.classList.toggle('su',!!(el&&el.closest('a,button')))};

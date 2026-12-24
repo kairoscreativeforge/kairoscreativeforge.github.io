@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Segnala un problema di Kairos Creative Forge o di una delle sue app: ti rispondiamo via email.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Segnala un problema · Kairos Creative Forge</title>
+<script defer src="js/horus.js"></script>
+<link rel="icon" href="img/icona-1024.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#0A0807;--testo:#F3EEE9;--tenue:rgba(243,238,233,.62);--linea:rgba(255,255,255,.1);--accento:#F4955F;
+ --arcobaleno:linear-gradient(90deg,#E8808A,#E6964F,#EFD070,#8CE05A,#8FDCD2,#9FD0FF,#B698F2)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--fondo);color:var(--testo);font:17px/1.7 "Inter Tight",-apple-system,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;left:50%;top:-320px;width:900px;height:600px;margin-left:-450px;border-radius:50%;background:radial-gradient(closest-side,rgba(244,149,95,.16),transparent);z-index:-1;pointer-events:none}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tenue)}
+.anello{position:fixed;left:0;top:0;width:34px;height:34px;margin:0;border:1.5px solid #fff;border-radius:50%;pointer-events:none;z-index:100;mix-blend-mode:difference;transition:width .3s,height .3s,margin .3s,background .3s}
+.anello.su{width:76px;height:76px;background:#fff}
+@media (hover:hover) and (pointer:fine){html,html *{cursor:none!important}}
+@media (hover:none){.anello{display:none}}
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 28px;background:linear-gradient(#0A0807 72%,rgba(10,8,7,0))}
+.marchio{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px}
+.marchio img{width:32px}
+.marchio .cf{margin-left:-6px}
+.marchio{white-space:nowrap}
+@media (max-width:480px){.marchio{font-size:15px;gap:9px}.marchio img{width:28px}.marchio .cf{margin-left:-3px}}
+@media (max-width:340px){.marchio .cf{display:none}}
+.voci{display:flex;gap:28px;font-size:14px;color:var(--tenue)}
+.voci a:hover,.voci a.qui{color:#fff}
+main{max-width:760px;margin:0 auto;padding:70px 28px 40px}
+h1{font-size:clamp(48px,8vw,92px);font-weight:800;letter-spacing:-.055em;line-height:.95;margin:16px 0 18px}
+h1 em{font-style:normal;background:var(--arcobaleno);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro{font-size:19px;color:var(--tenue);margin-bottom:46px}
+.blocco{border:1px solid var(--linea);border-radius:24px;padding:30px 32px;margin-bottom:16px;background:linear-gradient(180deg,#15100D,#0F0B09)}
+.blocco h2{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
+.blocco h2::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--arcobaleno);flex:none}
+.blocco p,.blocco li{color:var(--tenue)}
+.blocco ul{list-style:none;display:grid;gap:12px}
+.blocco li{padding-left:20px;position:relative}
+.blocco li::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:1.5px;background:var(--accento)}
+.blocco b{color:var(--testo);font-weight:600}
+.blocco a{color:var(--accento);text-decoration:underline;text-underline-offset:3px}
+.blocco.en{background:none;border-style:dashed}
+footer{max-width:760px;margin:40px auto 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:30px 28px 50px;border-top:1px solid var(--linea)}
+footer div{display:flex;flex-wrap:wrap;gap:10px 22px}
+@media (max-width:700px){.voci{display:none}.blocco{padding:24px 22px}main{padding-top:40px}}
+.indietro{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border:1px solid rgba(255,255,255,.32);border-radius:999px;background:rgba(255,255,255,.05);color:var(--testo);margin-bottom:24px;transition:background .2s,color .2s,border-color .2s}.indietro:hover{background:#fff;color:#0A0807;border-color:#fff}
+.altre{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:36px}.altre .mono{width:100%}
+.altre a{border:1px solid var(--linea);border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px;transition:background .2s}.altre a:hover{background:rgba(255,255,255,.06)}
+
+.modulo{border:1px solid var(--linea);border-radius:26px;padding:32px;background:linear-gradient(180deg,#15100D,#0F0B09);display:grid;gap:20px}
+.doppio{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.campo{display:grid;gap:8px;min-width:0}
+.campo label{font-size:14px;font-weight:600}
+.campo label small{font-weight:400;color:var(--tenue);margin-left:6px}
+.campo input,.campo select,.campo textarea{width:100%;font:16px/1.5 "Inter Tight",sans-serif;color:var(--testo);background:#0A0807;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 14px;outline:none;transition:border-color .2s}
+.campo select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--tenue) 50%),linear-gradient(135deg,var(--tenue) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+.campo textarea{min-height:150px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--accento)}
+.foto{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px;border:1px dashed rgba(255,255,255,.2);border-radius:14px}
+.foto input{display:none}
+.foto .scegli{padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);font-weight:600;font-size:14px;cursor:pointer}
+.foto .info{color:var(--tenue);font-size:14px;flex:1;min-width:160px}
+.foto img{max-height:70px;border-radius:8px;display:none}
+.foto .togli{display:none;background:none;border:0;color:var(--accento);font:600 14px "Inter Tight",sans-serif;cursor:pointer}
+.foto.piena img,.foto.piena .togli{display:block}
+.invia{justify-self:start;padding:15px 28px;border-radius:999px;border:0;background:#F3EEE9;color:#0A0807;font:600 16px "Inter Tight",sans-serif;cursor:pointer;transition:transform .2s,opacity .2s}
+.invia:hover{transform:translateY(-2px)}.invia:disabled{opacity:.45;transform:none;cursor:default}
+.stato{font-size:15px;border-radius:14px;padding:14px 16px;display:none}
+.stato.ok{display:block;background:rgba(140,224,90,.1);border:1px solid rgba(140,224,90,.4);color:#C7F3AA}
+.stato.errore{display:block;background:rgba(232,128,138,.1);border:1px solid rgba(232,128,138,.45);color:#F4B6BD}
+.stato.attesa{display:block;background:rgba(244,149,95,.08);border:1px solid rgba(244,149,95,.35);color:#F6C4A5}
+.stato button{margin-left:8px;background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer}
+.sotto{color:var(--tenue);font-size:14.5px;margin-top:18px}
+.sotto a{color:var(--accento);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:620px){.doppio{grid-template-columns:1fr}.modulo{padding:22px}}
+</style>
+</head>
+<body>
+<div class="anello" id="anello"></div>
+<nav>
+ <a class="marchio" href="index.html"><img src="img/icona-1024.png" alt="">Kairos<span class="cf">Creative Forge</span></a>
+ <div class="voci"><a href="requisiti.html" data-i18n="nav.requisiti">Requisiti minimi</a><a href="servizi.html" data-i18n="nav.esterni">Servizi esterni</a></div>
+</nav>
+<main>
+<a class="mono indietro" href="index.html">← Torna alla home</a>
+<h1>Segnala<br><em>un problema.</em></h1>
+<p class="intro">Qualcosa non funziona in Kairos o in una delle sue app? Raccontaci cosa succede: ti rispondiamo via email.</p>
+<form class="modulo" id="modulo" novalidate>
+ <div class="doppio">
+  <div class="campo"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email" maxlength="200"></div>
+  <div class="campo"><label for="nome">Nome<small>facoltativo</small></label><input id="nome" name="nome" type="text" autocomplete="name" maxlength="100"></div>
+ </div>
+ <div class="doppio">
+  <div class="campo"><label for="app">App</label><select id="app" name="app">
+   <option value="Kairos">Kairos</option><option value="Pandora">Pandora</option><option value="Kroma">Kroma</option><option value="Theia">Theia</option><option value="Halo">Halo</option>
+   <option value="Siphon">Siphon</option><option value="Argus">Argus</option><option value="Talos">Talos</option><option value="Pulse">Pulse</option><option value="Atlas">Atlas</option>
+   <option value="Synapse">Synapse</option><option value="Cerberus">Cerberus</option><option value="Sito">Il sito</option></select></div>
+  <div class="campo"><label for="oggetto">Oggetto</label><input id="oggetto" name="oggetto" type="text" required maxlength="140"></div>
+ </div>
+ <div class="campo"><label for="descrizione">Descrizione</label><textarea id="descrizione" name="descrizione" required maxlength="5000"></textarea></div>
+ <div class="campo"><label>Screenshot<small>facoltativo</small></label>
+  <div class="foto" id="foto"><label class="scegli" for="file">Scegli un'immagine</label><input id="file" type="file" accept="image/*"><img id="anteprima" alt=""><span class="info" id="fotoInfo">Al massimo 2 MB: la rimpiccioliamo noi prima di inviarla.</span><button type="button" class="togli" id="togli">Togli</button></div>
+ </div>
+ <div id="antispam"></div>
+ <div class="stato" id="stato" role="status" aria-live="polite"></div>
+ <button class="invia" id="invia" type="submit">Invia la segnalazione</button>
+</form>
+<p class="sotto">Usiamo la tua email solo per risponderti su questa segnalazione. <a href="privacy.html">Privacy</a></p>
+</main>
+<footer><span class="mono">© 2026 LastKeyMedias · Kairos Creative Forge</span><div class="mono"><a href="index.html" data-i18n="piede.home">Home</a><a href="requisiti.html" data-i18n="piede.requisiti">Requisiti minimi</a><a href="servizi.html" data-i18n="piede.servizi">Servizi esterni</a><a href="segnala.html" data-i18n="piede.segnala" data-horus="Link Segnala">Segnala un problema</a><a href="privacy.html" data-i18n="piede.privacy" data-horus="Link Privacy">Privacy</a><a href="termini.html" data-i18n="piede.termini">Termini</a></div></footer>
+
+
+<script src="js/testi-segnala.js"></script>
+<script src="js/segnala.js"></script>
+<script src="js/righe-pari.js"></script>
+<script src="js/lingua.js"></script>
+</body>
+</html>

@@ -3,11 +3,11 @@
 // si traduce pezzo per pezzo: ogni testo italiano ha la sua versione [inglese, spagnolo].
 window.TESTI = {
  en: {'nav.app': 'The apps', 'nav.privacy': 'Privacy', 'nav.scarica': 'Download',
-  'piede.home': 'Home', 'piede.privacy': 'Privacy', 'piede.termini': 'Terms', 'nav.requisiti': 'Minimum requirements', 'nav.esterni': 'External services', 'piede.requisiti': 'Minimum requirements', 'piede.servizi': 'External services',
+  'piede.home': 'Home', 'piede.segnala': 'Report a problem', 'piede.privacy': 'Privacy', 'piede.termini': 'Terms', 'nav.requisiti': 'Minimum requirements', 'nav.esterni': 'External services', 'piede.requisiti': 'Minimum requirements', 'piede.servizi': 'External services',
   __titolo: 'Pandora VideoEditor · Kairos Creative Forge',
   __descrizione: 'Pandora VideoEditor: a video editor for Mac with a full manual timeline and automatic editing. Colour, effects, text, audio and subtitles, all on your Mac.'},
  es: {'nav.app': 'Las apps', 'nav.privacy': 'Privacidad', 'nav.scarica': 'Descargar',
-  'piede.home': 'Inicio', 'piede.privacy': 'Privacidad', 'piede.termini': 'Términos', 'nav.requisiti': 'Requisitos mínimos', 'nav.esterni': 'Servicios externos', 'piede.requisiti': 'Requisitos mínimos', 'piede.servizi': 'Servicios externos',
+  'piede.home': 'Inicio', 'piede.segnala': 'Informar de un problema', 'piede.privacy': 'Privacidad', 'piede.termini': 'Términos', 'nav.requisiti': 'Requisitos mínimos', 'nav.esterni': 'Servicios externos', 'piede.requisiti': 'Requisitos mínimos', 'piede.servizi': 'Servicios externos',
   __titolo: 'Pandora VideoEditor · Kairos Creative Forge',
   __descrizione: 'Pandora VideoEditor: editor de vídeo para Mac con línea de tiempo manual completa y montaje automático. Color, efectos, textos, audio y subtítulos, todo en tu Mac.'}
 };

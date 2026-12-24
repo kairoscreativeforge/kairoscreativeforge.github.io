@@ -3,11 +3,11 @@
 // si traduce pezzo per pezzo: ogni testo italiano ha la sua versione [inglese, spagnolo].
 window.TESTI = {
  en: {'nav.app': 'The apps', 'nav.privacy': 'Privacy', 'nav.scarica': 'Download',
-  'piede.home': 'Home', 'piede.privacy': 'Privacy', 'piede.termini': 'Terms', 'nav.requisiti': 'Minimum requirements', 'nav.esterni': 'External services', 'piede.requisiti': 'Minimum requirements', 'piede.servizi': 'External services',
+  'piede.home': 'Home', 'piede.segnala': 'Report a problem', 'piede.privacy': 'Privacy', 'piede.termini': 'Terms', 'nav.requisiti': 'Minimum requirements', 'nav.esterni': 'External services', 'piede.requisiti': 'Minimum requirements', 'piede.servizi': 'External services',
   __titolo: 'Theia Storyboards · Kairos Creative Forge',
   __descrizione: 'Theia Storyboards: the infinite whiteboard for storyboards, moodboards and social calendars, with Claude turning your script into scenes. All on your Mac.'},
  es: {'nav.app': 'Las apps', 'nav.privacy': 'Privacidad', 'nav.scarica': 'Descargar',
-  'piede.home': 'Inicio', 'piede.privacy': 'Privacidad', 'piede.termini': 'Términos', 'nav.requisiti': 'Requisitos mínimos', 'nav.esterni': 'Servicios externos', 'piede.requisiti': 'Requisitos mínimos', 'piede.servizi': 'Servicios externos',
+  'piede.home': 'Inicio', 'piede.segnala': 'Informar de un problema', 'piede.privacy': 'Privacidad', 'piede.termini': 'Términos', 'nav.requisiti': 'Requisitos mínimos', 'nav.esterni': 'Servicios externos', 'piede.requisiti': 'Requisitos mínimos', 'piede.servizi': 'Servicios externos',
   __titolo: 'Theia Storyboards · Kairos Creative Forge',
   __descrizione: 'Theia Storyboards: la pizarra infinita para storyboards, moodboards y calendarios sociales, con Claude que convierte tu guion en escenas. Todo en tu Mac.'}
 };

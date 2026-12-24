@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Termini · Kairos Creative Forge</title>
+<script defer src="js/horus.js"></script>
 <link rel="icon" href="img/icona-1024.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -61,9 +62,8 @@ footer div{display:flex;flex-wrap:wrap;gap:10px 22px}
 <section class="blocco"><h2>I tuoi file</h2><p>I file che carichi e condividi restano tuoi. Sei responsabile di ciò che condividi e di avere il diritto di farlo (per esempio i contenuti scaricati con Siphon vanno usati solo se sono tuoi o se hai il permesso).</p></section>
 <section class="blocco"><h2>Google Drive</h2><p>«Condividi con Drive» usa il tuo account Google e rispetta anche i termini di Google. Puoi scollegarlo quando vuoi.</p></section>
 <section class="blocco"><h2>Modifiche</h2><p>Questi termini possono cambiare con le nuove versioni; la data in alto indica l'ultimo aggiornamento.</p></section>
-<section class="blocco en"><h2>English summary</h2><p>The apps are provided "as is" by LastKeyMedias. Your files remain yours and you are responsible for what you share. Google Drive features are also subject to Google's terms.</p></section>
 </main>
-<footer><span class="mono">© 2026 LastKeyMedias · Kairos Creative Forge</span><div class="mono"><a href="index.html" data-i18n="piede.home">Home</a><a href="requisiti.html" data-i18n="piede.requisiti">Requisiti minimi</a><a href="servizi.html" data-i18n="piede.servizi">Servizi esterni</a><a href="privacy.html" data-i18n="piede.privacy">Privacy</a><a href="termini.html" data-i18n="piede.termini">Termini</a></div></footer>
+<footer><span class="mono">© 2026 LastKeyMedias · Kairos Creative Forge</span><div class="mono"><a href="index.html" data-i18n="piede.home">Home</a><a href="requisiti.html" data-i18n="piede.requisiti">Requisiti minimi</a><a href="servizi.html" data-i18n="piede.servizi">Servizi esterni</a><a href="segnala.html" data-i18n="piede.segnala" data-horus="Link Segnala">Segnala un problema</a><a href="privacy.html" data-i18n="piede.privacy" data-horus="Link Privacy">Privacy</a><a href="termini.html" data-i18n="piede.termini">Termini</a></div></footer>
 <script>
 (()=>{const a=document.getElementById('anello');let lx=-100,ly=-100;
  const sopra=()=>{const el=document.elementFromPoint(lx,ly);a.classList.toggle('su',!!(el&&el.closest('a,button')))};

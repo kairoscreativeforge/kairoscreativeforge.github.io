@@ -2,7 +2,7 @@
 window.TESTI = {
  en: {
   'nav.home': 'Home', 'nav.privacy': 'Privacy', 'nav.termini': 'Terms',
-  'piede.home': 'Home', 'piede.privacy': 'Privacy', 'piede.termini': 'Terms', 'nav.requisiti': 'Minimum requirements', 'nav.esterni': 'External services', 'piede.requisiti': 'Minimum requirements', 'piede.servizi': 'External services',
+  'piede.home': 'Home', 'piede.segnala': 'Report a problem', 'piede.privacy': 'Privacy', 'piede.termini': 'Terms', 'nav.requisiti': 'Minimum requirements', 'nav.esterni': 'External services', 'piede.requisiti': 'Minimum requirements', 'piede.servizi': 'External services',
   __titolo: 'System requirements · Kairos Creative Forge',
   main: `<a class="mono indietro" href="index.html">← Back to home</a>
 <h1>System<br><em>requirements.</em></h1>
@@ -11,11 +11,11 @@ window.TESTI = {
 <section class="blocco"><h2>Recommended</h2><ul><li><b>macOS 26 Tahoe:</b> the apps get the glass interface (Liquid Glass) and Kairos checks updates with two signatures instead of one, including a post-quantum signature.</li><li><b>16 GB of memory</b> (estimate) if you edit long or 4K videos with Pandora.</li><li><b>At least 20 GB free</b> on your disk (estimate), for the apps, the engines they download on first launch and your projects.</li></ul></section>
 <section class="blocco"><h2>App by app</h2><ul><li><b>Kroma, Talos and Cerberus</b> require macOS 14 Sonoma or later.</li><li><b>Pandora</b> downloads its engine on first launch: Whisper for transcription (the model is about 1.5 GB), voice and music. It uses Homebrew to install ffmpeg and Node.js. Motion graphics use Claude Code with your own Claude account.</li><li><b>Siphon</b> installs yt-dlp and ffmpeg on its own with Homebrew.</li><li><b>Halo</b> uses open source tools installed with Homebrew for some formats, such as documents and certain RAW files.</li><li><b>Theia</b> uses Claude Code with your own Claude account for its AI features. Everything else works without it.</li><li><b>Pulse</b> asks for macOS Accessibility permission to move the mouse and click for you.</li><li><b>Argus</b> connects to Instagram through Meta's official APIs: you need a professional Instagram account.</li></ul></section>
 <section class="blocco"><h2>Do I need Tahoe?</h2><p>No. All the main features work from macOS 13 onwards, including Pandora's <b>Whisper transcription</b>, which runs on your Mac with any supported version. With Tahoe you get the glass look of the windows and the double signature check for updates: on earlier versions Kairos still verifies every update with the main signature.</p></section>
-<div class="altre"><span class="mono">See also</span><a href="servizi.html">External services used by the apps →</a></div>`
+<div class="altre"><span class="mono">See also</span><a href="servizi.html">External services used by the apps →</a><a href="segnala.html" data-horus="Segnala da Requisiti">Something wrong? Report a problem →</a></div>`
  },
  es: {
   'nav.home': 'Inicio', 'nav.privacy': 'Privacidad', 'nav.termini': 'Términos',
-  'piede.home': 'Inicio', 'piede.privacy': 'Privacidad', 'piede.termini': 'Términos', 'nav.requisiti': 'Requisitos mínimos', 'nav.esterni': 'Servicios externos', 'piede.requisiti': 'Requisitos mínimos', 'piede.servizi': 'Servicios externos',
+  'piede.home': 'Inicio', 'piede.segnala': 'Informar de un problema', 'piede.privacy': 'Privacidad', 'piede.termini': 'Términos', 'nav.requisiti': 'Requisitos mínimos', 'nav.esterni': 'Servicios externos', 'piede.requisiti': 'Requisitos mínimos', 'piede.servizi': 'Servicios externos',
   __titolo: 'Requisitos del sistema · Kairos Creative Forge',
   main: `<a class="mono indietro" href="index.html">← Volver al inicio</a>
 <h1>Requisitos<br><em>del sistema.</em></h1>
@@ -24,6 +24,6 @@ window.TESTI = {
 <section class="blocco"><h2>Recomendados</h2><ul><li><b>macOS 26 Tahoe:</b> las apps tienen la interfaz de cristal (Liquid Glass) y Kairos comprueba las actualizaciones con dos firmas en lugar de una, incluida una firma poscuántica.</li><li><b>16 GB de memoria</b> (estimación) si montas vídeos largos o en 4K con Pandora.</li><li><b>Al menos 20 GB libres</b> en el disco (estimación), para las apps, los motores que descargan en el primer inicio y tus proyectos.</li></ul></section>
 <section class="blocco"><h2>App por app</h2><ul><li><b>Kroma, Talos y Cerberus</b> requieren macOS 14 Sonoma o posterior.</li><li><b>Pandora</b> descarga su motor en el primer inicio: Whisper para la transcripción (el modelo pesa unos 1,5 GB), la voz y la música. Usa Homebrew para instalar ffmpeg y Node.js. El Motion graphic usa Claude Code con tu propia cuenta de Claude.</li><li><b>Siphon</b> instala por sí solo yt-dlp y ffmpeg con Homebrew.</li><li><b>Halo</b> usa herramientas de código abierto que se instalan con Homebrew para algunos formatos, como documentos y ciertos archivos RAW.</li><li><b>Theia</b> usa Claude Code con tu propia cuenta de Claude para las funciones de inteligencia artificial. Lo demás funciona sin ella.</li><li><b>Pulse</b> pide el permiso de Accesibilidad de macOS para mover el ratón y hacer clic por ti.</li><li><b>Argus</b> se conecta a Instagram mediante las API oficiales de Meta: necesitas una cuenta profesional de Instagram.</li></ul></section>
 <section class="blocco"><h2>¿Necesito Tahoe?</h2><p>No. Todas las funciones principales van desde macOS 13 en adelante, incluida la <b>transcripción con Whisper</b> de Pandora, que funciona en tu Mac con cualquier versión compatible. Con Tahoe cambian el aspecto de cristal de las ventanas y la doble comprobación de la firma de las actualizaciones: en las versiones anteriores Kairos verifica igualmente cada actualización con la firma principal.</p></section>
-<div class="altre"><span class="mono">Ver también</span><a href="servizi.html">Servicios externos que usan las apps →</a></div>`
+<div class="altre"><span class="mono">Ver también</span><a href="servizi.html">Servicios externos que usan las apps →</a><a href="segnala.html" data-horus="Segnala da Requisiti">¿Algo no va? Informa de un problema →</a></div>`
  }
 };
