@@ -1,9 +1,9 @@
 // Horus: conta le visite al sito in forma anonima. Niente cookie, niente localStorage, nessun identificativo.
 // Con «Do Not Track» o «Global Privacy Control» attivi non manda niente. Non rallenta mai la pagina né un clic.
 (() => {
- // ⇩ l'unico punto da riempire: indirizzo del Worker «horus» e chiave pubblica di Turnstile (da AGGIORNA-SITO.txt)
- const HORUS_URL = '';
- const TURNSTILE = '';
+ // ⇩ l'unico punto da riempire: indirizzo del Worker «horus» e chiave pubblica di Turnstile
+ const HORUS_URL = 'https://horus.justeaglesinc.workers.dev';
+ const TURNSTILE = '0x4AAAAAAG_soyrUkcOC_Q0G';
  window.HORUS = {url: HORUS_URL, turnstile: TURNSTILE};
 
  const n = navigator;
