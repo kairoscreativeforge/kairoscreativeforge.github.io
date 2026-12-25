@@ -94,3 +94,49 @@
   if ((!H.url || !H.turnstile) && $('stato').classList.contains('attesa')) stato('attesa', T.manca[L()]);
  });
 })();
+
+// Menu delle app con l'icona: il <select> nascosto tiene il valore che parte con la segnalazione.
+(() => {
+ const sel = document.getElementById('app'), box = document.getElementById('scelta'), btn = document.getElementById('sceltaBtn'), lista = document.getElementById('sceltaLista');
+ const mondo = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg>';
+ const icona = v => v === 'Sito' ? mondo : `<img src="img/mini/${v.toLowerCase()}.png" alt="">`;
+ let attiva = 0;
+ const opz = () => [...sel.options];
+ function disegna() {
+  const o = sel.options[sel.selectedIndex];
+  btn.innerHTML = icona(o.value) + '<span></span>'; btn.querySelector('span').textContent = o.textContent;
+  lista.innerHTML = '';
+  opz().forEach((x, i) => {
+   const li = document.createElement('li');
+   li.id = 'scelta-' + i; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', i === sel.selectedIndex);
+   li.innerHTML = icona(x.value) + '<span></span>'; li.querySelector('span').textContent = x.textContent;
+   li.addEventListener('mousemove', () => evidenzia(i));
+   li.addEventListener('click', () => scegli(i));
+   lista.appendChild(li);
+  });
+  evidenzia(attiva);
+ }
+ function evidenzia(i) {
+  attiva = Math.max(0, Math.min(sel.options.length - 1, i));
+  [...lista.children].forEach((li, k) => li.classList.toggle('attiva', k === attiva));
+  lista.setAttribute('aria-activedescendant', 'scelta-' + attiva);
+  const li = lista.children[attiva]; if (li && box.classList.contains('aperta')) li.scrollIntoView({block: 'nearest'});
+ }
+ function apri() { box.classList.add('aperta'); btn.setAttribute('aria-expanded', 'true'); evidenzia(sel.selectedIndex); lista.focus(); }
+ function chiudi(fuoco) { box.classList.remove('aperta'); btn.setAttribute('aria-expanded', 'false'); if (fuoco) btn.focus(); }
+ function scegli(i) { sel.selectedIndex = i; disegna(); chiudi(true); }
+ btn.addEventListener('click', () => box.classList.contains('aperta') ? chiudi(true) : apri());
+ btn.addEventListener('keydown', e => { if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) { e.preventDefault(); apri(); } });
+ lista.addEventListener('keydown', e => {
+  const k = e.key;
+  if (k === 'ArrowDown') evidenzia(attiva + 1); else if (k === 'ArrowUp') evidenzia(attiva - 1);
+  else if (k === 'Home') evidenzia(0); else if (k === 'End') evidenzia(sel.options.length - 1);
+  else if (k === 'Enter' || k === ' ') scegli(attiva);
+  else if (k === 'Escape' || k === 'Tab') { chiudi(k === 'Escape'); if (k === 'Tab') return; }
+  else return;
+  e.preventDefault();
+ });
+ document.addEventListener('click', e => { if (!box.contains(e.target)) chiudi(false); });
+ addEventListener('lingua', () => setTimeout(disegna, 0));
+ disegna();
+})();

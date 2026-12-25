@@ -15,6 +15,7 @@ window.TESTI = {
  ["← Torna alla home", "← Back to home", "← Volver al inicio"],
  ["Segnala", "Report", "Informa de"],
  ["un problema.", "a problem.", "un problema."],
+ ["Ti consigliamo vivamente di segnalare direttamente dall'app Kairos: lì il log si allega da solo e capiamo il problema molto più in fretta.", "We strongly recommend reporting directly from the Kairos app: the log is attached on its own there, so we understand the problem much faster.", "Te recomendamos mucho informar directamente desde la app Kairos: allí el registro se adjunta solo y entendemos el problema mucho más rápido."],
  ["Qualcosa non funziona in Kairos o in una delle sue app? Raccontaci cosa succede: ti rispondiamo via email.", "Something not working in Kairos or one of its apps? Tell us what happens: we reply by email.", "¿Algo no funciona en Kairos o en una de sus apps? Cuéntanos qué pasa: te respondemos por correo."],
  ["Email", "Email", "Correo"],
  ["Nome", "Name", "Nombre"],
