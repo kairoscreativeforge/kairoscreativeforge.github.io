@@ -114,6 +114,12 @@ footer div{display:flex;flex-wrap:wrap;gap:10px 22px}
 <footer><span class="mono">© 2026 LastKeyMedias · Kairos Creative Forge</span><div class="mono"><a href="index.html" data-i18n="piede.home">Home</a><a href="requisiti.html" data-i18n="piede.requisiti">Requisiti minimi</a><a href="servizi.html" data-i18n="piede.servizi">Servizi esterni</a><a href="segnala.html" data-i18n="piede.segnala" data-horus="Link Segnala">Segnala un problema</a><a href="privacy.html" data-i18n="piede.privacy" data-horus="Link Privacy">Privacy</a><a href="termini.html" data-i18n="piede.termini">Termini</a></div></footer>
 
 
+<script>
+(()=>{const a=document.getElementById('anello');let lx=-100,ly=-100;
+ const sopra=()=>{const el=document.elementFromPoint(lx,ly);a.classList.toggle('su',!!(el&&el.closest('a,button')))};
+ addEventListener('mousemove',e=>{lx=e.clientX;ly=e.clientY;a.style.transform=`translate(${lx}px,${ly}px) translate(-50%,-50%)`;if(!a.q){a.q=1;requestAnimationFrame(()=>{a.q=0;sopra()})}});
+ addEventListener('scroll',sopra,{passive:true});})();
+</script>
 <script src="js/testi-segnala.js"></script>
 <script src="js/segnala.js"></script>
 <script src="js/righe-pari.js"></script>
