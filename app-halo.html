@@ -279,8 +279,8 @@ footer>div{flex-basis:100%;justify-content:center}
  <div class="didascalia"><span>Un tocco di Shift, da solo</span><span>Uno o più file insieme</span><span>Anche dal menu in alto</span></div>
  <div class="modi quattro" style="margin-top:40px">
   <div class="modo"><h3>AirDrop</h3><p>Mandi i file a un iPhone o a un Mac qui vicino, senza aprire niente.</p></div>
-  <div class="modo"><h3>Float</h3><p>L'anteprima del file resta sopra tutte le finestre e la sposti dove vuoi.</p></div>
-  <div class="modo"><h3>Copy e Move</h3><p>Copy copia i file da incollare altrove, Move li sposta nella cartella che scegli.</p></div>
+  <div class="modo"><h3>Float</h3><p>L'anteprima del file resta sopra tutte le finestre, dove la metti tu.</p></div>
+  <div class="modo"><h3>Copy e Move</h3><p>Copy copia i file da incollare altrove, Move li sposta in una cartella.</p></div>
   <div class="modo"><h3>Copy Path</h3><p>Copia il percorso del file, pronto da incollare nel Terminale o in una mail.</p></div>
  </div>
 </section>
@@ -343,7 +343,7 @@ footer>div{flex-basis:100%;justify-content:center}
   <div><b>PDF e documenti</b><span>Un PDF diventa Word, Pages, PowerPoint, testo, Markdown, ePub, JPG o PNG.</span></div>
   <div><b>Cartelle e archivi</b><span>Una cartella diventa ZIP, TAR o GZIP. Un RAR si apre e diventa ZIP.</span></div>
   <div><b>Modelli grafici .mogrt</b><span>Ne tiri fuori l'anteprima video, la copertina e il progetto di After Effects con i suoi materiali.</span></div>
-  <div><b>Strumenti di conversione</b><span>FFmpeg, ImageMagick, LibreOffice e gli altri si installano una volta con Homebrew. Le immagini base vanno anche senza.</span></div>
+  <div><b>Strumenti di conversione</b><span>FFmpeg, LibreOffice e gli altri si installano con Homebrew. Le immagini base vanno anche senza.</span></div>
   <div><b>File in arrivo da Synapse</b><span>Un file mandato a Halo da un'altra app apre la finestra: scegli Converti o Comprimi.</span></div>
  </div>
 </section>
@@ -370,7 +370,7 @@ footer>div{flex-basis:100%;justify-content:center}
 const scala=()=>document.querySelectorAll('.schermo').forEach(s=>{s.firstElementChild.style.transform=`scale(${s.clientWidth/s.firstElementChild.offsetWidth})`});
 scala();addEventListener('resize',scala);
 // le altre app
-[['pandora','Pandora VideoEditor','app-pandora.html'],['kroma','Kroma PhotoEditor','app-kroma.html'],['theia','Theia Storyboards','app-theia.html'],['siphon','Siphon WebDownloader'],['argus','Argus ContentPlanner'],['talos','Talos VPN'],['pulse','Pulse AutoClicker'],['atlas','Atlas Dashboard']]
+[['pandora','Pandora VideoEditor','app-pandora.html'],['kroma','Kroma PhotoEditor','app-kroma.html'],['theia','Theia Storyboards','app-theia.html'],['siphon','Siphon WebDownloader','app-siphon.html'],['argus','Argus ContentPlanner'],['talos','Talos VPN'],['pulse','Pulse AutoClicker'],['atlas','Atlas Dashboard']]
 .forEach(([f,n,l])=>{document.getElementById('altre').insertAdjacentHTML('beforeend',`<a href="${l||'index.html#tutte'}"><img src="img/${f}-1024.png" alt="">${n}</a>`)});
 </script>
 <script src="js/testi-app-halo.js"></script>

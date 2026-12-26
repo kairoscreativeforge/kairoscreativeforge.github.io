@@ -287,8 +287,8 @@ footer>div{flex-basis:100%;justify-content:center}
  <div class="didascalia"><span>RAW CR3, ARW, NEF, RAF e DNG</span><span>Prima e dopo sulla stessa foto</span><span>Libreria per importazione o per data</span></div>
  <div class="modi quattro" style="margin-top:40px">
   <div class="modo"><h3>Luce</h3><p>Esposizione, contrasto, luci, ombre, bianchi, neri e curva.</p></div>
-  <div class="modo"><h3>Colore</h3><p>Bilanciamento del bianco con contagocce, vividezza, saturazione, miscelatore colore e color grading.</p></div>
-  <div class="modo"><h3>Effetti</h3><p>Texture, chiarezza, rimuovi foschia, vignettatura e grana.</p></div>
+  <div class="modo"><h3>Colore</h3><p>Bilanciamento del bianco, vividezza, saturazione, miscelatore e grading.</p></div>
+  <div class="modo"><h3>Effetti</h3><p>Texture, chiarezza, rimozione foschia, vignettatura e grana.</p></div>
   <div class="modo"><h3>Dettaglio</h3><p>Riduzione del rumore e nitidezza, per le foto scattate con poca luce.</p></div>
  </div>
 </section>
@@ -356,7 +356,7 @@ footer>div{flex-basis:100%;justify-content:center}
 const scala=()=>document.querySelectorAll('.schermo').forEach(s=>{s.firstElementChild.style.transform=`scale(${s.clientWidth/1280})`});
 scala();addEventListener('resize',scala);
 // le altre app
-[['pandora','Pandora VideoEditor','app-pandora.html'],['theia','Theia Storyboards','app-theia.html'],['halo','Halo FileConverter','app-halo.html'],['siphon','Siphon WebDownloader'],['argus','Argus ContentPlanner'],['talos','Talos VPN'],['pulse','Pulse AutoClicker'],['atlas','Atlas Dashboard']]
+[['pandora','Pandora VideoEditor','app-pandora.html'],['theia','Theia Storyboards','app-theia.html'],['halo','Halo FileConverter','app-halo.html'],['siphon','Siphon WebDownloader','app-siphon.html'],['argus','Argus ContentPlanner'],['talos','Talos VPN'],['pulse','Pulse AutoClicker'],['atlas','Atlas Dashboard']]
 .forEach(([f,n,l])=>{document.getElementById('altre').insertAdjacentHTML('beforeend',`<a href="${l||'index.html#tutte'}"><img src="img/${f}-1024.png" alt="">${n}</a>`)});
 </script>
 <script src="js/testi-app-kroma.js"></script>

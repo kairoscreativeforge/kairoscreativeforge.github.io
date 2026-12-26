@@ -390,8 +390,8 @@ footer>div{flex-basis:100%;justify-content:center}
   <p>Scegli tu quanto lavoro fare. Puoi partire in automatico e passare alla timeline in qualsiasi momento.</p></div>
  <div class="modi">
   <div class="modo"><div class="ico">✦</div><h3>Automatico</h3><p>Trascini le clip e Pandora ascolta il parlato: taglia pause e prese sbagliate, mette i sottotitoli nel tuo stile, la musica sotto la voce e il volume giusto per i social.</p></div>
-  <div class="modo"><div class="ico">✎</div><h3>Manuale</h3><p>Una timeline professionale con tracce video e audio senza limiti, keyframe, colore, effetti, testi animati e maschere. Tutto a mano, come piace a te.</p></div>
-  <div class="modo"><div class="ico">⇄</div><h3>Ibrido</h3><p>Pandora fa il primo montaggio e lo mette sulla timeline a tracce separate. Tu sistemi solo quello che vuoi cambiare.</p></div>
+  <div class="modo"><div class="ico">✎</div><h3>Manuale</h3><p>Una timeline professionale con tracce video e audio senza limiti, keyframe, colore, effetti, testi animati e maschere. Tutto a mano, proprio come piace a te.</p></div>
+  <div class="modo"><div class="ico">⇄</div><h3>Ibrido</h3><p>Pandora fa il primo montaggio e lo mette sulla timeline a tracce separate. Tu sistemi solo quello che vuoi cambiare, tagli, testi o musica: il resto è già pronto.</p></div>
  </div>
 </section>
 
@@ -611,8 +611,8 @@ footer>div{flex-basis:100%;justify-content:center}
  <div class="testa"><span class="mono">Non solo parlato</span><h2>Ogni genere<br><em>ha il suo montaggio.</em></h2>
   <p>Quando crei un video nuovo scegli il genere, e Pandora prepara un montaggio pensato per quel tipo di contenuto, già sulla timeline.</p></div>
  <div class="generi">
-  <div class="genere"><div class="vista sc foto" style="background-image:url(img/pandora/salmone.jpg);"><span class="tag">Parlato</span><div class="cap" style="bottom:14%;font-size:18px">ecco il <em>segreto</em></div></div><div class="t"><h3>Parlato</h3><p>Per chi parla in camera: tagli, sottotitoli, gancio iniziale e musica sotto la voce.</p></div></div>
-  <div class="genere"><div class="vista sc foto" style="background-image:url(img/pandora/dj.jpg)"><span class="tag">Cinematic</span><div class="cap" style="bottom:42%;font-size:18px;letter-spacing:.3em;font-weight:600">ESTATE</div></div><div class="t"><h3>Cinematic</h3><p>Trova il ritmo della canzone e taglia sui battiti, scegliendo le inquadrature più nitide e luminose.</p></div></div>
+  <div class="genere"><div class="vista sc foto" style="background-image:url(img/pandora/salmone.jpg);"><span class="tag">Parlato</span><div class="cap" style="bottom:14%;font-size:18px">ecco il <em>segreto</em></div></div><div class="t"><h3>Parlato</h3><p>Per chi parla in camera: taglia pause e prese sbagliate, mette sottotitoli, gancio iniziale e musica sotto la voce.</p></div></div>
+  <div class="genere"><div class="vista sc foto" style="background-image:url(img/pandora/dj.jpg)"><span class="tag">Cinematic</span><div class="cap" style="bottom:42%;font-size:18px;letter-spacing:.3em;font-weight:600">ESTATE</div></div><div class="t"><h3>Cinematic</h3><p>Trova il ritmo della canzone e taglia sui battiti, con le inquadrature più nitide e luminose.</p></div></div>
   <div class="genere"><div class="vista sc foto" style="background-image:url(img/pandora/gaming.jpg)"><span class="tag">Gaming</span></div><div class="t"><h3>Gaming</h3><p>Guarda la partita, trova i momenti migliori e li monta seguendo l'azione, con il cartello finale.</p></div></div>
   <div class="genere"><div class="vista sc foto" style="background-image:url(img/pandora/motion.jpg)"><span class="tag">Motion graphic</span></div><div class="t"><h3>Motion graphic</h3><p>Grafiche animate, anche in 3D, disegnate con Claude sul tuo brief, con voce e musica generate sul Mac.</p></div></div>
  </div>
@@ -638,7 +638,7 @@ footer>div{flex-basis:100%;justify-content:center}
  <div class="extra">
   <div><b>Sottotitoli dalla voce</b><span>Su una traccia a parte, da dividere, unire e correggere come vuoi.</span></div>
   <div><b>Audio da studio</b><span>Mixer, 24 effetti audio e volume finale a −14 LUFS, come chiedono i social.</span></div>
-  <div><b>Esporta in tanti formati</b><span>MP4, GIF, WebM e PNG, in verticale o in orizzontale.</span></div>
+  <div><b>Esporta in tanti formati</b><span>MP4, GIF, WebM e PNG, in verticale o in orizzontale, pronti per ogni social.</span></div>
   <div><b>Versioni automatiche</b><span>Salva di continuo e tiene una versione ogni 15 minuti: torni indietro quando vuoi.</span></div>
   <div><b>Video dell'iPhone in HDR</b><span>Corregge da solo la patina bianca dei video HDR dell'iPhone.</span></div>
   <div><b>Media in ordine</b><span>Video, musica, effetti sonori e grafiche finiscono da soli nelle loro cartelle.</span></div>
@@ -700,7 +700,7 @@ $('controlli').innerHTML=sez('Movimento')+riga('Posizione','540,0 812,4',1)+riga
 .forEach(([n,t,st],i)=>{$('preset').insertAdjacentHTML('beforeend',`<div class="pannello" style="height:56px;display:grid;place-items:center;${i==0?'border-color:#3FB27F':''}"><b style="font:900 15px Inter Tight;${st}">${t}</b></div>`)});
 
 // le altre app
-[['kroma','Kroma PhotoEditor','app-kroma.html'],['theia','Theia Storyboards','app-theia.html'],['halo','Halo FileConverter','app-halo.html'],['siphon','Siphon WebDownloader'],['argus','Argus ContentPlanner'],['talos','Talos VPN'],['pulse','Pulse AutoClicker'],['atlas','Atlas Dashboard']]
+[['kroma','Kroma PhotoEditor','app-kroma.html'],['theia','Theia Storyboards','app-theia.html'],['halo','Halo FileConverter','app-halo.html'],['siphon','Siphon WebDownloader','app-siphon.html'],['argus','Argus ContentPlanner'],['talos','Talos VPN'],['pulse','Pulse AutoClicker'],['atlas','Atlas Dashboard']]
 .forEach(([f,n,l])=>{$('altre').insertAdjacentHTML('beforeend',`<a href="${l||'index.html#tutte'}"><img src="img/${f}-1024.png" alt="">${n}</a>`)});
 </script>
 <script src="js/pandora-schermate.js"></script>

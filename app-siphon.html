@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Siphon WebDownloader · Kairos Creative Forge</title>
+<meta name="description" content="Siphon WebDownloader: copi un link da YouTube, Instagram, TikTok o Facebook e Siphon lo scarica da solo in MP4 o MP3, alla massima qualità, sul tuo Mac.">
+<script defer src="js/horus.js"></script>
+<link rel="icon" href="img/icona-1024.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#0A0807;--testo:#F3EEE9;--tenue:rgba(243,238,233,.62);--linea:rgba(255,255,255,.1);--accento:#F4955F;--kroma:#8FDCD2;
+ --arcobaleno:linear-gradient(90deg,#E8808A,#E6964F,#EFD070,#8CE05A,#8FDCD2,#9FD0FF,#B698F2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--fondo);color:var(--testo);font:17px/1.65 "Inter Tight",-apple-system,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;left:50%;top:-320px;width:1000px;height:640px;margin-left:-500px;border-radius:50%;background:radial-gradient(closest-side,rgba(143,220,210,.12),transparent);z-index:-1;pointer-events:none}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tenue)}
+.anello{position:fixed;left:0;top:0;width:34px;height:34px;border:1.5px solid #fff;border-radius:50%;pointer-events:none;z-index:100;mix-blend-mode:difference;transition:width .3s,height .3s,background .3s}
+.anello.su{width:76px;height:76px;background:#fff}
+@media (hover:hover) and (pointer:fine){html,html *{cursor:none!important}}
+@media (hover:none){.anello{display:none}}
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 28px;background:linear-gradient(#0A0807 72%,rgba(10,8,7,0))}
+.marchio{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px;white-space:nowrap}
+.marchio img{width:32px}
+.marchio .cf{margin-left:-6px}
+@media (max-width:480px){.marchio{font-size:15px;gap:9px}.marchio img{width:28px}.marchio .cf{margin-left:-3px}}
+@media (max-width:340px){.marchio .cf{display:none}}
+.destra{display:flex;align-items:center}
+.voci{display:flex;gap:28px;font-size:14px;color:var(--tenue)}
+.voci a:hover{color:#fff}
+.largo{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* ---------- apertura ---------- */
+.apertura{text-align:center;padding:60px 0 40px}
+.indietro{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border:1px solid rgba(255,255,255,.32);border-radius:999px;background:rgba(255,255,255,.05);color:var(--testo);margin-bottom:34px;transition:background .2s,color .2s,border-color .2s}.indietro:hover{background:#fff;color:#0A0807;border-color:#fff}
+.apertura .icona{width:150px;filter:drop-shadow(0 30px 50px rgba(143,220,210,.26));margin-bottom:22px;animation:galleggia 6s ease-in-out infinite}
+@keyframes galleggia{50%{transform:translateY(-8px)}}
+h1{font-size:clamp(50px,8.4vw,118px);font-weight:800;letter-spacing:-.055em;line-height:.92;margin:14px 0 24px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#E6FBF8,#8FDCD2,#4FB7AA);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.apertura p{font-size:20px;color:var(--tenue);max-width:680px;margin:0 auto 34px}
+.bottoni{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:16px;border:1px solid var(--linea);transition:transform .2s,background .2s}
+.btn.pieno{background:#fff;color:#0A0807;border-color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.btn:not(.pieno):hover{background:rgba(255,255,255,.06)}
+.btn svg{width:18px;height:18px}
+
+/* ---------- video in arrivo ---------- */
+.video{margin:40px auto 0;aspect-ratio:16/9;border-radius:28px;border:1px dashed rgba(255,255,255,.22);background:radial-gradient(60% 80% at 50% 0,rgba(143,220,210,.11),transparent 70%),#0D0D0F;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}
+.video .play{width:92px;height:92px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);display:grid;place-items:center;margin:0 auto 18px;background:rgba(255,255,255,.04)}
+.video .play::after{content:"";border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:7px}
+.video b{display:block;font-size:20px;font-weight:600}
+
+/* ---------- blocchi ---------- */
+section.parte{padding:110px 0 0}
+.testa{max-width:760px;margin:0 auto 46px;text-align:center}
+h2{font-size:clamp(38px,5.4vw,72px);font-weight:800;letter-spacing:-.05em;line-height:.98;margin:14px 0 18px}
+h2 em{font-style:normal;color:var(--kroma)}
+.testa p{color:var(--tenue);font-size:18px}
+.modi{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.modo{border:1px solid var(--linea);border-radius:24px;padding:30px;background:linear-gradient(180deg,#141416,#0D0D0F)}
+.modo .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(143,220,210,.1);border:1px solid rgba(143,220,210,.38);color:var(--kroma);font-size:20px;margin-bottom:18px}
+.modo h3{font-size:24px;letter-spacing:-.03em;margin-bottom:8px}
+.modo p{color:var(--tenue);font-size:15.5px}
+.punti{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+.punti span{padding:7px 14px;border-radius:999px;font-size:14px;background:rgba(255,255,255,.06);border:1px solid var(--linea)}
+
+/* contenitore della schermata: la finestra è disegnata a 1280×800 e scalata */
+.schermo{position:relative;width:100%;aspect-ratio:16/10;border-radius:18px;overflow:hidden;box-shadow:0 60px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
+.schermo>.app{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0}
+.didascalia{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.didascalia span{font-size:14px;color:var(--tenue)}
+.didascalia span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--kroma);margin-right:8px;vertical-align:middle}
+
+/* ---------- telefono ---------- */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.duo .testo h2{text-align:left}
+.duo .testo p{color:var(--tenue);font-size:18px}
+.lista{list-style:none;display:grid;gap:12px;margin-top:24px}
+.lista li{padding-left:22px;position:relative;color:var(--tenue)}
+.lista li::before{content:"";position:absolute;left:0;top:.72em;width:9px;height:1.5px;background:var(--kroma)}
+.lista b{color:var(--testo);font-weight:600}
+/* ---------- tutto il resto ---------- */
+.extra{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.extra div{border:1px solid var(--linea);border-radius:20px;padding:24px;background:rgba(255,255,255,.02)}
+.extra b{display:block;font-size:17px;margin-bottom:6px;letter-spacing:-.01em}
+.extra span{color:var(--tenue);font-size:15px}
+.fine{text-align:center;padding:130px 0 40px}
+.fine h2{font-size:clamp(30px,9.4vw,96px);white-space:nowrap}
+.altre{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:40px}
+.altre a{display:flex;align-items:center;gap:8px;border:1px solid var(--linea);border-radius:999px;padding:7px 16px 7px 8px;font-size:14px;font-weight:500;transition:background .2s}
+.altre a:hover{background:rgba(255,255,255,.06)}
+.altre img{width:26px}
+footer{max-width:1180px;margin:60px auto 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:30px 28px 50px;border-top:1px solid var(--linea)}
+footer div{display:flex;flex-wrap:wrap;gap:10px 22px}
+footer>span{flex-basis:100%;text-align:center}
+footer>div{flex-basis:100%;justify-content:center}
+
+@media (max-width:900px){
+ .voci{display:none}.modi,.generi{grid-template-columns:1fr 1fr}.duo{grid-template-columns:1fr;gap:40px}.duo .testo h2{text-align:center}.duo .testo{text-align:center}.lista{text-align:left}
+ .extra{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){.modi,.generi,.extra{grid-template-columns:1fr}.apertura p{font-size:17px}.schermo{border-radius:10px}.telefono{width:200px}.qr{display:none}section.parte{padding-top:80px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.modi.quattro{grid-template-columns:repeat(4,1fr)}
+.modi.quattro .modo{padding:26px 22px}.modi.quattro .modo p{font-size:15px}
+@media (max-width:900px){.modi.quattro{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.modi.quattro{grid-template-columns:1fr}}
+/* =====================================================================
+   SCHERMATE DI SIPHON (ridisegnate dalle schermate vere, video e titoli inventati)
+   ===================================================================== */
+.schermo.quadro{aspect-ratio:4/3}
+.schermo.quadro>.app{width:720px;height:540px}
+.app.si{font:500 13px/1.35 -apple-system,"SF Pro Text","Inter Tight",sans-serif;color:#E6FBF8;overflow:hidden;letter-spacing:0;
+ background:radial-gradient(70% 90% at 80% 0,#3FB8A8 0,#167269 30%,transparent 62%),radial-gradient(90% 80% at 0 100%,#1E8F83 0,#0C4A45 32%,transparent 66%),
+ conic-gradient(from 200deg at 55% 60%,#04201E,#0B3B37,#031816,#0A332F,#04201E)}
+.app.si *{box-sizing:border-box}
+.si-menu{position:absolute;left:0;right:0;top:0;height:28px;display:flex;align-items:center;gap:18px;padding:0 16px;font-size:13px;color:#fff;background:rgba(2,16,15,.5);backdrop-filter:blur(10px);z-index:30}
+.si-menu b{font-weight:700}
+.si-menu em{margin-left:auto;font-style:normal;display:flex;align-items:center;gap:14px}
+.si-mini{width:22px;height:18px;border-radius:5px;display:grid;place-items:center;font:700 9.5px -apple-system,sans-serif;font-style:normal;background:#0E2A28;color:#8FDCD2}
+.si-mini.ka{background:#2A1D16;color:#F4955F}
+/* finestra */
+.si-fin{position:absolute;left:28px;top:44px;right:28px;bottom:22px;border-radius:14px;overflow:hidden;display:flex;border:1px solid rgba(160,255,240,.16);box-shadow:0 40px 90px rgba(0,0,0,.55);
+ background:radial-gradient(60% 70% at 70% 0,rgba(15,89,88,.55),transparent 70%),linear-gradient(160deg,rgba(10,41,48,.96),rgba(7,20,25,.97))}
+.si-lato{width:292px;flex:none;border-right:1px solid rgba(160,255,240,.12);padding:14px 14px 12px;display:flex;flex-direction:column}
+.si-testa{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;margin-bottom:14px}
+.si-testa img{width:26px;height:26px}
+.si-link{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 10px;border-radius:12px;background:rgba(0,0,0,.28);border:1px solid rgba(160,255,240,.13);font-size:12.5px;white-space:nowrap}
+.si-link .url{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.si-link .vuoto{flex:1;color:rgba(230,251,248,.55)}
+.si-link u{text-decoration:none;padding:4px 9px;border-radius:8px;background:rgba(255,255,255,.08);font-weight:600;font-size:12px}
+.si-b{flex:none;display:inline-grid;place-items:center;height:15px;padding:0 4px;border-radius:4px;font:800 8.5px -apple-system,sans-serif;letter-spacing:.02em;color:#fff}
+.si-b.b-yt{background:#FF2B2B}.si-b.b-ig{background:linear-gradient(135deg,#FAA040,#D6249E,#295AEB)}.si-b.b-fb{background:#1778F2}.si-b.b-tt{background:#111;box-shadow:inset 0 0 0 1px #26F4EE}
+.si-prev{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px}
+.si-prev .img{position:relative;width:262px;height:148px;border-radius:9px;background:center/cover;overflow:hidden}
+.si-prev .img .acqua{position:absolute;left:0;right:0;bottom:0;background:rgba(143,220,210,.28);border-top:2px solid rgba(143,220,210,.8)}
+.si-prev .img .dur{position:absolute;right:6px;bottom:6px;padding:1px 5px;border-radius:4px;background:rgba(0,0,0,.65);font-size:10px;font-weight:600}
+.si-prev b{font-size:14px;line-height:1.25;padding:0 8px}
+.si-prev .st{font-size:12px;color:#8FDCD2;line-height:1.35}
+.si-seg{display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:11px;background:rgba(0,0,0,.27);border:1px solid rgba(160,255,240,.13);margin-bottom:9px}
+.si-seg span{display:flex;align-items:center;justify-content:center;gap:6px;padding:6px;border-radius:8px;font-weight:600;font-size:12.5px;color:rgba(230,251,248,.6)}
+.si-seg span.on{background:rgba(143,220,210,.08);border:1px solid rgba(143,220,210,.75);color:#E6FBF8}
+.si-chip{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-bottom:8px}
+.si-chip span{padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.07);font-weight:600;font-size:12px}
+.si-chip span.on{background:#8FDCD2;color:#06201E}
+.si-nota{font-size:10.5px;color:rgba(230,251,248,.62);text-align:center;line-height:1.35}
+.si-salva{text-align:center;font-size:11.5px;color:rgba(230,251,248,.62);margin:2px 0 9px}.si-salva b{color:#E6FBF8}
+.si-bot{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px;border-radius:999px;font-weight:700;font-size:13.5px;margin-bottom:8px}
+.si-bot.piano{background:rgba(143,220,210,.1);border:1px solid rgba(143,220,210,.5)}
+.si-bot.pieno{background:#8FDCD2;color:#06201E}
+.si-main{flex:1;min-width:0;padding:14px 18px;position:relative}
+.si-h{display:flex;align-items:baseline;gap:8px;margin:0 0 9px;font-size:15px;font-weight:700}
+.si-h span{font-size:12px;font-weight:500;color:rgba(230,251,248,.62)}
+.si-h em{margin-left:auto;font-style:normal;color:#8FDCD2;font-size:12.5px;font-weight:600}
+.si-lingua{position:absolute;right:14px;top:10px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);font-size:9.5px;font-weight:700}
+.si-coda{display:flex;gap:9px;margin-bottom:16px}
+.si-q{width:204px;flex:none;display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(160,255,240,.12);position:relative}
+.si-q.on{border-color:rgba(143,220,210,.8);background:rgba(143,220,210,.07)}
+.si-q .img{width:34px;height:52px;flex:none;border-radius:5px;background:center/cover}
+.si-q div{flex:1;min-width:0}
+.si-q b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;line-height:1.25;margin-bottom:2px}
+.si-q small{display:block;font-size:10px;color:rgba(230,251,248,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.si-q small.acc{color:#8FDCD2}
+.si-q .barra{height:3px;border-radius:2px;background:rgba(255,255,255,.12);margin-top:4px}.si-q .barra i{display:block;height:100%;border-radius:2px;background:#8FDCD2}
+.si-q .x{position:absolute;right:7px;top:6px;font-size:11px;color:rgba(230,251,248,.6)}
+.si-griglia{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px 9px}
+.si-griglia.due{grid-template-columns:repeat(2,minmax(0,1fr))}
+.si-f .img{position:relative;aspect-ratio:9/16;border-radius:7px;background:center/cover}
+.si-f .img .si-b{position:absolute;left:5px;top:5px}
+.si-f b{display:block;font-size:11px;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.si-f small{display:block;font-size:9.5px;color:rgba(230,251,248,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.si-f .az{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:5px}
+.si-f .az i{height:20px;border-radius:6px;border:1px solid rgba(160,255,240,.2);display:grid;place-items:center;color:rgba(230,251,248,.85)}
+.si-f .az i.su{background:rgba(143,220,210,.16);border-color:rgba(143,220,210,.7)}
+/* invia a */
+.si-invia{position:absolute;z-index:25;width:300px;padding:12px 10px;border-radius:14px;background:#17120F;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.si-invia small{display:block;font-size:10px;font-weight:700;letter-spacing:.2em;color:#A8988C;padding:0 6px}
+.si-invia small em{font-style:normal;letter-spacing:0;font-weight:600}
+.si-invia .nome{display:block;font-size:12.5px;font-weight:700;padding:2px 6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.si-app{display:flex;align-items:center;gap:10px;padding:6px;border-radius:9px}
+.si-app.su{background:rgba(255,255,255,.07)}
+.si-app img,.si-app i{width:30px;height:30px;border-radius:7px;flex:none}
+.si-app i{display:grid;place-items:center;background:#2A211C;color:#ED6B21;font-style:normal}
+.si-app b{display:block;font-size:13px}.si-app span{font-size:11px;color:#A8988C}
+.si-invia hr{border:0;border-top:1px solid rgba(255,255,255,.1);margin:5px 4px}
+/* finestra stretta */
+.si-zona{flex:1;margin:12px 0;border:1.5px dashed rgba(160,255,240,.25);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:16px}
+.si-zona b{font-size:14px}.si-zona span{font-size:11px;color:rgba(230,251,248,.62);line-height:1.4}
+/* scene del desktop: altre finestre accanto a Siphon (tutto inventato) */
+.de-win{position:absolute;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.13);box-shadow:0 34px 80px rgba(0,0,0,.55);background:#1D1D20;color:#EDEDF0}
+.de-luci{display:inline-flex;gap:7px;flex:none}.de-luci i{width:11px;height:11px;border-radius:50%;background:#FF5F57}.de-luci i:nth-child(2){background:#FEBC2E}.de-luci i:nth-child(3){background:#28C840}
+.de-tab{height:38px;display:flex;align-items:center;gap:14px;padding:0 14px;background:#2A2A2E;font-size:13px}
+.de-tab b{font-weight:600;color:#C9C9CE}
+.de-scheda{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:8px;background:#1D1D20;font-size:12px}.de-scheda em{font-style:normal;color:#8A8A90;margin-left:10px}
+.de-piu{color:#8A8A90}
+.de-ind{height:40px;display:flex;align-items:center;gap:14px;padding:0 14px;background:#1D1D20;border-bottom:1px solid rgba(255,255,255,.07);color:#9A9AA0;font-size:15px}
+.de-url{flex:1;padding:6px 12px;border-radius:8px;background:#2A2A2E;font-size:12.5px;color:#EDEDF0}
+.de-url.sel{box-shadow:0 0 0 2px #3B82F6;background:rgba(59,130,246,.18)}
+.de-copiato{position:absolute;left:250px;top:86px;z-index:3;display:flex;align-items:center;gap:6px;padding:6px 11px;border-radius:9px;background:#8FDCD2;color:#06201E;font-size:12px;font-weight:700;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.de-pagina{position:absolute;left:0;right:0;top:78px;bottom:0;background:#000;display:flex;justify-content:center;align-items:stretch;padding:18px 0}
+.de-reel{position:relative;width:300px;border-radius:10px;background:center/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;gap:4px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.de-reel b{font-size:22px;letter-spacing:-.02em}.de-reel span{font-size:12px;opacity:.85}
+.de-azioni{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;margin-left:16px;font-size:20px}
+.de-azioni small{font-size:10px;color:#C9C9CE;margin-bottom:12px}.de-azioni i{font-style:normal}
+.de-dock{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:20px;background:rgba(30,40,40,.55);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px)}
+.de-dock img{width:50px;height:50px;border-radius:12px}
+.de-dock hr{width:1px;height:44px;border:0;background:rgba(255,255,255,.2);margin:0 2px}
+.de-cestino{width:50px;height:50px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.12);color:#E6FBF8}
+.de-pila{display:grid;gap:8px}
+.de-note{background:#232017;color:#F2EEDF}
+.de-note .de-tab{background:#2E2A1F}
+.de-testo{padding:20px 22px;font-size:13.5px;line-height:1.5}
+.de-testo>b{display:block;font-size:19px;margin-bottom:10px}
+.de-testo p{margin:0 0 8px}
+.de-testo .tenue{color:#A9A38D;font-size:12.5px;margin-top:14px}
+.de-sel{background:rgba(250,204,21,.22);border-radius:6px;padding:8px 8px 2px;margin:10px 0}
+.de-sel p{display:flex;align-items:center;gap:8px;color:#9EC5FF;text-decoration:underline;font-size:12.5px;white-space:nowrap}
+.de-finder .de-corpo{display:flex;height:calc(100% - 38px)}
+.de-lato{width:132px;flex:none;padding:12px 8px;background:#26262A;display:flex;flex-direction:column;gap:2px;font-size:12.5px}
+.de-lato small{color:#8A8A90;font-size:11px;margin:0 6px 6px}
+.de-lato span{padding:5px 8px;border-radius:6px;color:#D4D4D8}.de-lato span.on{background:rgba(255,255,255,.1)}
+.de-file{flex:1;padding:10px;display:flex;flex-direction:column;gap:2px;font-size:12px;min-width:0}
+.de-file span{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.de-file span:nth-child(odd){background:rgba(255,255,255,.04)}
+.de-file i{width:18px;height:24px;flex:none;border-radius:3px;background:center/cover}
+</style>
+</head>
+<body>
+<div class="anello" id="anello"></div>
+<nav>
+ <a class="marchio" href="index.html"><img src="img/icona-1024.png" alt="">Kairos<span class="cf">Creative Forge</span></a>
+ <div class="destra"><div class="voci"><a href="segnala.html" data-i18n="nav.segnala" data-horus="Segnala in alto">Segnala un problema</a><a href="requisiti.html" data-i18n="nav.requisiti">Requisiti minimi</a><a href="servizi.html" data-i18n="nav.esterni">Servizi esterni</a></div></div>
+</nav>
+
+
+<!-- ================= APERTURA ================= -->
+<header class="apertura largo">
+ <a class="mono indietro" href="index.html#tutte">← I nove</a><br>
+ <img class="icona" src="img/siphon-1024.png" alt="">
+ <div class="mono">Download · 05 / 09</div>
+ <h1>Siphon<br><em>WebDownloader.</em></h1>
+ <p>Copi un link da YouTube, Instagram, TikTok o Facebook e Siphon lo scarica da solo, in MP4 o MP3, alla massima qualità. Se quel file ce l'hai già, te lo dice prima di farti un doppione.</p>
+ <div class="bottoni">
+  <a data-horus="Scarica da Siphon in alto" class="btn pieno" href="https://github.com/kairoscreativeforge/kairoscreativeforge.github.io/releases/latest/download/Kairos-Creative-Forge.dmg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1-2.8-4.1zM14 5.2c.7-.8 1.2-2 1-3.2-1 0-2.3.7-3 1.5-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.4z"/></svg>Scarica Kairos per Mac</a>
+  <a class="btn" href="#modi">Guarda come funziona ↓</a>
+ </div>
+ <div class="video">
+  <div><div class="play"></div><b>Video di presentazione</b><span class="mono">In arrivo</span></div>
+ </div>
+</header>
+
+<!-- ================= COPIA IL LINK ================= -->
+<section class="parte largo" id="modi">
+ <div class="testa"><span class="mono">Copia il link</span><h2>Copi il link,<br><em>Siphon fa il resto.</em></h2>
+  <p>Copi un link e torni su Siphon: lo prende da solo, anche se eri in un'altra app. Oppure lo incolli con ⌘V o lo trascini nella finestra. A sinistra vedi l'anteprima e le scelte, a destra la coda e i video scaricati.</p></div>
+ <div class="schermo"><div class="app si" id="s-finestra"></div></div>
+ <div class="didascalia"><span>YouTube, Instagram, TikTok e Facebook</span><span>Link diretti a .mp4, .mov e .m3u8</span><span>Più link in un solo testo</span></div>
+ <div class="modi quattro" style="margin-top:40px">
+  <div class="modo"><h3>Dagli appunti</h3><p>Copi il link e Siphon lo prende da solo, mentre resti nel browser.</p></div>
+  <div class="modo"><h3>⌘V o trascini</h3><p>Incolli il link nella barra in alto, oppure lo trascini nella finestra.</p></div>
+  <div class="modo"><h3>Tanti link insieme</h3><p>Copi un testo con più link: finiscono tutti nella coda, uno dopo l'altro.</p></div>
+  <div class="modo"><h3>Anche altri siti</h3><p>Vimeo, X, Reddit e gli altri siti del motore, incollati a mano.</p></div>
+ </div>
+</section>
+
+<!-- ================= LA CODA ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">La coda</span><h2>Premi Scarica una volta,<br><em>al resto pensa lui.</em></h2>
+  <p>Tutti i link finiscono in una sola coda. Premi «Scarica» e, finito un video, parte da solo il successivo. Se un video non riesce, gli altri vanno avanti. Anche i link copiati mentre scarica entrano in coda.</p></div>
+ <div class="schermo"><div class="app si" id="s-note"></div></div>
+ <div class="didascalia"><span>Copi tutti i link insieme</span><span>Entrano in coda da soli</span><span>I video arrivano sulla Scrivania</span></div>
+ <div class="modi quattro" style="margin-top:40px">
+  <div class="modo"><h3>Trascini l'ordine</h3><p>La scheda davanti parte prima. O tasto destro e «Scarica per primo».</p></div>
+  <div class="modo"><h3>Fermati dopo questo</h3><p>Finisce il video che sta scaricando e mette in pausa tutti gli altri.</p></div>
+  <div class="modo"><h3>La coda resta</h3><p>Chiudi Siphon e la ritrovi uguale: stesso ordine, stesse scelte.</p></div>
+  <div class="modo"><h3>A finestra chiusa</h3><p>Scarica anche senza finestra: sul Dock vedi quanti video mancano.</p></div>
+ </div>
+</section>
+
+<!-- ================= FORMATO E QUALITÀ ================= -->
+<section class="parte largo">
+ <div class="duo">
+  <div class="testo"><span class="mono">Formato e qualità</span><h2>Video o audio,<br><em>al massimo.</em></h2>
+   <p>Scegli Video MP4 o Audio e la qualità. «Massima» prende la risoluzione più alta che c'è, anche 4K o 8K, con l'audio migliore. Prima di scaricare vedi quanto peserà.</p>
+   <ul class="lista">
+    <li><b>Video:</b> Massima, 1080p o 720p.</li>
+    <li><b>Audio:</b> MP3 a 320, 256, 192 o 128 kbps, oppure WAV senza compressione per Premiere.</li>
+    <li><b>Per tutta la coda o per un video:</b> per cambiarli a uno solo, clicchi prima la sua scheda.</li>
+    <li><b>4K da YouTube:</b> lo converte da solo in HEVC con il chip del Mac, così si apre in QuickTime e Premiere.</li>
+   </ul></div>
+  <div class="schermo quadro"><div class="app si" id="s-audio"></div></div>
+ </div>
+</section>
+
+<!-- ================= INVIA A ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">Invia a</span><h2>Il video scaricato,<br><em>già nell'app giusta.</em></h2>
+  <p>Sotto ogni video scaricato ci sono tre pulsanti: la cartella lo mostra nel Finder, ✈︎ lo manda a un'altra app di Kairos con Synapse, il cestino lo elimina. Pandora lo apre in un progetto, Halo lo converte, Theia lo mette sulla lavagna.</p></div>
+ <div class="schermo"><div class="app si" id="s-invia"></div></div>
+ <div class="didascalia"><span>Solo le app installate</span><span>Drive e link per il cliente</span><span>Cassetto di Synapse per 7 giorni</span></div>
+</section>
+
+<!-- ================= ACCANTO AL BROWSER ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">Accanto al browser</span><h2>Guardi, copi,<br><em>ed è già scaricato.</em></h2>
+  <p>Tieni Siphon accanto al browser: quando la finestra è stretta, tutto si mette in colonna. Copi il link del video che stai guardando e Siphon lo scarica mentre passi al successivo.</p></div>
+ <div class="schermo"><div class="app si" id="s-browser"></div></div>
+ <div class="modi quattro" style="margin-top:40px">
+  <div class="modo"><h3>Piccola quanto vuoi</h3><p>La finestra si stringe molto e resta comoda accanto a ogni app.</p></div>
+  <div class="modo"><h3>Salva in</h3><p>Scrivania, Download o un'altra cartella che scegli tu sul tuo Mac.</p></div>
+  <div class="modo"><h3>Doppio clic</h3><p>Su un video scaricato per aprirlo subito.</p></div>
+  <div class="modo"><h3>Sfondo in vetro</h3><p>Dietro si vede, sfocato, quello che hai aperto.</p></div>
+ </div>
+</section>
+
+<!-- ================= TUTTO IL RESTO ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">E poi</span><h2>Tutto il resto<br><em>che serve.</em></h2></div>
+ <div class="extra">
+  <div><b>Niente doppioni</b><span>Se il file è già nella cartella dei download, Siphon te lo dice invece di scaricarlo di nuovo.</span></div>
+  <div><b>Errori chiari</b><span>Video privato, rimosso o bloccato nel tuo paese: Siphon ti dice cosa è successo, in parole semplici.</span></div>
+  <div><b>La forma del video</b><span>Prima di scaricare ti dice se è orizzontale 16:9, verticale 9:16 o 4:5, o quadrato.</span></div>
+  <div><b>Pronto per QuickTime</b><span>Se serve, sistema l'audio e converte il video perché si apra in QuickTime e Premiere.</span></div>
+  <div><b>Il Cestino perdona</b><span>I video eliminati vanno nel Cestino: puoi sempre recuperarli da lì.</span></div>
+  <div><b>Svuota quando vuoi</b><span>«Svuota…» toglie solo la lista, oppure sposta tutti i file nel Cestino.</span></div>
+  <div><b>Motore controllato</b><span>Prima di usare una versione nuova del motore, Siphon controlla che sia identica a quella ufficiale.</span></div>
+  <div><b>Link sicuri</b><span>Accetta solo veri link http e https, che non possono mai diventare un comando.</span></div>
+  <div><b>Con il permesso</b><span>Siphon è fatto per i tuoi contenuti, quelli dei clienti o quando hai il permesso di scaricarli.</span></div>
+ </div>
+</section>
+
+<section class="fine largo">
+ <span class="mono">Siphon è dentro Kairos</span>
+ <h2>Pronto a <em>scaricare?</em></h2>
+ <div class="bottoni" style="margin-top:30px"><a data-horus="Scarica da Siphon in fondo" class="btn pieno" href="https://github.com/kairoscreativeforge/kairoscreativeforge.github.io/releases/latest/download/Kairos-Creative-Forge.dmg">Scarica Kairos per Mac</a><a class="btn" href="index.html#tutte">← Torna ai nove</a></div>
+ <div class="altre" id="altre"></div>
+</section>
+
+<footer><span class="mono">© 2026 LastKeyMedias · Kairos Creative Forge</span><div class="mono"><a href="index.html" data-i18n="piede.home">Home</a><a href="requisiti.html" data-i18n="piede.requisiti">Requisiti minimi</a><a href="servizi.html" data-i18n="piede.servizi">Servizi esterni</a><a href="segnala.html" data-i18n="piede.segnala" data-horus="Link Segnala">Segnala un problema</a><a href="privacy.html" data-i18n="piede.privacy" data-horus="Link Privacy">Privacy</a><a href="termini.html" data-i18n="piede.termini">Termini</a></div></footer>
+
+<script>
+// anello del cursore
+(()=>{const a=document.getElementById('anello');let lx=-100,ly=-100;
+ const sopra=()=>{const el=document.elementFromPoint(lx,ly);a.classList.toggle('su',!!(el&&el.closest('a,button')))};
+ addEventListener('mousemove',e=>{lx=e.clientX;ly=e.clientY;a.style.transform=`translate(${lx}px,${ly}px) translate(-50%,-50%)`;if(!a.q){a.q=1;requestAnimationFrame(()=>{a.q=0;sopra()})}});
+ addEventListener('scroll',sopra,{passive:true});})();
+</script>
+<script src="js/siphon-schermate.js"></script>
+<script>
+// le finestre sono disegnate a 1280×800: si scalano sulla larghezza del contenitore
+const scala=()=>document.querySelectorAll('.schermo').forEach(s=>{s.firstElementChild.style.transform=`scale(${s.clientWidth/s.firstElementChild.offsetWidth})`});
+scala();addEventListener('resize',scala);
+// le altre app
+[['pandora','Pandora VideoEditor','app-pandora.html'],['kroma','Kroma PhotoEditor','app-kroma.html'],['theia','Theia Storyboards','app-theia.html'],['halo','Halo FileConverter','app-halo.html'],['argus','Argus ContentPlanner'],['talos','Talos VPN'],['pulse','Pulse AutoClicker'],['atlas','Atlas Dashboard']]
+.forEach(([f,n,l])=>{document.getElementById('altre').insertAdjacentHTML('beforeend',`<a href="${l||'index.html#tutte'}"><img src="img/${f}-1024.png" alt="">${n}</a>`)});
+</script>
+<script src="js/testi-app-siphon.js"></script>
+<script src="js/righe-pari.js"></script>
+<script src="js/lingua.js"></script>
+</body>
+</html>
