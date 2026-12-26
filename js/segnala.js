@@ -11,6 +11,7 @@
   invio: ['Invio in corso…', 'Sending…', 'Enviando…'],
   ok: n => [`Inviata ✓ · ti rispondiamo via email${n ? ` · numero #${n}` : ''}`, `Sent ✓ · we'll reply by email${n ? ` · number #${n}` : ''}`, `Enviado ✓ · te respondemos por correo${n ? ` · número #${n}` : ''}`],
   errore: ['Non siamo riusciti a inviarla. Controlla la connessione.', 'We couldn\'t send it. Check your connection.', 'No hemos podido enviarlo. Revisa la conexión.'],
+  rifiutata: ['Non inviata: ', 'Not sent: ', 'No enviado: '],
   riprova: ['Riprova', 'Try again', 'Reintentar'],
   grande: ['Questa immagine non si apre: prova con un PNG o un JPG.', 'This image can\'t be opened: try a PNG or JPG.', 'Esta imagen no se abre: prueba con un PNG o un JPG.'],
   vuoto: ['Al massimo 2 MB: la rimpiccioliamo noi prima di inviarla.', 'Up to 2 MB: we shrink it before sending.', 'Hasta 2 MB: la reducimos antes de enviarla.'],
@@ -67,16 +68,18 @@
   if (!$('email').checkValidity()) return stato('errore', T.email[l]);
   if (!token) return stato('errore', T.robot[l]);
   $('invia').disabled = true; stato('attesa', T.invio[l]);
+  let r;
   try {
-   const r = await fetch(H.url + '/segnala', {method: 'POST', headers: {'Content-Type': 'application/json'},
+   r = await fetch(H.url + '/segnala?lingua=' + ['it', 'en', 'es'][l], {method: 'POST', headers: {'Content-Type': 'application/json'},
     body: JSON.stringify({fonte: 'sito', email: v('email'), nome: v('nome'), app: $('app').value, oggetto: v('oggetto'),
      descrizione: v('descrizione'), screenshot: foto, lingua: window.LINGUA || 'it', turnstile: token})});
-   if (!r.ok) throw new Error(r.status);
    const d = await r.json().catch(() => ({}));
+   if (!r.ok) throw new Error(typeof d.errore == 'string' && d.errore ? d.errore : 'errore ' + r.status);
    stato('ok', T.ok(d.numero || d.id || '')[l]);
    $('modulo').querySelectorAll('input,select,textarea').forEach(x => x.disabled = true);
   } catch (err) {
-   $('invia').disabled = false; stato('errore', T.errore[l], true);
+   // Il Worker ha risposto: il suo messaggio. Nessuna risposta (rete, server irraggiungibile): «controlla la connessione».
+   $('invia').disabled = false; stato('errore', r ? T.rifiutata[l] + err.message : T.errore[l], true);
    if (widget != null && window.turnstile) { window.turnstile.reset(widget); token = ''; }
   }
  }
