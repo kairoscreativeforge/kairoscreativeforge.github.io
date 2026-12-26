@@ -2,7 +2,7 @@
 window.TESTI = {
  en: {
   'nav.home': 'Home', 'nav.privacy': 'Privacy', 'nav.termini': 'Terms',
-  'piede.home': 'Home', 'piede.segnala': 'Report a problem', 'piede.privacy': 'Privacy', 'piede.termini': 'Terms', 'nav.requisiti': 'Minimum requirements', 'nav.esterni': 'External services', 'piede.requisiti': 'Minimum requirements', 'piede.servizi': 'External services',
+  'piede.home': 'Home', 'piede.segnala': 'Report a problem', 'piede.privacy': 'Privacy', 'piede.termini': 'Terms', 'nav.segnala': 'Report a problem', 'nav.requisiti': 'Minimum requirements', 'nav.esterni': 'External services', 'piede.requisiti': 'Minimum requirements', 'piede.servizi': 'External services',
   __titolo: 'System requirements · Kairos Creative Forge',
   main: `<a class="mono indietro" href="index.html">← Back to home</a>
 <h1>System<br><em>requirements.</em></h1>
@@ -15,7 +15,7 @@ window.TESTI = {
  },
  es: {
   'nav.home': 'Inicio', 'nav.privacy': 'Privacidad', 'nav.termini': 'Términos',
-  'piede.home': 'Inicio', 'piede.segnala': 'Informar de un problema', 'piede.privacy': 'Privacidad', 'piede.termini': 'Términos', 'nav.requisiti': 'Requisitos mínimos', 'nav.esterni': 'Servicios externos', 'piede.requisiti': 'Requisitos mínimos', 'piede.servizi': 'Servicios externos',
+  'piede.home': 'Inicio', 'piede.segnala': 'Informar de un problema', 'piede.privacy': 'Privacidad', 'piede.termini': 'Términos', 'nav.segnala': 'Informar de un problema', 'nav.requisiti': 'Requisitos mínimos', 'nav.esterni': 'Servicios externos', 'piede.requisiti': 'Requisitos mínimos', 'piede.servizi': 'Servicios externos',
   __titolo: 'Requisitos del sistema · Kairos Creative Forge',
   main: `<a class="mono indietro" href="index.html">← Volver al inicio</a>
 <h1>Requisitos<br><em>del sistema.</em></h1>

@@ -47,6 +47,9 @@ h1 em{font-style:normal;background:var(--arcobaleno);-webkit-background-clip:tex
 .blocco.en{background:none;border-style:dashed}
 footer{max-width:760px;margin:40px auto 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:30px 28px 50px;border-top:1px solid var(--linea)}
 footer div{display:flex;flex-wrap:wrap;gap:10px 22px}
+footer>span{flex-basis:100%;text-align:center}
+footer>div{flex-basis:100%;justify-content:center}
+@media (max-width:900px){.voci{display:none}}
 @media (max-width:700px){.voci{display:none}.blocco{padding:24px 22px}main{padding-top:40px}}
 .indietro{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border:1px solid rgba(255,255,255,.32);border-radius:999px;background:rgba(255,255,255,.05);color:var(--testo);margin-bottom:24px;transition:background .2s,color .2s,border-color .2s}.indietro:hover{background:#fff;color:#0A0807;border-color:#fff}
 .altre{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:36px}.altre .mono{width:100%}
@@ -94,7 +97,7 @@ footer div{display:flex;flex-wrap:wrap;gap:10px 22px}
 <div class="anello" id="anello"></div>
 <nav>
  <a class="marchio" href="index.html"><img src="img/icona-1024.png" alt="">Kairos<span class="cf">Creative Forge</span></a>
- <div class="voci"><a href="requisiti.html" data-i18n="nav.requisiti">Requisiti minimi</a><a href="servizi.html" data-i18n="nav.esterni">Servizi esterni</a></div>
+ <div class="voci"><a href="segnala.html" class="qui" data-i18n="nav.segnala" data-horus="Segnala in alto">Segnala un problema</a><a href="requisiti.html" data-i18n="nav.requisiti">Requisiti minimi</a><a href="servizi.html" data-i18n="nav.esterni">Servizi esterni</a></div>
 </nav>
 <main>
 <a class="mono indietro" href="index.html">← Torna alla home</a>

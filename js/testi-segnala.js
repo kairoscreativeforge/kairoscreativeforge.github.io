@@ -2,10 +2,10 @@
 // La barra in alto e il piede usano data-i18n (window.TESTI); il resto si traduce pezzo per pezzo.
 // I messaggi del modulo (invio, errori, conferma) hanno le loro lingue in js/segnala.js.
 window.TESTI = {
- en: {'piede.home': 'Home', 'piede.privacy': 'Privacy', 'piede.termini': 'Terms', 'piede.segnala': 'Report a problem', 'nav.requisiti': 'Minimum requirements', 'nav.esterni': 'External services', 'piede.requisiti': 'Minimum requirements', 'piede.servizi': 'External services',
+ en: {'piede.home': 'Home', 'piede.privacy': 'Privacy', 'piede.termini': 'Terms', 'piede.segnala': 'Report a problem', 'nav.segnala': 'Report a problem', 'nav.requisiti': 'Minimum requirements', 'nav.esterni': 'External services', 'piede.requisiti': 'Minimum requirements', 'piede.servizi': 'External services',
   __titolo: 'Report a problem · Kairos Creative Forge',
   __descrizione: 'Report a problem with Kairos Creative Forge or one of its apps: we reply by email.'},
- es: {'piede.home': 'Inicio', 'piede.privacy': 'Privacidad', 'piede.termini': 'Términos', 'piede.segnala': 'Informar de un problema', 'nav.requisiti': 'Requisitos mínimos', 'nav.esterni': 'Servicios externos', 'piede.requisiti': 'Requisitos mínimos', 'piede.servizi': 'Servicios externos',
+ es: {'piede.home': 'Inicio', 'piede.privacy': 'Privacidad', 'piede.termini': 'Términos', 'piede.segnala': 'Informar de un problema', 'nav.segnala': 'Informar de un problema', 'nav.requisiti': 'Requisitos mínimos', 'nav.esterni': 'Servicios externos', 'piede.requisiti': 'Requisitos mínimos', 'piede.servizi': 'Servicios externos',
   __titolo: 'Informar de un problema · Kairos Creative Forge',
   __descrizione: 'Informa de un problema de Kairos Creative Forge o de una de sus apps: te respondemos por correo.'}
 };

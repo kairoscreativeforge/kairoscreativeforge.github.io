@@ -15,7 +15,7 @@ window.TESTI = {
 <section class="blocco"><h2>Problem reports</h2><p>If you send us a report, from the site or from the button inside Kairos, we receive only what you see in the form before you send it. We use it only to reply to you by email and delete it within 12 months of the problem being solved. To stop spam, the form uses Cloudflare Turnstile.</p></section>
 <section class="blocco"><h2>Use of Google data</h2><p>The use and transfer of information received from Google APIs comply with the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p></section>
 <section class="blocco"><h2>Atlas</h2><p>Atlas Dashboard does not connect to the internet and does not share data with the other apps: the data stays only on the Mac.</p></section>`,
-  'piede.home': 'Home', 'piede.segnala': 'Report a problem', 'piede.privacy': 'Privacy', 'piede.termini': 'Terms', 'nav.requisiti': 'Minimum requirements', 'nav.esterni': 'External services', 'piede.requisiti': 'Minimum requirements', 'piede.servizi': 'External services'
+  'piede.home': 'Home', 'piede.segnala': 'Report a problem', 'piede.privacy': 'Privacy', 'piede.termini': 'Terms', 'nav.segnala': 'Report a problem', 'nav.requisiti': 'Minimum requirements', 'nav.esterni': 'External services', 'piede.requisiti': 'Minimum requirements', 'piede.servizi': 'External services'
  },
  es: {
   __titolo: 'Privacidad · Kairos Creative Forge',
@@ -32,6 +32,6 @@ window.TESTI = {
 <section class="blocco"><h2>Informes de problemas</h2><p>Si nos envías un informe, desde el sitio o desde el botón dentro de Kairos, recibimos solo lo que ves en el formulario antes de enviarlo. Lo usamos solo para responderte por correo y lo borramos en un plazo de 12 meses desde que se resuelve el problema. Para frenar el spam, el formulario usa Cloudflare Turnstile.</p></section>
 <section class="blocco"><h2>Uso de los datos de Google</h2><p>El uso y la transferencia de la información recibida de las API de Google cumplen la <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, incluidos los requisitos de Limited Use.</p></section>
 <section class="blocco"><h2>Atlas</h2><p>Atlas Dashboard no se conecta a internet y no comparte datos con las otras apps: los datos se quedan solo en el Mac.</p></section>`,
-  'piede.home': 'Inicio', 'piede.segnala': 'Informar de un problema', 'piede.privacy': 'Privacidad', 'piede.termini': 'Términos', 'nav.requisiti': 'Requisitos mínimos', 'nav.esterni': 'Servicios externos', 'piede.requisiti': 'Requisitos mínimos', 'piede.servizi': 'Servicios externos'
+  'piede.home': 'Inicio', 'piede.segnala': 'Informar de un problema', 'piede.privacy': 'Privacidad', 'piede.termini': 'Términos', 'nav.segnala': 'Informar de un problema', 'nav.requisiti': 'Requisitos mínimos', 'nav.esterni': 'Servicios externos', 'piede.requisiti': 'Requisitos mínimos', 'piede.servizi': 'Servicios externos'
  }
 };

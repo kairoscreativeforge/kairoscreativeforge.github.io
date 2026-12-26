@@ -10,7 +10,7 @@ window.TESTI = {
 <section class="blocco"><h2>Your files</h2><p>The files you upload and share remain yours. You are responsible for what you share and for having the right to do so (for example, content downloaded with Siphon may be used only if it is yours or if you have permission).</p></section>
 <section class="blocco"><h2>Google Drive</h2><p>«Share with Drive» uses your Google account and is also subject to Google's terms. You can disconnect it whenever you want.</p></section>
 <section class="blocco"><h2>Changes</h2><p>These terms may change with new versions; the date at the top shows the last update.</p></section>`,
-  'piede.home': 'Home', 'piede.segnala': 'Report a problem', 'piede.privacy': 'Privacy', 'piede.termini': 'Terms', 'nav.requisiti': 'Minimum requirements', 'nav.esterni': 'External services', 'piede.requisiti': 'Minimum requirements', 'piede.servizi': 'External services'
+  'piede.home': 'Home', 'piede.segnala': 'Report a problem', 'piede.privacy': 'Privacy', 'piede.termini': 'Terms', 'nav.segnala': 'Report a problem', 'nav.requisiti': 'Minimum requirements', 'nav.esterni': 'External services', 'piede.requisiti': 'Minimum requirements', 'piede.servizi': 'External services'
  },
  es: {
   __titolo: 'Términos · Kairos Creative Forge',
@@ -22,6 +22,6 @@ window.TESTI = {
 <section class="blocco"><h2>Tus archivos</h2><p>Los archivos que subes y compartes siguen siendo tuyos. Eres responsable de lo que compartes y de tener derecho a hacerlo (por ejemplo, el contenido descargado con Siphon solo debe usarse si es tuyo o si tienes permiso).</p></section>
 <section class="blocco"><h2>Google Drive</h2><p>«Compartir con Drive» usa tu cuenta de Google y está sujeto también a los términos de Google. Puedes desconectarlo cuando quieras.</p></section>
 <section class="blocco"><h2>Cambios</h2><p>Estos términos pueden cambiar con las nuevas versiones; la fecha de arriba indica la última actualización.</p></section>`,
-  'piede.home': 'Inicio', 'piede.segnala': 'Informar de un problema', 'piede.privacy': 'Privacidad', 'piede.termini': 'Términos', 'nav.requisiti': 'Requisitos mínimos', 'nav.esterni': 'Servicios externos', 'piede.requisiti': 'Requisitos mínimos', 'piede.servizi': 'Servicios externos'
+  'piede.home': 'Inicio', 'piede.segnala': 'Informar de un problema', 'piede.privacy': 'Privacidad', 'piede.termini': 'Términos', 'nav.segnala': 'Informar de un problema', 'nav.requisiti': 'Requisitos mínimos', 'nav.esterni': 'Servicios externos', 'piede.requisiti': 'Requisitos mínimos', 'piede.servizi': 'Servicios externos'
  }
 };
