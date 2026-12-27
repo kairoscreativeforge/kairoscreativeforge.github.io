@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Talos VPN · Kairos Creative Forge</title>
+<meta name="description" content="Talos VPN: protegge la connessione del Mac sui Wi‑Fi di bar, hotel e aeroporti, controlla ogni rete nuova, blocca tracker e siti truffa e ti fa uscire da un altro paese.">
+<script defer src="js/horus.js"></script>
+<link rel="icon" href="img/icona-1024.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#0A0807;--testo:#F3EEE9;--tenue:rgba(243,238,233,.62);--linea:rgba(255,255,255,.1);--accento:#F4955F;--kroma:#FF8C86;
+ --arcobaleno:linear-gradient(90deg,#E8808A,#E6964F,#EFD070,#8CE05A,#8FDCD2,#FF8C86,#B698F2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--fondo);color:var(--testo);font:17px/1.65 "Inter Tight",-apple-system,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;left:50%;top:-320px;width:1000px;height:640px;margin-left:-500px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,140,134,.12),transparent);z-index:-1;pointer-events:none}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tenue)}
+.anello{position:fixed;left:0;top:0;width:34px;height:34px;border:1.5px solid #fff;border-radius:50%;pointer-events:none;z-index:100;mix-blend-mode:difference;transition:width .3s,height .3s,background .3s}
+.anello.su{width:76px;height:76px;background:#fff}
+@media (hover:hover) and (pointer:fine){html,html *{cursor:none!important}}
+@media (hover:none){.anello{display:none}}
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 28px;background:linear-gradient(#0A0807 72%,rgba(10,8,7,0))}
+.marchio{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px;white-space:nowrap}
+.marchio img{width:32px}
+.marchio .cf{margin-left:-6px}
+@media (max-width:480px){.marchio{font-size:15px;gap:9px}.marchio img{width:28px}.marchio .cf{margin-left:-3px}}
+@media (max-width:340px){.marchio .cf{display:none}}
+.destra{display:flex;align-items:center}
+.voci{display:flex;gap:28px;font-size:14px;color:var(--tenue)}
+.voci a:hover{color:#fff}
+.largo{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* ---------- apertura ---------- */
+.apertura{text-align:center;padding:60px 0 40px}
+.indietro{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border:1px solid rgba(255,255,255,.32);border-radius:999px;background:rgba(255,255,255,.05);color:var(--testo);margin-bottom:34px;transition:background .2s,color .2s,border-color .2s}.indietro:hover{background:#fff;color:#0A0807;border-color:#fff}
+.apertura .icona{width:150px;filter:drop-shadow(0 30px 50px rgba(255,140,134,.26));margin-bottom:22px;animation:galleggia 6s ease-in-out infinite}
+@keyframes galleggia{50%{transform:translateY(-8px)}}
+h1{font-size:clamp(50px,8.4vw,118px);font-weight:800;letter-spacing:-.055em;line-height:.92;margin:14px 0 24px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#FFE4DE,#FF8C86,#E5525E);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.apertura p{font-size:20px;color:var(--tenue);max-width:680px;margin:0 auto 34px}
+.bottoni{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:16px;border:1px solid var(--linea);transition:transform .2s,background .2s}
+.btn.pieno{background:#fff;color:#0A0807;border-color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.btn:not(.pieno):hover{background:rgba(255,255,255,.06)}
+.btn svg{width:18px;height:18px}
+
+/* ---------- video in arrivo ---------- */
+.video{margin:40px auto 0;aspect-ratio:16/9;border-radius:28px;border:1px dashed rgba(255,255,255,.22);background:radial-gradient(60% 80% at 50% 0,rgba(255,140,134,.11),transparent 70%),#0D0D0F;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}
+.video .play{width:92px;height:92px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);display:grid;place-items:center;margin:0 auto 18px;background:rgba(255,255,255,.04)}
+.video .play::after{content:"";border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:7px}
+.video b{display:block;font-size:20px;font-weight:600}
+
+/* ---------- blocchi ---------- */
+section.parte{padding:110px 0 0}
+.testa{max-width:760px;margin:0 auto 46px;text-align:center}
+h2{font-size:clamp(38px,5.4vw,72px);font-weight:800;letter-spacing:-.05em;line-height:.98;margin:14px 0 18px}
+h2 em{font-style:normal;color:var(--kroma)}
+.testa p{color:var(--tenue);font-size:18px}
+.testa h2{margin-left:-110px;margin-right:-110px}
+@media (max-width:1000px){.testa h2{margin-left:0;margin-right:0}}
+.modi{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.modo{border:1px solid var(--linea);border-radius:24px;padding:30px;background:linear-gradient(180deg,#141416,#0D0D0F)}
+.modo .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(255,140,134,.1);border:1px solid rgba(255,140,134,.38);color:var(--kroma);font-size:20px;margin-bottom:18px}
+.modo h3{font-size:24px;letter-spacing:-.03em;margin-bottom:8px}
+.modo p{color:var(--tenue);font-size:15.5px}
+.punti{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+.punti span{padding:7px 14px;border-radius:999px;font-size:14px;background:rgba(255,255,255,.06);border:1px solid var(--linea)}
+
+/* contenitore della schermata: la finestra è disegnata a 1280×800 e scalata */
+.schermo{position:relative;width:100%;aspect-ratio:16/10;border-radius:18px;overflow:hidden;box-shadow:0 60px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
+.schermo>.app{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0}
+.didascalia{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.didascalia span{font-size:14px;color:var(--tenue)}
+.didascalia span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--kroma);margin-right:8px;vertical-align:middle}
+
+/* ---------- telefono ---------- */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.duo .testo h2{text-align:left}
+.duo .testo p{color:var(--tenue);font-size:18px}
+.lista{list-style:none;display:grid;gap:12px;margin-top:24px}
+.lista li{padding-left:22px;position:relative;color:var(--tenue)}
+.lista li::before{content:"";position:absolute;left:0;top:.72em;width:9px;height:1.5px;background:var(--kroma)}
+.lista b{color:var(--testo);font-weight:600}
+/* ---------- tutto il resto ---------- */
+.extra{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.extra div{border:1px solid var(--linea);border-radius:20px;padding:24px;background:rgba(255,255,255,.02)}
+.extra b{display:block;font-size:17px;margin-bottom:6px;letter-spacing:-.01em}
+.extra span{color:var(--tenue);font-size:15px}
+.fine{text-align:center;padding:130px 0 40px}
+.fine h2{font-size:clamp(30px,9.4vw,96px);white-space:nowrap}
+.altre{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:40px}
+.altre a{display:flex;align-items:center;gap:8px;border:1px solid var(--linea);border-radius:999px;padding:7px 16px 7px 8px;font-size:14px;font-weight:500;transition:background .2s}
+.altre a:hover{background:rgba(255,255,255,.06)}
+.altre img{width:26px}
+footer{max-width:1180px;margin:60px auto 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:30px 28px 50px;border-top:1px solid var(--linea)}
+footer div{display:flex;flex-wrap:wrap;gap:10px 22px}
+footer>span{flex-basis:100%;text-align:center}
+footer>div{flex-basis:100%;justify-content:center}
+
+@media (max-width:900px){
+ .voci{display:none}.modi,.generi{grid-template-columns:1fr 1fr}.duo{grid-template-columns:1fr;gap:40px}.duo .testo h2{text-align:center}.duo .testo{text-align:center}.lista{text-align:left}
+ .extra{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){.modi,.generi,.extra{grid-template-columns:1fr}.apertura p{font-size:17px}.schermo{border-radius:10px}.telefono{width:200px}.qr{display:none}section.parte{padding-top:80px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.modi.quattro{grid-template-columns:repeat(4,1fr)}
+.modi.quattro .modo{padding:26px 22px}.modi.quattro .modo p{font-size:15px}
+@media (max-width:900px){.modi.quattro{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.modi.quattro{grid-template-columns:1fr}}
+/* =====================================================================
+   SCHERMATE DI TALOS (ridisegnate dalle schermate vere, reti e dispositivi inventati)
+   ===================================================================== */
+.schermo.quadro{aspect-ratio:4/3}
+.schermo.quadro>.app{width:720px;height:540px}
+.app.ta{--ta-tx:#FFF5F2;--ta-mu:#E5BEC0;--ta-di:#B98C92;--ta-li:rgba(255,190,180,.18);--ta-ri:rgba(255,190,180,.10);--ta-ac:#FF7775;--ta-lk:#FFAAA0;--ta-v:#65DDA6;--ta-am:#FFBF72;
+ font:500 14px/1.38 -apple-system,"SF Pro Text","Inter Tight",sans-serif;color:var(--ta-tx);overflow:hidden;letter-spacing:0;
+ background:radial-gradient(70% 60% at 45% 40%,rgba(176,58,72,.6),transparent 70%),radial-gradient(40% 40% at 98% 2%,rgba(156,51,72,.5),transparent 70%),linear-gradient(135deg,#561524,#4B101C 50%,#380A16)}
+.app.ta *{box-sizing:border-box}
+.ta-menu{position:absolute;left:0;right:0;top:0;height:28px;display:flex;align-items:center;gap:18px;padding:0 16px;font-size:13px;color:#fff;background:rgba(20,2,8,.82);z-index:30}
+.ta-menu b{font-weight:700}
+.ta-menu em{margin-left:auto;font-style:normal;display:flex;align-items:center;gap:14px}
+.ta-scudino{display:grid;place-items:center;color:#fff}.ta-scudino.on{color:#FF7775;filter:drop-shadow(0 0 6px rgba(255,119,117,.7))}
+.ta-fin{position:absolute;left:0;right:0;top:28px;bottom:0;display:flex}
+.ta-lato{width:236px;flex:none;padding:22px 14px 14px;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(58,10,22,.55),rgba(42,6,16,.62));border-right:1px solid var(--ta-ri)}
+.ta-marca{display:flex;align-items:center;gap:11px;padding:0 6px 20px}
+.ta-marca b{font-size:16px;letter-spacing:.22em;font-weight:800}
+.ta-lin{margin-left:auto;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:800;background:rgba(255,210,202,.1);border:1px solid var(--ta-li)}
+.ta-lato .ta-nav{display:flex;flex-direction:column;gap:5px}
+.ta-lato .ta-nav span{display:flex;align-items:center;gap:13px;padding:10px 14px;border-radius:11px;color:var(--ta-tx);font-size:14.5px;font-weight:600}
+.ta-lato .ta-nav span svg{color:var(--ta-mu);flex:none}
+.ta-lato .ta-nav span em{font-style:normal}
+.ta-lato .ta-nav span.on{background:linear-gradient(180deg,rgba(126,48,65,.75),rgba(90,26,40,.75));border:1px solid rgba(255,190,180,.28);color:#FFAAA0}
+.ta-lato .ta-nav span.on svg{color:#FF7775}
+.ta-forn{margin-top:auto;display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:14px;background:rgba(126,48,65,.45);border:1px solid var(--ta-li)}
+.ta-forn div{display:flex;flex-direction:column;line-height:1.2}.ta-forn b{font-size:14px}.ta-forn small{font-size:11.5px;color:var(--ta-mu)}
+.ta-p{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(160deg,#9C3348,#6E1C2E);font-weight:800;font-size:13px}
+.ta-sc{margin-left:auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(255,210,202,.1);border:1px solid var(--ta-li)}
+.ta-corpo{flex:1;min-width:0;position:relative;padding:34px 30px 22px;display:flex;gap:22px}
+.ta-col{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.ta-col.stretta{flex:none;width:390px;padding-top:44px}
+.ta-tit h3{margin:0;font-size:31px;font-weight:800;letter-spacing:-.01em;line-height:1.1}
+.ta-tit p{margin:6px 0 8px;font-size:14px;color:var(--ta-mu)}
+.ta-titoletto{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--ta-mu);margin-top:6px}
+/* vetro */
+.ta-t,.ta-riga,.ta-uscita,.ta-pt,.ta-pag,.ta-lista,.ta-nuovo,.ta-elenco,.ta-sist,.ta-btst,.ta-allarme,.ta-paese,.ta-grigio,.ta-guida,.ta-box,.ta-nota,.ta-ip,.ta-voto{border-radius:16px;background:linear-gradient(160deg,rgba(126,48,65,.62),rgba(74,18,32,.62));border:1px solid rgba(255,190,180,.2);box-shadow:0 7px 14px rgba(22,2,10,.28)}
+.ta-luc{flex:none;display:grid;place-items:center;border-radius:9px;border:1px solid rgba(255,210,202,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.ta-es{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px}
+.ta-es.ok{color:#65DDA6;background:rgba(101,221,166,.17);border:1px solid rgba(101,221,166,.4)}
+.ta-es.no{color:#FF938C;background:rgba(255,77,85,.17);border:1px solid rgba(255,77,85,.4)}
+.ta-es.am{color:#FFBF72;background:rgba(255,191,114,.17);border:1px solid rgba(255,191,114,.4)}
+.ta-int{flex:none;width:44px;height:26px;border-radius:13px;background:rgba(255,255,255,.18);position:relative}
+.ta-int i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.ta-int.on{background:linear-gradient(180deg,#FF9C92,#EE5C64)}.ta-int.on i{left:21px}
+.ta-btn{display:flex;gap:8px;flex-wrap:wrap}
+.ta-btn i,.ta-b{font-style:normal;font-size:13.5px;font-weight:600;padding:7px 14px;border-radius:10px;background:rgba(255,210,202,.1);border:1px solid rgba(255,190,180,.25);white-space:nowrap}
+.ta-btn i.acc,.ta-b.acc{background:linear-gradient(180deg,#FFA69C,#FF7775 50%,#EE5C64);color:#35070F;border-color:transparent}
+.v{color:#65DDA6!important;font-style:normal}.a{color:#FFBF72!important}
+/* 1. protezione */
+.ta-home{flex:1;display:flex;gap:26px}
+.ta-centro{flex:1;display:flex;flex-direction:column;align-items:center;padding-top:30px;position:relative}
+.ta-aura{position:relative;width:380px;height:330px;display:grid;place-items:center}
+.ta-aura .a1,.ta-aura .a2{position:absolute;border-radius:50%;border:1px solid rgba(255,170,160,.2)}
+.ta-aura .a1{width:370px;height:370px;top:-20px;left:5px;background:radial-gradient(circle,rgba(255,119,117,.12),transparent 65%)}
+.ta-aura .a2{width:290px;height:290px;top:20px;left:45px;border-color:rgba(255,170,160,.28)}
+.ta-aura .luna{position:absolute;border-radius:50%;background:#FF8C86;box-shadow:0 0 12px #FF7775}
+.ta-aura .l1{width:14px;height:14px;left:70px;top:248px}.ta-aura .l2{width:9px;height:9px;left:130px;top:222px;opacity:.7}
+.ta-aura svg{filter:drop-shadow(0 22px 30px rgba(255,90,94,.35));position:relative}
+.ta-modo{display:flex;gap:4px;padding:4px;border-radius:13px;background:rgba(42,6,16,.5);border:1px solid var(--ta-ri);margin-top:6px}
+.ta-modo span{display:flex;align-items:center;gap:8px;padding:8px 18px;border-radius:10px;font-size:15px;font-weight:600;color:var(--ta-mu)}
+.ta-modo span.on{background:rgba(126,48,65,.85);border:1px solid rgba(255,190,180,.3);color:var(--ta-tx)}
+.ta-grande{margin:18px 0 4px;font-size:44px;font-weight:800;letter-spacing:-.02em}
+.ta-grande em{font-style:normal;background:linear-gradient(90deg,#FFC4B8,#FF8783,#FF6F78);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ta-sotto{margin:0;font-size:16px;color:var(--ta-mu)}
+.ta-power{margin-top:auto;width:112px;height:112px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:radial-gradient(circle at 50% 35%,#F7605F,#C93345 70%,#861A30);border:3px solid rgba(255,207,197,.6);box-shadow:0 12px 30px rgba(255,90,94,.4)}
+.ta-power b{font-size:15px}
+.ta-destra{width:440px;flex:none;display:flex;flex-direction:column;gap:12px}
+.ta-uscita{display:flex;align-items:center;gap:13px;padding:13px 16px;border-color:rgba(101,221,166,.45)!important;background:linear-gradient(160deg,rgba(80,110,80,.45),rgba(74,18,32,.62))!important}
+.ta-uscita div{display:flex;flex-direction:column;flex:1;min-width:0}.ta-uscita b{font-size:16px}.ta-uscita span{font-size:13px;color:var(--ta-mu)}
+.ta-uscita.vpn{border-color:rgba(255,170,160,.45)!important;background:linear-gradient(160deg,rgba(150,60,70,.6),rgba(74,18,32,.62))!important}
+.ta-uscita em{font-style:normal;font-size:12.5px;color:var(--ta-mu)}
+.ta-due{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ta-t{padding:13px 14px;display:flex;flex-direction:column;gap:3px;min-height:112px}
+.ta-th{display:flex;align-items:center;gap:10px;margin-bottom:6px}.ta-th b{font-size:16px}
+.ta-t>span{font-size:13.5px;color:var(--ta-mu)}.ta-t strong{font-size:22px;color:var(--ta-tx);font-weight:800;margin-right:4px}
+.ta-t em{font-size:13.5px}.ta-t a{margin-top:auto;align-self:flex-end;font-size:13.5px;font-weight:700;color:var(--ta-lk)}
+.ta-anello{margin-left:auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;border:3px solid #65DDA6;box-shadow:0 0 0 3px rgba(42,6,16,.5) inset}
+.ta-anello.grande{margin:0;width:104px;height:104px;font-size:36px;border-width:8px;flex:none}
+.ta-anello.am{border:0;background:conic-gradient(#FFBF72 calc(var(--q)*360deg),rgba(42,6,16,.55) 0);position:relative;display:flex;align-items:baseline;justify-content:center;padding-top:31px}
+.ta-anello.am::before{content:"";position:absolute;inset:8px;border-radius:50%;background:#6A2233}
+.ta-anello.am b,.ta-anello.am small{position:relative}
+.ta-anello.am b{font-size:32px}.ta-anello.am small{font-size:13px;color:var(--ta-mu)}
+.ta-riga{display:flex;align-items:center;gap:13px;padding:13px 16px}
+.ta-riga div{flex:1;display:flex;flex-direction:column;min-width:0}.ta-riga b{font-size:15.5px}.ta-riga span{font-size:13px;color:var(--ta-mu)}
+.ta-riga.alta{align-items:flex-start}
+.ta-cosa{font-size:16px;font-weight:700;margin-top:4px}
+/* 2. wifi */
+.ta-pt{display:flex;align-items:center;gap:20px;padding:18px 20px}
+.ta-pt h4{margin:0;font-size:24px;font-weight:800}.ta-pt>div>span{font-size:14px;color:var(--ta-mu)}.ta-pt .ta-btn{margin-top:10px}
+.ta-pag{display:flex;flex-direction:column;overflow:hidden}
+.ta-voto{display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:0;border:0;box-shadow:none;background:none;border-bottom:1px solid var(--ta-ri)}
+.ta-voto>span{width:52px;height:52px;border-radius:13px;display:grid;place-items:center;font-size:28px;font-weight:800;background:linear-gradient(160deg,#FFE3BC,#FFBF72);color:#4A240C;flex:none}
+.ta-voto div{display:flex;flex-direction:column}.ta-voto b{font-size:17px}.ta-voto small{font-size:12.5px;color:var(--ta-mu)}
+.ta-voce{display:flex;align-items:center;gap:13px;padding:9px 16px;border-bottom:1px solid var(--ta-ri)}
+.ta-voce:last-child{border-bottom:0}
+.ta-voce div{flex:1;display:flex;flex-direction:column;min-width:0}.ta-voce b{font-size:14.5px}.ta-voce span{font-size:12.8px;color:var(--ta-mu)}
+.ta-tl{display:flex;justify-content:space-between;align-items:baseline}.ta-tl small{font-size:13px;color:var(--ta-mu)}
+.ta-nuovo{padding:13px 16px;border-color:rgba(255,191,114,.55)!important;background:linear-gradient(160deg,rgba(150,80,60,.6),rgba(90,26,40,.62))!important;display:flex;flex-direction:column;gap:5px}
+.ta-nuovo b{display:flex;align-items:center;gap:8px;font-size:16px}.ta-nuovo b svg{color:#FFBF72}.ta-nuovo span{font-size:13.5px;color:var(--ta-mu)}.ta-nuovo .ta-btn{margin-top:5px}
+.ta-lista{display:flex;flex-direction:column}
+.ta-disp{display:flex;align-items:center;gap:12px;padding:9px 14px;border-bottom:1px solid var(--ta-ri)}.ta-disp:last-child{border-bottom:0}
+.ta-dico{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:none;background:rgba(255,210,202,.12);border:1px solid var(--ta-li)}
+.ta-dico.q{color:#FFBF72;background:rgba(255,191,114,.16);border-color:rgba(255,191,114,.4)}
+.ta-disp div{flex:1;min-width:0;display:flex;flex-direction:column}.ta-disp b{font-size:14.5px;white-space:nowrap}.ta-disp span{font-size:12.8px;color:var(--ta-mu);white-space:nowrap}
+.ta-disp em{font-style:normal;font-size:13px;color:var(--ta-mu);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.ta-disp em i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.28)}.ta-disp em i.on{background:#65DDA6}
+.ta-i{color:var(--ta-mu);display:grid}
+.ta-pop{position:absolute;left:330px;top:250px;width:380px;padding:14px 18px 16px;border-radius:16px;background:linear-gradient(170deg,#7E3041,#5A1828);border:1px solid rgba(255,190,180,.32);box-shadow:0 30px 60px rgba(20,2,8,.6);z-index:5}
+.ta-poph{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--ta-mu);margin-bottom:12px}.ta-poph i{width:12px;height:12px;border-radius:50%;background:#FF5F57}
+.ta-popt{display:flex;align-items:center;gap:12px}.ta-popt b{font-size:19px}
+.ta-pop p{font-size:13.5px;color:var(--ta-tx);margin:10px 0}
+.ta-pop dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0 0 12px;font-size:13px}.ta-pop dt{color:var(--ta-mu)}.ta-pop dd{margin:0}
+.ta-btn.larghi i{flex:1;text-align:center}.ta-btn.larghi.uno{margin-top:8px}
+/* 3. paesi */
+.ta-corpo.paesi{flex-direction:column;gap:10px}
+.ta-ph{display:flex;align-items:flex-start;justify-content:space-between}.ta-ph .ta-btn{margin-top:4px}
+.ta-paesi{display:flex;flex-direction:column;gap:8px}
+.ta-paese{display:flex;align-items:center;gap:14px;padding:9px 16px}
+.ta-paese.on{border-color:rgba(255,140,130,.7)!important;box-shadow:0 0 0 1px rgba(255,140,130,.35),0 7px 14px rgba(22,2,10,.28)}
+.ta-paese div{flex:1;display:flex;flex-direction:column}.ta-paese b{font-size:16px}.ta-paese span{font-size:13px;color:var(--ta-mu)}
+.ta-paese em{font-size:13.5px;font-weight:700}
+.ta-paese .ta-b{background:none;border:1px solid rgba(255,140,130,.6);color:#FFAAA0;padding:5px 12px}.ta-paese .ta-b.acc{background:linear-gradient(180deg,#FFA69C,#FF7775 50%,#EE5C64);color:#35070F}
+.ta-dots{color:var(--ta-mu);font-weight:800}
+.ta-band{width:30px;height:21px;border-radius:4px;flex:none;position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+.ta-paese .ta-band{background-size:100% 100%}
+.ta-band i.ch{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;background:linear-gradient(#fff,#fff) center/4px 12px no-repeat,linear-gradient(#fff,#fff) center/12px 4px no-repeat}
+.ta-band i.jp{position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px;border-radius:50%;background:#BC002D}
+.ta-band i.ca{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;background:#D52B1E;transform:rotate(45deg)}
+.ta-band i.gb{position:absolute;inset:0;background:linear-gradient(#C8102E,#C8102E) center/100% 4px no-repeat,linear-gradient(#C8102E,#C8102E) center/4px 100% no-repeat,linear-gradient(#fff,#fff) center/100% 8px no-repeat,linear-gradient(#fff,#fff) center/8px 100% no-repeat}
+.ta-grigi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;opacity:.55;filter:grayscale(.85)}
+.ta-grigio{display:flex;align-items:center;gap:12px;padding:10px 14px}.ta-grigio b{font-size:15px;flex:1}.ta-grigio span{font-size:12.5px;color:var(--ta-mu)}
+/* 4. mac, 5. bluetooth, 6. telecamere, 7. test */
+.ta-elenco{display:flex;flex-direction:column}
+.ta-sist{display:flex;align-items:center;gap:13px;padding:12px 16px;border-color:rgba(255,191,114,.4)!important}
+.ta-sist div{flex:1;display:flex;flex-direction:column}.ta-sist b{font-size:15px}.ta-sist span{font-size:13px;color:var(--ta-mu)}
+.ta-nota{display:flex;gap:10px;padding:12px 16px;font-size:13px;color:var(--ta-mu);align-items:flex-start;margin-top:4px}.ta-nota svg{flex:none;margin-top:1px}
+.ta-btst{display:flex;gap:16px;padding:16px 18px;align-items:flex-start}
+.ta-btst h4{margin:0;font-size:20px;font-weight:800}.ta-btst div>span{font-size:13.5px;color:var(--ta-mu)}.ta-btst p{margin:7px 0 10px;font-size:13.5px}
+.ta-allarme{padding:14px 16px;display:flex;flex-direction:column;gap:11px;border-color:rgba(255,191,114,.55)!important;background:linear-gradient(160deg,rgba(150,80,60,.62),rgba(90,26,40,.62))!important}
+.ta-allarme.rosso{border-color:rgba(255,77,85,.6)!important;background:linear-gradient(160deg,rgba(170,40,55,.65),rgba(90,20,34,.62))!important}
+.ta-ah{display:flex;gap:13px;align-items:flex-start}.ta-ah div{display:flex;flex-direction:column;gap:3px}.ta-ah b{font-size:16px}.ta-ah span{font-size:13.5px;color:var(--ta-tx);opacity:.88}
+.ta-pnota{margin:2px 4px;font-size:12.8px;color:var(--ta-mu)}
+.ta-guida{display:flex;flex-direction:column}
+.ta-guida>div{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid var(--ta-ri)}.ta-guida>div:last-child{border-bottom:0}
+.ta-guida i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:rgba(255,119,117,.25);color:#FFAAA0}
+.ta-guida div div{display:flex;flex-direction:column;gap:2px}.ta-guida b{font-size:14.5px}.ta-guida span{font-size:12.8px;color:var(--ta-mu)}
+.ta-elenco.grande .ta-voce{padding:14px 18px}.ta-elenco.grande .ta-voce b{font-size:16px}.ta-elenco.grande .ta-voce span{font-size:13.5px}
+.ta-box{margin:0;padding:15px 16px;font-size:13px;color:var(--ta-mu)}
+.ta-corpo.test .ta-btn{margin-top:4px}
+/* 8. pannello della barra dei menu */
+.app.ta.pan{background:radial-gradient(60% 70% at 30% 70%,rgba(176,58,72,.55),transparent 70%),linear-gradient(135deg,#3A0A16,#2A0610)}
+.ta-pan{position:absolute;right:26px;top:36px;width:400px;padding:16px 16px 12px;border-radius:18px;display:flex;flex-direction:column;gap:9px;background:radial-gradient(80% 50% at 50% 0,rgba(176,58,72,.7),transparent),linear-gradient(170deg,#5A1828,#3F0E1C);border:1px solid rgba(255,190,180,.28);box-shadow:0 30px 60px rgba(10,0,4,.6)}
+.ta-panh{display:flex;align-items:center;justify-content:space-between}.ta-panh h4{margin:0;font-size:22px;font-weight:800}.ta-panh h4 em{font-style:normal;color:#FFAAA0}.ta-panh span{font-size:13px;color:var(--ta-mu)}
+.ta-pan .ta-uscita{padding:10px 13px}.ta-pan .ta-uscita b{font-size:14.5px}.ta-pan .ta-uscita span{font-size:12px}
+.ta-modo.pic{margin:0}.ta-modo.pic span{flex:1;justify-content:center;font-size:13.5px;padding:6px 10px}
+.ta-pan .ta-due{gap:9px}.ta-pan .ta-t{min-height:84px;padding:10px 12px;border-radius:14px}.ta-pan .ta-th{margin-bottom:3px;gap:9px}.ta-pan .ta-th b{font-size:14px}
+.ta-pan .ta-t>span,.ta-pan .ta-t em,.ta-pan .ta-t a{font-size:12px}
+.ta-num{margin-left:auto;font-size:15px!important;font-weight:800}.ta-num.am{color:#FFBF72}
+.ta-ip{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:14px}.ta-ip b{font-size:13px;white-space:nowrap}
+.ta-panf{display:flex;align-items:center;gap:8px;border-top:1px solid var(--ta-ri);padding-top:10px}
+.ta-panf b{margin-left:auto;font-size:14px;font-weight:600}.ta-panf i{font-style:normal;color:var(--ta-mu)}.ta-panf em{font-style:normal;font-size:14px;color:var(--ta-mu);margin-right:auto}
+.ta-q{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,210,202,.1);border:1px solid var(--ta-li)}.ta-q.on{color:#FF7775}
+
+</style>
+</head>
+<body>
+<div class="anello" id="anello"></div>
+<nav>
+ <a class="marchio" href="index.html"><img src="img/icona-1024.png" alt="">Kairos<span class="cf">Creative Forge</span></a>
+ <div class="destra"><div class="voci"><a href="segnala.html" data-i18n="nav.segnala" data-horus="Segnala in alto">Segnala un problema</a><a href="requisiti.html" data-i18n="nav.requisiti">Requisiti minimi</a><a href="servizi.html" data-i18n="nav.esterni">Servizi esterni</a></div></div>
+</nav>
+
+
+<!-- ================= APERTURA ================= -->
+<header class="apertura largo">
+ <a class="mono indietro" href="index.html#tutte">← I nove</a><br>
+ <img class="icona" src="img/talos-1024.png" alt="">
+ <div class="mono">Sicurezza · 07 / 09</div>
+ <h1>Talos<br><em>VPN.</em></h1>
+ <p>Protegge la connessione del Mac, soprattutto sui Wi‑Fi di bar, hotel e aeroporti. Controlla ogni rete nuova, blocca tracker e siti truffa e, quando vuoi, ti fa uscire da un altro paese.</p>
+ <div class="bottoni">
+  <a data-horus="Scarica da Talos in alto" class="btn pieno" href="https://github.com/kairoscreativeforge/kairoscreativeforge.github.io/releases/latest/download/Kairos-Creative-Forge.dmg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1-2.8-4.1zM14 5.2c.7-.8 1.2-2 1-3.2-1 0-2.3.7-3 1.5-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.4z"/></svg>Scarica Kairos per Mac</a>
+  <a class="btn" href="#modi">Guarda come funziona ↓</a>
+ </div>
+ <div class="video">
+  <div><div class="play"></div><b>Video di presentazione</b><span class="mono">In arrivo</span></div>
+ </div>
+</header>
+
+<!-- ================= PROTEZIONE ================= -->
+<section class="parte largo" id="modi">
+ <div class="testa"><span class="mono">Protezione</span><h2>Due modi di proteggerti,<br><em>a un clic.</em></h2>
+  <p>Con «Il mio Wi‑Fi» resti nel tuo paese: Talos blocca i tracker, cifra i DNS e ferma i siti truffa. Con «VPN · paese» tutto il traffico viaggia cifrato fino al paese che scegli. Se il Wi‑Fi diventa pericoloso, Talos passa da solo alla VPN.</p></div>
+ <div class="schermo"><div class="app ta" id="s-home"></div></div>
+ <div class="modi quattro" style="margin-top:40px">
+  <div class="modo"><h3>Tracker bloccati</h3><p>Il contatore di oggi e l'elenco dei tracker, che resta solo in memoria.</p></div>
+  <div class="modo"><h3>DNS cifrati</h3><p>Con Quad9, in Svizzera: chi gestisce il Wi‑Fi non vede i siti che apri.</p></div>
+  <div class="modo"><h3>Siti truffa</h3><p>Le pagine di phishing e malware vengono fermate prima di aprirsi.</p></div>
+  <div class="modo"><h3>Kill switch</h3><p>Se la VPN cade, internet si ferma finché la connessione non torna.</p></div>
+ </div>
+</section>
+
+<!-- ================= WI-FI ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">Wi‑Fi</span><h2>Ogni rete nuova,<br><em>controllata prima.</em></h2>
+  <p>A ogni Wi‑Fi nuovo Talos controlla protezione, router, DNS, pagina di accesso e certificati HTTPS, e gli dà un voto da 0 a 100. A casa ti mostra chi c'è sulla rete e ti avvisa quando entra un dispositivo nuovo: con la «i» vedi cos'è, il suo IP e il suo MAC.</p></div>
+ <div class="schermo"><div class="app ta" id="s-wifi"></div></div>
+ <div class="modi quattro" style="margin-top:40px">
+  <div class="modo"><h3>Router falso</h3><p>Se l'indirizzo del router cambia o è doppio, qualcuno si mette in mezzo.</p></div>
+  <div class="modo"><h3>Wi‑Fi gemello</h3><p>Una copia della rete con lo stesso nome, magari senza password.</p></div>
+  <div class="modo"><h3>Pagella del router</h3><p>WPS, cifratura, WPA3 e un nome della rete che non dice chi sei.</p></div>
+  <div class="modo"><h3>Isolamento</h3><p>Al bar o in hotel, chi è sulla tua stessa rete non raggiunge il Mac.</p></div>
+ </div>
+</section>
+
+<!-- ================= PAESI ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">Paesi</span><h2>Esci da un altro paese,<br><em>quando vuoi.</em></h2>
+  <p>Scarichi i file dei server dal tuo account Proton e li trascini in Talos: le chiavi segrete vanno nel Portachiavi del Mac. Scegli un paese, premi Connetti e i siti ti vedono lì. Gli altri paesi restano grigi, pronti per quando arriverà Mullvad.</p></div>
+ <div class="schermo"><div class="app ta" id="s-paesi"></div></div>
+ <div class="didascalia"><span>La velocità di ogni server</span><span>Si ricollega da solo</span><span>Chiavi nel Portachiavi</span></div>
+</section>
+
+<!-- ================= IL TUO MAC ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">Il tuo Mac</span><h2>Le porte del Mac,<br><em>chiuse a chiave.</em></h2>
+  <p>Firewall, modalità invisibile, condivisioni, AirDrop, FileVault, indirizzo Wi‑Fi privato, proxy e certificati: Talos li controlla e ti dice cosa sistemare. Ogni pulsante apre l'impostazione giusta di macOS, così sistemi tutto in pochi clic.</p></div>
+ <div class="schermo"><div class="app ta" id="s-mac"></div></div>
+ <div class="didascalia"><span>Proxy e certificati nascosti</span><span>Avvisi sulle reti pubbliche</span><span>Gli aggiornamenti li decidi tu</span></div>
+</section>
+
+<!-- ================= BLUETOOTH ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">Bluetooth</span><h2>Chi ti segue,<br><em>e chi si collega.</em></h2>
+  <p>Talos cerca AirTag, Tile e SmartTag intorno a te: se uno che non è tuo ti resta vicino più di 30 minuti in almeno due posti, ti avvisa e ti spiega come trovarlo. E appena al Mac si collega una tastiera o un mouse mai visti, te lo dice subito.</p></div>
+ <div class="schermo"><div class="app ta" id="s-bt"></div></div>
+ <div class="modi quattro" style="margin-top:40px">
+  <div class="modo"><h3>Tracker vicini</h3><p>Li ricorda per 3 ore e solo in memoria, mai su disco o su internet.</p></div>
+  <div class="modo"><h3>Tastiere nuove</h3><p>Anche via cavo: una tastiera finta può scrivere comandi da sola.</p></div>
+  <div class="modo"><h3>Fuori casa</h3><p>Se sei su una rete pubblica, ti consiglia di spegnere il Bluetooth.</p></div>
+  <div class="modo"><h3>Niente GPS</h3><p>Il «posto» è il Wi‑Fi dove ti trovi: Talos non usa la tua posizione.</p></div>
+ </div>
+</section>
+
+<!-- ================= TELECAMERE ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">Telecamere</span><h2>In hotel,<br><em>prima di dormire.</em></h2>
+  <p>In circa 40 secondi Talos controlla la rete della stanza, i Wi‑Fi vicini e il Bluetooth, e cerca le telecamere che trasmettono video. Per quelle che registrano solo su scheda, e non trasmettono niente, c'è una guida per cercarle con gli occhi.</p></div>
+ <div class="schermo"><div class="app ta" id="s-cam"></div></div>
+ <div class="didascalia"><span>Rete, Wi‑Fi vicini e Bluetooth</span><span>Prova solo le porte del video</span><span>Non salva nulla</span></div>
+</section>
+
+<!-- ================= TEST PERDITE ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">Test perdite</span><h2>Nessuna fuga,<br><em>controllato da solo.</em></h2>
+  <p>Dopo ogni connessione Talos controlla che i siti vedano il server VPN e non te, che i DNS passino nel tunnel, che IPv6 non apra una strada laterale e che il kill switch tenga. Se un test non passa, ti avvisa e ricollega la VPN.</p></div>
+ <div class="schermo"><div class="app ta" id="s-test"></div></div>
+ <div class="modi quattro" style="margin-top:40px">
+  <div class="modo"><h3>IP nascosto</h3><p>Tre servizi diversi controllano che i siti vedano solo il server VPN.</p></div>
+  <div class="modo"><h3>DNS nel tunnel</h3><p>Le richieste dei nomi dei siti passano nel tunnel, mai fuori dalla VPN.</p></div>
+  <div class="modo"><h3>IPv6 bloccato</h3><p>Se il server non lo usa, Talos chiude la strada che salta la VPN.</p></div>
+  <div class="modo"><h3>Split tunneling</h3><p>La banca o i siti che bloccano le VPN possono restare fuori dal tunnel.</p></div>
+ </div>
+</section>
+
+<!-- ================= BARRA DEI MENU ================= -->
+<section class="parte largo">
+ <div class="duo">
+  <div class="testo"><span class="mono">Barra dei menu</span><h2>Sempre a portata,<br><em>in alto.</em></h2>
+   <p>Lo scudo nella barra dei menu ti dice come sei messo: rosso sei protetto, ambra si sta collegando, grigio è spento. Un clic e hai tutto: paese, Wi‑Fi, tracker bloccati, kill switch e accensione.</p>
+   <ul class="lista">
+    <li><b>Si ricollega da solo:</b> dopo un cambio di Wi‑Fi, il risveglio del Mac o un'interruzione.</li>
+    <li><b>Pagina di accesso:</b> in hotel il kill switch la lascia passare per 3 minuti.</li>
+    <li><b>Rete locale libera:</b> stampanti e AirDrop continuano a funzionare.</li>
+    <li><b>All'avvio del Mac:</b> la protezione riparte da sola.</li>
+   </ul></div>
+  <div class="schermo quadro"><div class="app ta pan" id="s-pan"></div></div>
+ </div>
+</section>
+
+<!-- ================= TUTTO IL RESTO ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">E poi</span><h2>Tutto il resto<br><em>che serve.</em></h2></div>
+ <div class="extra">
+  <div><b>Rete privata</b><span>Con Tailscale raggiungi il tuo Mac da fuori, dal telefono o da un altro Mac.</span></div>
+  <div><b>Chi riceve i dati</b><span>Per ogni tracker bloccato vedi l'azienda che riceve i dati e di che tipo è.</span></div>
+  <div><b>Eccezioni</b><span>Un sito che non vuoi mai bloccare si aggiunge all'elenco delle eccezioni.</span></div>
+  <div><b>Reti ricordate</b><span>Ogni rete resta di casa, fidata, da controllare o pericolosa, come la segni tu.</span></div>
+  <div><b>Reti aperte</b><span>Le reti senza password a cui il Mac si collega da solo, dimenticate con un clic.</span></div>
+  <div><b>In caso di pericolo</b><span>VPN subito, una notifica e il pulsante per scollegarti dal Wi‑Fi in un attimo.</span></div>
+  <div><b>Nessun registro</b><span>Talos non salva la tua navigazione e non ha server suoi: parla solo con la VPN.</span></div>
+  <div><b>Si toglie pulito</b><span>La disinstallazione toglie firewall, DNS e chiavi, e riporta il Mac com'era.</span></div>
+  <div><b>Proton e WireGuard</b><span>Per i paesi usa i server WireGuard del tuo account Proton, nel modo ufficiale.</span></div>
+ </div>
+</section>
+
+<section class="fine largo">
+ <span class="mono">Talos è dentro Kairos</span>
+ <h2>Pronto a <em>proteggerti?</em></h2>
+ <div class="bottoni" style="margin-top:30px"><a data-horus="Scarica da Talos in fondo" class="btn pieno" href="https://github.com/kairoscreativeforge/kairoscreativeforge.github.io/releases/latest/download/Kairos-Creative-Forge.dmg">Scarica Kairos per Mac</a><a class="btn" href="index.html#tutte">← Torna ai nove</a></div>
+ <div class="altre" id="altre"></div>
+</section>
+
+<footer><span class="mono">© 2026 LastKeyMedias · Kairos Creative Forge</span><div class="mono"><a href="index.html" data-i18n="piede.home">Home</a><a href="requisiti.html" data-i18n="piede.requisiti">Requisiti minimi</a><a href="servizi.html" data-i18n="piede.servizi">Servizi esterni</a><a href="segnala.html" data-i18n="piede.segnala" data-horus="Link Segnala">Segnala un problema</a><a href="privacy.html" data-i18n="piede.privacy" data-horus="Link Privacy">Privacy</a><a href="termini.html" data-i18n="piede.termini">Termini</a></div></footer>
+
+<script>
+// anello del cursore
+(()=>{const a=document.getElementById('anello');let lx=-100,ly=-100;
+ const sopra=()=>{const el=document.elementFromPoint(lx,ly);a.classList.toggle('su',!!(el&&el.closest('a,button')))};
+ addEventListener('mousemove',e=>{lx=e.clientX;ly=e.clientY;a.style.transform=`translate(${lx}px,${ly}px) translate(-50%,-50%)`;if(!a.q){a.q=1;requestAnimationFrame(()=>{a.q=0;sopra()})}});
+ addEventListener('scroll',sopra,{passive:true});})();
+</script>
+<script src="js/talos-schermate.js"></script>
+<script>
+// le finestre sono disegnate a 1280×800: si scalano sulla larghezza del contenitore
+const scala=()=>document.querySelectorAll('.schermo').forEach(s=>{s.firstElementChild.style.transform=`scale(${s.clientWidth/s.firstElementChild.offsetWidth})`});
+scala();addEventListener('resize',scala);
+// le altre app
+[['pandora','Pandora VideoEditor','app-pandora.html'],['kroma','Kroma PhotoEditor','app-kroma.html'],['theia','Theia Storyboards','app-theia.html'],['halo','Halo FileConverter','app-halo.html'],['siphon','Siphon WebDownloader','app-siphon.html'],['argus','Argus ContentPlanner','app-argus.html'],['pulse','Pulse AutoClicker'],['atlas','Atlas Dashboard']]
+.forEach(([f,n,l])=>{document.getElementById('altre').insertAdjacentHTML('beforeend',`<a href="${l||'index.html#tutte'}"><img src="img/${f}-1024.png" alt="">${n}</a>`)});
+</script>
+<script src="js/testi-app-talos.js"></script>
+<script src="js/righe-pari.js"></script>
+<script src="js/lingua.js"></script>
+</body>
+</html>
