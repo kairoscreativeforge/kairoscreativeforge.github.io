@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulse AutoClicker · Kairos Creative Forge</title>
+<meta name="description" content="Pulse AutoClicker: imposti una volta clic e movimenti del mouse e Pulse li ripete da solo, dalla barra dei menu del Mac. Si ferma con un tasto.">
+<script defer src="js/horus.js"></script>
+<link rel="icon" href="img/icona-1024.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#0A0807;--testo:#F3EEE9;--tenue:rgba(243,238,233,.62);--linea:rgba(255,255,255,.1);--accento:#F4955F;--kroma:#E8808A;
+ --arcobaleno:linear-gradient(90deg,#E8808A,#E6964F,#EFD070,#8CE05A,#8FDCD2,#E8808A,#B698F2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--fondo);color:var(--testo);font:17px/1.65 "Inter Tight",-apple-system,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;left:50%;top:-320px;width:1000px;height:640px;margin-left:-500px;border-radius:50%;background:radial-gradient(closest-side,rgba(232,128,138,.12),transparent);z-index:-1;pointer-events:none}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tenue)}
+.anello{position:fixed;left:0;top:0;width:34px;height:34px;border:1.5px solid #fff;border-radius:50%;pointer-events:none;z-index:100;mix-blend-mode:difference;transition:width .3s,height .3s,background .3s}
+.anello.su{width:76px;height:76px;background:#fff}
+@media (hover:hover) and (pointer:fine){html,html *{cursor:none!important}}
+@media (hover:none){.anello{display:none}}
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 28px;background:linear-gradient(#0A0807 72%,rgba(10,8,7,0))}
+.marchio{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px;white-space:nowrap}
+.marchio img{width:32px}
+.marchio .cf{margin-left:-6px}
+@media (max-width:480px){.marchio{font-size:15px;gap:9px}.marchio img{width:28px}.marchio .cf{margin-left:-3px}}
+@media (max-width:340px){.marchio .cf{display:none}}
+.destra{display:flex;align-items:center}
+.voci{display:flex;gap:28px;font-size:14px;color:var(--tenue)}
+.voci a:hover{color:#fff}
+.largo{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* ---------- apertura ---------- */
+.apertura{text-align:center;padding:60px 0 40px}
+.indietro{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border:1px solid rgba(255,255,255,.32);border-radius:999px;background:rgba(255,255,255,.05);color:var(--testo);margin-bottom:34px;transition:background .2s,color .2s,border-color .2s}.indietro:hover{background:#fff;color:#0A0807;border-color:#fff}
+.apertura .icona{width:150px;filter:drop-shadow(0 30px 50px rgba(232,128,138,.26));margin-bottom:22px;animation:galleggia 6s ease-in-out infinite}
+@keyframes galleggia{50%{transform:translateY(-8px)}}
+h1{font-size:clamp(50px,8.4vw,118px);font-weight:800;letter-spacing:-.055em;line-height:.92;margin:14px 0 24px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#FFE3E6,#E8808A,#C24E6A);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.apertura p{font-size:20px;color:var(--tenue);max-width:680px;margin:0 auto 34px}
+.bottoni{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:16px;border:1px solid var(--linea);transition:transform .2s,background .2s}
+.btn.pieno{background:#fff;color:#0A0807;border-color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.btn:not(.pieno):hover{background:rgba(255,255,255,.06)}
+.btn svg{width:18px;height:18px}
+
+/* ---------- video in arrivo ---------- */
+.video{margin:40px auto 0;aspect-ratio:16/9;border-radius:28px;border:1px dashed rgba(255,255,255,.22);background:radial-gradient(60% 80% at 50% 0,rgba(232,128,138,.11),transparent 70%),#0D0D0F;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}
+.video .play{width:92px;height:92px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);display:grid;place-items:center;margin:0 auto 18px;background:rgba(255,255,255,.04)}
+.video .play::after{content:"";border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:7px}
+.video b{display:block;font-size:20px;font-weight:600}
+
+/* ---------- blocchi ---------- */
+section.parte{padding:110px 0 0}
+.testa{max-width:760px;margin:0 auto 46px;text-align:center}
+h2{font-size:clamp(38px,5.4vw,72px);font-weight:800;letter-spacing:-.05em;line-height:.98;margin:14px 0 18px}
+h2 em{font-style:normal;color:var(--kroma)}
+.testa p{color:var(--tenue);font-size:18px}
+.testa h2{margin-left:-110px;margin-right:-110px}
+@media (max-width:1000px){.testa h2{margin-left:0;margin-right:0}}
+.modi{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.modo{border:1px solid var(--linea);border-radius:24px;padding:30px;background:linear-gradient(180deg,#141416,#0D0D0F)}
+.modo .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(232,128,138,.1);border:1px solid rgba(232,128,138,.38);color:var(--kroma);font-size:20px;margin-bottom:18px}
+.modo h3{font-size:24px;letter-spacing:-.03em;margin-bottom:8px}
+.modo p{color:var(--tenue);font-size:15.5px}
+.punti{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+.punti span{padding:7px 14px;border-radius:999px;font-size:14px;background:rgba(255,255,255,.06);border:1px solid var(--linea)}
+
+/* contenitore della schermata: la finestra è disegnata a 1280×800 e scalata */
+.schermo{position:relative;width:100%;aspect-ratio:16/10;border-radius:18px;overflow:hidden;box-shadow:0 60px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
+.schermo>.app{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0}
+.didascalia{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.didascalia span{font-size:14px;color:var(--tenue)}
+.didascalia span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--kroma);margin-right:8px;vertical-align:middle}
+
+/* ---------- telefono ---------- */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.duo .testo h2{text-align:left}
+.duo .testo p{color:var(--tenue);font-size:18px}
+.lista{list-style:none;display:grid;gap:12px;margin-top:24px}
+.lista li{padding-left:22px;position:relative;color:var(--tenue)}
+.lista li::before{content:"";position:absolute;left:0;top:.72em;width:9px;height:1.5px;background:var(--kroma)}
+.lista b{color:var(--testo);font-weight:600}
+/* ---------- tutto il resto ---------- */
+.extra{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.extra div{border:1px solid var(--linea);border-radius:20px;padding:24px;background:rgba(255,255,255,.02)}
+.extra b{display:block;font-size:17px;margin-bottom:6px;letter-spacing:-.01em}
+.extra span{color:var(--tenue);font-size:15px}
+.fine{text-align:center;padding:130px 0 40px}
+.fine h2{font-size:clamp(30px,9.4vw,96px);white-space:nowrap}
+.altre{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:40px}
+.altre a{display:flex;align-items:center;gap:8px;border:1px solid var(--linea);border-radius:999px;padding:7px 16px 7px 8px;font-size:14px;font-weight:500;transition:background .2s}
+.altre a:hover{background:rgba(255,255,255,.06)}
+.altre img{width:26px}
+footer{max-width:1180px;margin:60px auto 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:30px 28px 50px;border-top:1px solid var(--linea)}
+footer div{display:flex;flex-wrap:wrap;gap:10px 22px}
+footer>span{flex-basis:100%;text-align:center}
+footer>div{flex-basis:100%;justify-content:center}
+
+@media (max-width:900px){
+ .voci{display:none}.modi,.generi{grid-template-columns:1fr 1fr}.duo{grid-template-columns:1fr;gap:40px}.duo .testo h2{text-align:center}.duo .testo{text-align:center}.lista{text-align:left}
+ .extra{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){.modi,.generi,.extra{grid-template-columns:1fr}.apertura p{font-size:17px}.schermo{border-radius:10px}.telefono{width:200px}.qr{display:none}section.parte{padding-top:80px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.modi.quattro{grid-template-columns:repeat(4,1fr)}
+.modi.quattro .modo{padding:26px 22px}.modi.quattro .modo p{font-size:15px}
+@media (max-width:900px){.modi.quattro{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.modi.quattro{grid-template-columns:1fr}}
+/* =====================================================================
+   SCHERMATE DI PULSE (ridisegnate dal pannello vero dell'app)
+   ===================================================================== */
+.schermo.quadro{aspect-ratio:4/3}
+.schermo.quadro>.app{width:720px;height:540px}
+.app.pu{--pu-f:#1B1316;--pu-q:#24191D;--pu-r:#30222A;--pu-b:#33252A;--pu-rosa:#E8808A;--pu-rs:#3A2127;--pu-tx:rgba(255,255,255,.92);--pu-di:rgba(255,255,255,.5);
+ font:500 14px/1.35 -apple-system,"SF Pro Text","Inter Tight",sans-serif;color:var(--pu-tx);overflow:hidden;letter-spacing:0;background:#140C10}
+.app.pu *{box-sizing:border-box}
+.pu-desk{position:absolute;inset:0;overflow:hidden;background:linear-gradient(160deg,#2A1420,#160A10 55%,#0E070A)}
+.pu-desk i{position:absolute;border-radius:50%;filter:blur(40px)}
+.pu-desk .g1{width:520px;height:420px;left:-120px;top:160px;background:rgba(232,128,138,.22)}
+.pu-desk .g2{width:380px;height:300px;left:180px;top:-80px;background:rgba(160,70,110,.2)}
+.pu-menu{position:absolute;left:0;right:0;top:0;height:26px;display:flex;align-items:center;gap:15px;padding:0 14px;font-size:12.5px;color:#fff;background:rgba(10,4,7,.72);z-index:30}
+.pu-menu b{font-weight:700}
+.pu-menu em{margin-left:auto;font-style:normal;display:flex;align-items:center;gap:10px}
+.pu-mini{font-style:normal;height:18px;min-width:22px;padding:0 4px;border-radius:5px;display:flex;align-items:center;gap:4px;font-size:10px;font-weight:800;background:#1D1D1F;color:#E8808A}
+.pu-mini.on{background:rgba(255,255,255,.22);color:#fff}
+.pu-mini small{font-size:11px;font-weight:700;color:#fff}
+.pu-pan{position:absolute;right:22px;top:34px;width:320px;padding:14px;border-radius:16px;background:var(--pu-f);border:1px solid var(--pu-b);box-shadow:0 24px 50px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:10px;z-index:5}
+.pu-testa{display:flex;align-items:center;gap:12px}
+.pu-tess{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:18px;font-weight:600;color:var(--pu-rosa);background:var(--pu-rs);border:1px solid rgba(232,128,138,.35)}
+.pu-testa div{display:flex;flex-direction:column}.pu-testa b{font-size:17px}.pu-testa small{font-size:12px;color:var(--pu-di)}.pu-testa small.rosa{color:var(--pu-rosa);font-weight:600}
+.pu-modi{display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--pu-q)}
+.pu-modi span{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 4px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--pu-di)}
+.pu-modi span.on{background:var(--pu-rs);color:var(--pu-rosa)}
+.pu-box{border-radius:14px;background:var(--pu-q);border:1px solid var(--pu-b)}
+.pu-riga{display:flex;align-items:center;gap:10px;padding:9px 11px;border-top:1px solid var(--pu-b)}
+.pu-box>.pu-riga:first-child{border-top:0}
+.pu-ic{width:28px;height:28px;flex:none;border-radius:8px;display:grid;place-items:center;background:var(--pu-r);color:var(--pu-rosa)}
+.pu-riga div{flex:1;min-width:0;display:flex;flex-direction:column}.pu-riga b{font-size:13.5px}.pu-riga small{font-size:11px;color:var(--pu-di);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pu-sotto{display:flex;justify-content:flex-end;align-items:center;gap:4px;padding:0 11px 9px}
+.pu-sotto u,.pu-num u{text-decoration:none;font-size:11px;color:var(--pu-di);margin:0 2px}
+.pu-num{display:flex;align-items:center;gap:4px;flex:none}
+.pu-num i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--pu-r);color:var(--pu-rosa)}
+.pu-num b{min-width:34px;text-align:center;font-size:14px}
+.pu-num u{color:var(--pu-rosa);font-weight:700}
+.pu-sel{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:600;flex:none}
+.pu-int{flex:none;width:36px;height:20px;border-radius:10px;background:rgba(255,255,255,.16);position:relative}
+.pu-int i{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#E6E6E6}
+.pu-int.on{background:var(--pu-rosa)}.pu-int.on.blu{background:#2E7BF6}.pu-int.on i{left:18px;background:#fff}
+.pu-avvia{display:flex;align-items:center;justify-content:center;gap:9px;height:46px;border-radius:13px;background:var(--pu-rosa);color:#2A1015}
+.pu-avvia b{font-size:16px}.pu-avvia kbd{font:700 11px/1 -apple-system,sans-serif;padding:5px 7px;border-radius:6px;background:rgba(42,16,21,.18)}
+.pu-avvia.corsa{background:var(--pu-rs);color:var(--pu-rosa);border:1px solid rgba(232,128,138,.5)}
+.pu-piede{display:flex;align-items:center;gap:8px;font-size:12px}
+.pu-check{width:16px;height:16px;border-radius:4px;display:grid;place-items:center;background:#2E7BF6;color:#fff}
+.pu-piede em{font-style:normal;color:var(--pu-di);flex:1}.pu-piede b{font-size:11.5px}
+.pu-esci{display:flex;align-items:center;gap:5px;padding:4px 9px;border-radius:7px;background:var(--pu-q);color:var(--pu-di)}
+/* il mouse sul desktop */
+.pu-scia{position:absolute;left:52px;top:250px;width:330px;height:60px}
+.pu-scia i{position:absolute;top:22px;width:28px;height:4px;border-radius:2px;background:#E8808A}
+.pu-scia .pu-cur{position:absolute;top:4px}
+.pu-scia em{position:absolute;top:-14px;font-style:normal;font-size:12px;font-weight:700;color:#E8808A;opacity:.8}
+.pu-onde{position:absolute;left:150px;top:200px;width:160px;height:160px}
+.pu-onde i{position:absolute;left:50%;top:50%;border-radius:50%;border:2px solid #E8808A}
+.pu-onde .o1{width:40px;height:40px;margin:-20px;opacity:.9}.pu-onde .o2{width:84px;height:84px;margin:-42px;opacity:.5}.pu-onde .o3{width:140px;height:140px;margin:-70px;opacity:.22}
+.pu-onde .pu-cur{position:absolute;left:78px;top:78px}
+.pu-onde em{position:absolute;left:50%;top:-34px;transform:translateX(-50%);font-style:normal;font-size:13px;font-weight:800;color:#E8808A;padding:3px 10px;border-radius:999px;background:rgba(232,128,138,.14);border:1px solid rgba(232,128,138,.4)}
+
+</style>
+</head>
+<body>
+<div class="anello" id="anello"></div>
+<nav>
+ <a class="marchio" href="index.html"><img src="img/icona-1024.png" alt="">Kairos<span class="cf">Creative Forge</span></a>
+ <div class="destra"><div class="voci"><a href="segnala.html" data-i18n="nav.segnala" data-horus="Segnala in alto">Segnala un problema</a><a href="requisiti.html" data-i18n="nav.requisiti">Requisiti minimi</a><a href="servizi.html" data-i18n="nav.esterni">Servizi esterni</a></div></div>
+</nav>
+
+
+<!-- ================= APERTURA ================= -->
+<header class="apertura largo">
+ <a class="mono indietro" href="index.html#tutte">← I nove</a><br>
+ <img class="icona" src="img/pulse-1024.png" alt="">
+ <div class="mono">Automazioni · 08 / 09</div>
+ <h1>Pulse<br><em>AutoClicker.</em></h1>
+ <p>Imposti una volta come muovere il mouse o dove cliccare, e Pulse lo ripete da solo quante volte vuoi. Si apre dalla barra dei menu e si ferma con un tasto.</p>
+ <div class="bottoni">
+  <a data-horus="Scarica da Pulse in alto" class="btn pieno" href="https://github.com/kairoscreativeforge/kairoscreativeforge.github.io/releases/latest/download/Kairos-Creative-Forge.dmg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1-2.8-4.1zM14 5.2c.7-.8 1.2-2 1-3.2-1 0-2.3.7-3 1.5-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.4z"/></svg>Scarica Kairos per Mac</a>
+  <a class="btn" href="#modi">Guarda come funziona ↓</a>
+ </div>
+ <div class="video">
+  <div><div class="play"></div><b>Video di presentazione</b><span class="mono">In arrivo</span></div>
+ </div>
+</header>
+
+<!-- ================= MUOVERE ================= -->
+<section class="parte largo" id="modi">
+ <div class="duo">
+  <div class="testo"><span class="mono">Sinistra e destra</span><h2>Il mouse si muove,<br><em>da solo.</em></h2>
+   <p>Scegli Sinistra o Destra e il cursore si sposta da solo, a passi regolari. Decidi quanti passi fa al secondo e di quanti pixel: con il movimento fluido scorre invece di saltare.</p>
+   <ul class="lista">
+    <li><b>Velocità:</b> da 1 a 60 spostamenti al secondo.</li>
+    <li><b>Intensità:</b> da 1 a 500 pixel a ogni passo.</li>
+    <li><b>Al bordo dello schermo:</b> il cursore riparte dal punto iniziale.</li>
+    <li><b>Timer:</b> minuti e secondi, oppure senza limite.</li>
+   </ul></div>
+  <div class="schermo quadro"><div class="app pu" id="s-muovi"></div></div>
+ </div>
+</section>
+
+<!-- ================= CLICCARE ================= -->
+<section class="parte largo">
+ <div class="duo">
+  <div class="testo"><span class="mono">Click</span><h2>Clicca al posto tuo,<br><em>quanto vuoi.</em></h2>
+   <p>In modalità Click Pulse preme il tasto del mouse dove si trova il cursore, a ritmo costante. Scegli ogni quanto, con quale tasto e quante volte, oppure lascialo andare finché non lo fermi tu.</p>
+   <ul class="lista">
+    <li><b>Ogni quanto:</b> in millisecondi, secondi o minuti.</li>
+    <li><b>Tasto:</b> sinistro, destro oppure doppio clic.</li>
+    <li><b>Numero di click:</b> fino a 100.000, o illimitati.</li>
+    <li><b>Timer:</b> si ferma da solo quando scade il tempo.</li>
+   </ul></div>
+  <div class="schermo quadro"><div class="app pu" id="s-clic"></div></div>
+ </div>
+</section>
+
+<!-- ================= MENTRE LAVORA ================= -->
+<section class="parte largo">
+ <div class="duo">
+  <div class="testo"><span class="mono">Mentre lavora</span><h2>Lo fermi<br><em>con un tasto.</em></h2>
+   <p>Mentre lavora, accanto all'icona nella barra dei menu vedi i click fatti o i pixel percorsi. Per fermarlo premi Esc, oppure Ctrl + Option + P, in qualsiasi momento.</p>
+   <ul class="lista">
+    <li><b>Parti dopo 3 s:</b> hai il tempo di mettere il mouse dove vuoi.</li>
+    <li><b>Senza aprire il pannello:</b> Ctrl + Option + P lo avvia e lo ferma.</li>
+    <li><b>Esc ferma sempre:</b> anche con il pannello chiuso.</li>
+    <li><b>Le scelte restano:</b> la volta dopo ritrovi tutto com'era.</li>
+   </ul></div>
+  <div class="schermo quadro"><div class="app pu" id="s-corsa"></div></div>
+ </div>
+</section>
+
+<!-- ================= TUTTO IL RESTO ================= -->
+<section class="parte largo">
+ <div class="testa"><span class="mono">E poi</span><h2>Tutto il resto<br><em>che serve.</em></h2></div>
+ <div class="extra">
+  <div><b>Nella barra dei menu</b><span>Pulse sta in alto accanto all'orologio: un clic sull'icona e il pannello si apre.</span></div>
+  <div><b>Insieme a Kairos</b><span>Con Kairos aperto, Pulse sta nel menu di Kairos e il pannello si apre lì accanto.</span></div>
+  <div><b>Movimento fluido</b><span>Il cursore scorre a piccoli passi invece di saltare, come se lo muovessi tu.</span></div>
+  <div><b>Permesso di Accessibilità</b><span>macOS lo chiede una volta: serve a Pulse per cliccare e muovere il mouse.</span></div>
+  <div><b>Pulsante Ripara</b><span>Se il permesso risulta attivo in Impostazioni ma non in Pulse, lo richiede pulito.</span></div>
+  <div><b>Leggerissimo</b><span>Pesa circa 1,5 MB e non ha finestre da tenere aperte: vive nella barra dei menu.</span></div>
+ </div>
+</section>
+
+<section class="fine largo">
+ <span class="mono">Pulse è dentro Kairos</span>
+ <h2>Pronto a <em>cliccare meno?</em></h2>
+ <div class="bottoni" style="margin-top:30px"><a data-horus="Scarica da Pulse in fondo" class="btn pieno" href="https://github.com/kairoscreativeforge/kairoscreativeforge.github.io/releases/latest/download/Kairos-Creative-Forge.dmg">Scarica Kairos per Mac</a><a class="btn" href="index.html#tutte">← Torna ai nove</a></div>
+ <div class="altre" id="altre"></div>
+</section>
+
+<footer><span class="mono">© 2026 LastKeyMedias · Kairos Creative Forge</span><div class="mono"><a href="index.html" data-i18n="piede.home">Home</a><a href="requisiti.html" data-i18n="piede.requisiti">Requisiti minimi</a><a href="servizi.html" data-i18n="piede.servizi">Servizi esterni</a><a href="segnala.html" data-i18n="piede.segnala" data-horus="Link Segnala">Segnala un problema</a><a href="privacy.html" data-i18n="piede.privacy" data-horus="Link Privacy">Privacy</a><a href="termini.html" data-i18n="piede.termini">Termini</a></div></footer>
+
+<script>
+// anello del cursore
+(()=>{const a=document.getElementById('anello');let lx=-100,ly=-100;
+ const sopra=()=>{const el=document.elementFromPoint(lx,ly);a.classList.toggle('su',!!(el&&el.closest('a,button')))};
+ addEventListener('mousemove',e=>{lx=e.clientX;ly=e.clientY;a.style.transform=`translate(${lx}px,${ly}px) translate(-50%,-50%)`;if(!a.q){a.q=1;requestAnimationFrame(()=>{a.q=0;sopra()})}});
+ addEventListener('scroll',sopra,{passive:true});})();
+</script>
+<script src="js/pulse-schermate.js"></script>
+<script>
+// le finestre sono disegnate a 1280×800: si scalano sulla larghezza del contenitore
+const scala=()=>document.querySelectorAll('.schermo').forEach(s=>{s.firstElementChild.style.transform=`scale(${s.clientWidth/s.firstElementChild.offsetWidth})`});
+scala();addEventListener('resize',scala);
+// le altre app
+[['pandora','Pandora VideoEditor','app-pandora.html'],['kroma','Kroma PhotoEditor','app-kroma.html'],['theia','Theia Storyboards','app-theia.html'],['halo','Halo FileConverter','app-halo.html'],['siphon','Siphon WebDownloader','app-siphon.html'],['argus','Argus ContentPlanner','app-argus.html'],['talos','Talos VPN','app-talos.html'],['atlas','Atlas Dashboard']]
+.forEach(([f,n,l])=>{document.getElementById('altre').insertAdjacentHTML('beforeend',`<a href="${l||'index.html#tutte'}"><img src="img/${f}-1024.png" alt="">${n}</a>`)});
+</script>
+<script src="js/testi-app-pulse.js"></script>
+<script src="js/righe-pari.js"></script>
+<script src="js/lingua.js"></script>
+</body>
+</html>
